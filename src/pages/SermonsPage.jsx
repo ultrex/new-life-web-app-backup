@@ -25,9 +25,9 @@ export default function SermonsPage() {
         <motion.div
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
           onClick={() => setSelected(sermons[0])}
-          className="card md:flex mb-10 group cursor-pointer overflow-hidden hover:ring-2 hover:ring-primary-200 transition-all md:h-44"
+          className="card md:flex mb-10 group cursor-pointer overflow-hidden hover:ring-2 hover:ring-primary-200 transition-all md:h-72"
         >
-          <div className="md:w-2/5 relative overflow-hidden h-44 md:h-full flex-shrink-0">
+          <div className="md:w-2/5 relative overflow-hidden h-72 md:h-full flex-shrink-0">
             <img
               src={sermons[0].thumbnail}
               alt={sermons[0].title}

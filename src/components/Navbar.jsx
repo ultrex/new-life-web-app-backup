@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, LogOut, User, ChevronDown } from 'lucide-react'
@@ -19,6 +19,17 @@ const navLinks = [
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
+  const profileRef = useRef(null)
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (profileRef.current && !profileRef.current.contains(e.target)) {
+        setProfileOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
   const { user, logout, isAuthenticated } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
@@ -45,7 +56,7 @@ export default function Navbar() {
               className="w-9 h-9 rounded-xl object-cover shadow-sm"
             />
             <div className="leading-tight">
-              <p className="text-gray-400 text-xs uppercase tracking-widest">Iglesia Evangélica</p>
+              <p className="text-gray-400 text-xs uppercase tracking-widest">Centro Cristiano</p>
               <p className="font-serif font-bold text-base bg-brand-gradient bg-clip-text text-transparent"
                  style={{ backgroundImage: 'linear-gradient(135deg, #35B8D8, #3BAD8A)' }}>
                 Nueva Vida
@@ -73,7 +84,7 @@ export default function Navbar() {
           {/* Right side */}
           <div className="flex items-center gap-3">
             {isAuthenticated ? (
-              <div className="relative">
+              <div className="relative" ref={profileRef}>
                 <button
                   onClick={() => setProfileOpen(!profileOpen)}
                   className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-gray-50 transition-colors"
@@ -100,9 +111,6 @@ export default function Navbar() {
                     >
                       <div className="px-4 py-3 border-b border-gray-50">
                         <p className="font-semibold text-gray-800">{user.nombre} {user.apellido}</p>
-                        <p className="text-xs text-gray-400 mt-0.5">
-                          {user.bautizado ? '✓ Bautizado' : 'No bautizado'} · {user.discipulado ? '✓ Discipulado' : 'Sin discipulado'}
-                        </p>
                       </div>
                       <Link
                         to="/perfil"

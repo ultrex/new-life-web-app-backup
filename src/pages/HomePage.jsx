@@ -136,9 +136,9 @@ export default function HomePage() {
         <motion.div
           initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp}
           onClick={() => setSelectedSermon(featuredSermon)}
-          className="card md:flex overflow-hidden group cursor-pointer hover:ring-2 hover:ring-primary-200 transition-all md:h-44"
+          className="card md:flex overflow-hidden group cursor-pointer hover:ring-2 hover:ring-primary-200 transition-all md:h-72"
         >
-          <div className="md:w-2/5 relative overflow-hidden h-44 md:h-full flex-shrink-0">
+          <div className="md:w-2/5 relative overflow-hidden h-72 md:h-full flex-shrink-0">
             <img
               src={featuredSermon.thumbnail}
               alt={featuredSermon.title}
@@ -181,34 +181,34 @@ export default function HomePage() {
           <motion.div
             initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp}
             onClick={() => setSelectedPodcast(featuredPodcast)}
-            className="card flex items-center gap-6 p-6 group cursor-pointer hover:ring-2 hover:ring-primary-200 transition-all min-h-[120px]"
+            className="card flex items-stretch p-0 group cursor-pointer hover:ring-2 hover:ring-primary-200 transition-all min-h-[280px] overflow-hidden"
           >
-            <div className="relative flex-shrink-0">
+            <div className="relative flex-shrink-0 w-52 overflow-hidden">
               <img
                 src={featuredPodcast.thumbnail}
                 alt={featuredPodcast.title}
-                className="w-28 h-28 rounded-2xl object-cover group-hover:scale-105 transition-transform duration-300"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
-              <div className="absolute inset-0 rounded-2xl flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
                 style={{ background: 'rgba(23,106,127,0.65)' }}>
                 <svg viewBox="0 0 24 24" className="w-9 h-9 fill-current text-white ml-0.5">
                   <path d="M8 5v14l11-7z"/>
                 </svg>
               </div>
             </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex flex-wrap gap-2 mb-2">
+            <div className="flex-1 min-w-0 flex flex-col justify-center gap-1 px-6 py-6">
+              <div className="flex flex-wrap gap-2 mb-1">
                 {featuredPodcast.topics.map((t) => (
                   <span key={t} className="badge bg-primary-50 text-primary-600 border border-primary-100">{t}</span>
                 ))}
               </div>
-              <h3 className="font-serif text-xl font-bold text-primary-800 truncate">{featuredPodcast.title}</h3>
-              <p className="text-gray-500 text-sm mt-1">{featuredPodcast.guest} · {featuredPodcast.church}</p>
-              <p className="text-gray-400 text-xs mt-1">{featuredPodcast.date} · {featuredPodcast.duration}</p>
+              <h3 className="font-serif text-xl font-bold text-primary-800">{featuredPodcast.title}</h3>
+              <p className="text-gray-500 text-sm">{featuredPodcast.guest} · {featuredPodcast.church}</p>
+              <p className="text-gray-400 text-xs">{featuredPodcast.date} · {featuredPodcast.duration}</p>
             </div>
-            <div className="flex-shrink-0 hidden sm:block">
+            <div className="flex-shrink-0 hidden sm:flex items-center pr-6">
               <div
-                className="w-12 h-12 rounded-2xl flex items-center justify-center transition-opacity"
+                className="w-12 h-12 rounded-2xl flex items-center justify-center"
                 style={{ background: 'linear-gradient(135deg, #35B8D8, #3BAD8A)' }}
               >
                 <Play className="w-5 h-5 text-white ml-0.5" />

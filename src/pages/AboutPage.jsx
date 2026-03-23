@@ -165,7 +165,7 @@ export default function AboutPage() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="text-gray-600 leading-relaxed mt-4">
-                  Iglesia Evangélica Nueva Vida nació en 1984 con un grupo de doce familias que creyeron que Dios tenía algo grande reservado para nuestra ciudad. Hoy, cuatro décadas después, somos una congregación multigeneracional que abraza a cada persona sin importar su historia.
+                  Centro Cristiano Nueva Vida nació en 1984 con un grupo de doce familias que creyeron que Dios tenía algo grande reservado para nuestra ciudad. Hoy, cuatro décadas después, somos una congregación multigeneracional que abraza a cada persona sin importar su historia.
                 </p>
               </Reveal>
               <Reveal delay={0.15}>

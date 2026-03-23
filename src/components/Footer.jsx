@@ -31,7 +31,7 @@ export default function Footer() {
             <div className="flex items-center gap-3 mb-4">
               <img src="/logo.jpg" alt="Nueva Vida" className="w-12 h-12 rounded-xl object-cover shadow-lg" />
               <div>
-                <p className="text-white/50 text-xs uppercase tracking-widest">Iglesia Evangélica</p>
+                <p className="text-white/50 text-xs uppercase tracking-widest">Centro Cristiano</p>
                 <p className="font-serif font-bold text-xl"
                    style={{ backgroundImage: 'linear-gradient(135deg, #35B8D8, #3BAD8A)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
                   Nueva Vida
@@ -98,7 +98,7 @@ export default function Footer() {
 
         <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="text-white/30 text-xs">
-            © {new Date().getFullYear()} Iglesia Evangélica Nueva Vida. Todos los derechos reservados.
+            © {new Date().getFullYear()} Centro Cristiano Nueva Vida. Todos los derechos reservados.
           </p>
           <p className="text-white/30 text-xs flex items-center gap-1">
             Hecho con <Heart className="w-3 h-3 text-red-400" /> para la gloria de Dios

@@ -1,0 +1,170 @@
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { X, Tag, BookOpen, Filter } from 'lucide-react'
+import { books } from '../data/mockData'
+
+const categories = ['Todos', ...new Set(books.map((b) => b.category))]
+
+function BookModal({ book, onClose }) {
+  const discountedPrice = book.discount > 0
+    ? Math.round(book.price * (1 - book.discount / 100))
+    : null
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+      className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+      onClick={onClose}
+    >
+      <motion.div
+        initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }}
+        className="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="relative bg-primary-50 p-8 flex items-center justify-center">
+          <img src={book.cover} alt={book.title} className="h-56 rounded-xl shadow-xl object-cover" />
+          <button
+            onClick={onClose}
+            className="absolute top-4 right-4 w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-md hover:shadow-lg transition-shadow"
+          >
+            <X className="w-5 h-5 text-gray-600" />
+          </button>
+          {book.discount > 0 && (
+            <span className="absolute top-4 left-4 badge bg-red-500 text-white text-sm">
+              -{book.discount}%
+            </span>
+          )}
+        </div>
+
+        <div className="p-6">
+          <span className="badge bg-primary-50 text-primary-600 border border-primary-100 mb-3">
+            {book.category}
+          </span>
+          <h2 className="font-serif text-2xl font-bold text-primary-800 mb-1">{book.title}</h2>
+          <p className="text-gray-500 text-sm mb-4">por {book.author} · {book.pages} páginas</p>
+          <p className="text-gray-600 leading-relaxed text-sm mb-5">{book.description}</p>
+
+          <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+            <div className="flex items-end gap-2">
+              {discountedPrice ? (
+                <>
+                  <span className="text-2xl font-bold text-primary-700">${discountedPrice}</span>
+                  <span className="text-gray-400 line-through text-sm mb-0.5">${book.price}</span>
+                </>
+              ) : (
+                <span className="text-2xl font-bold text-primary-700">${book.price}</span>
+              )}
+              <span className="text-gray-400 text-xs mb-0.5">MXN</span>
+            </div>
+            {!book.available && (
+              <span className="badge bg-gray-100 text-gray-500 border border-gray-200">Agotado</span>
+            )}
+            {book.available && (
+              <span className="badge bg-green-100 text-green-700 border border-green-200">Disponible</span>
+            )}
+          </div>
+          <p className="text-xs text-gray-400 mt-3 flex items-center gap-1.5">
+            <BookOpen className="w-3.5 h-3.5" />
+            Disponible en la librería de la iglesia · Solo informativo
+          </p>
+        </div>
+      </motion.div>
+    </motion.div>
+  )
+}
+
+export default function BooksPage() {
+  const [active, setActive] = useState('Todos')
+  const [selected, setSelected] = useState(null)
+
+  const filtered = active === 'Todos' ? books : books.filter((b) => b.category === active)
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28">
+      <div className="text-center mb-12">
+        <p className="section-subtitle">Librería</p>
+        <h1 className="section-title text-4xl">Libros Recomendados</h1>
+        <p className="text-gray-400 mt-2">Títulos disponibles en nuestra librería · Solo informativo</p>
+      </div>
+
+      <div className="flex items-center gap-2 mb-8 flex-wrap">
+        <Filter className="w-4 h-4 text-gray-400" />
+        {categories.map((cat) => (
+          <button
+            key={cat}
+            onClick={() => setActive(cat)}
+            className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
+              active === cat
+                ? 'bg-primary-600 text-white shadow-md'
+                : 'bg-white text-gray-500 border border-gray-200 hover:border-primary-300'
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
+        {filtered.map((book, i) => {
+          const discountedPrice = book.discount > 0
+            ? Math.round(book.price * (1 - book.discount / 100))
+            : null
+
+          return (
+            <motion.div
+              key={book.id}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.07 }}
+              onClick={() => setSelected(book)}
+              className="card group cursor-pointer"
+            >
+              <div className="relative bg-primary-50 p-6 flex items-center justify-center h-52 overflow-hidden">
+                <img
+                  src={book.cover}
+                  alt={book.title}
+                  className="h-full w-auto object-cover rounded-lg shadow-md group-hover:scale-105 transition-transform duration-500"
+                />
+                {book.discount > 0 && (
+                  <span className="absolute top-3 left-3 badge bg-red-500 text-white">
+                    <Tag className="w-3 h-3" />
+                    -{book.discount}%
+                  </span>
+                )}
+                {!book.available && (
+                  <div className="absolute inset-0 bg-white/60 backdrop-blur-sm flex items-center justify-center">
+                    <span className="badge bg-gray-700 text-white text-sm px-4 py-2">Agotado</span>
+                  </div>
+                )}
+              </div>
+
+              <div className="p-5">
+                <span className="badge bg-primary-50 text-primary-600 border border-primary-100 mb-2 text-xs">
+                  {book.category}
+                </span>
+                <h3 className="font-serif font-bold text-primary-800 text-lg leading-tight">{book.title}</h3>
+                <p className="text-gray-400 text-sm mt-0.5">{book.author}</p>
+
+                <div className="flex items-center gap-2 mt-3 pt-3 border-t border-gray-50">
+                  {discountedPrice ? (
+                    <>
+                      <span className="font-bold text-primary-700">${discountedPrice}</span>
+                      <span className="text-gray-300 line-through text-sm">${book.price}</span>
+                    </>
+                  ) : (
+                    <span className="font-bold text-primary-700">${book.price}</span>
+                  )}
+                  <span className="text-gray-400 text-xs">MXN</span>
+                </div>
+              </div>
+            </motion.div>
+          )
+        })}
+      </div>
+
+      <AnimatePresence>
+        {selected && <BookModal book={selected} onClose={() => setSelected(null)} />}
+      </AnimatePresence>
+    </div>
+  )
+}

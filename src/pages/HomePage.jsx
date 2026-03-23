@@ -12,6 +12,14 @@ const fadeUp = {
   show: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: i * 0.08, duration: 0.5 } }),
 }
 
+const heroVariants = {
+  badge:    { hidden: { opacity: 0, y: -20 },           show: { opacity: 1, y: 0,    transition: { duration: 0.6, ease: 'easeOut' } } },
+  title:    { hidden: { opacity: 0, y: 40, scale: 0.97 }, show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.75, delay: 0.15, ease: 'easeOut' } } },
+  subtitle: { hidden: { opacity: 0, x: -30 },           show: { opacity: 1, x: 0,    transition: { duration: 0.6, delay: 0.35, ease: 'easeOut' } } },
+  text:     { hidden: { opacity: 0 },                   show: { opacity: 1,           transition: { duration: 0.7, delay: 0.5 } } },
+  buttons:  { hidden: { opacity: 0, y: 20 },            show: { opacity: 1, y: 0,    transition: { duration: 0.6, delay: 0.65, ease: 'easeOut' } } },
+}
+
 const eventColors = {
   blue: 'bg-blue-100 text-blue-700 border-blue-200',
   pink: 'bg-pink-100 text-pink-700 border-pink-200',
@@ -31,47 +39,61 @@ export default function HomePage() {
   return (
     <div className="min-h-screen">
       {/* ── HERO ─────────────────────────────────────────────────── */}
-      <section className="relative text-white pt-28 pb-20 overflow-hidden"
-        style={{ background: 'linear-gradient(135deg, #0A3342 0%, #176A7F 40%, #1A5944 100%)' }}>
-        <div className="absolute inset-0 bg-hero-pattern opacity-20" />
+      <section className="relative text-white overflow-hidden" style={{ minHeight: '88vh' }}>
+        {/* Fondo mosaico con zoom sutil */}
+        <motion.div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url('/mosaic.jpg')" }}
+          initial={{ scale: 1.08 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.8, ease: 'easeOut' }}
+        />
+        {/* Overlay degradado para legibilidad */}
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(8,28,40,0.68) 0%, rgba(10,40,30,0.52) 50%, rgba(8,28,40,0.88) 100%)' }} />
         <div className="absolute -bottom-1 left-0 right-0 h-16 bg-cream" style={{ clipPath: 'ellipse(110% 100% at 50% 100%)' }} />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div initial="hidden" animate="show" variants={fadeUp} custom={0}>
-            <span className="badge bg-accent-400/20 text-accent-300 border border-accent-400/30 mb-4">
-              ✦ Bienvenido a nuestra comunidad
-            </span>
-          </motion.div>
+        <div className="relative flex items-center justify-center text-center px-4 sm:px-6 lg:px-8" style={{ minHeight: '88vh' }}>
+          <div className="max-w-3xl w-full">
+            <motion.div initial="hidden" animate="show" variants={heroVariants.badge}>
+              <span className="badge bg-white/10 text-white/90 border border-white/25 mb-6 backdrop-blur-sm inline-block">
+                ✦ Bienvenido a nuestra comunidad
+              </span>
+            </motion.div>
 
-          <motion.h1
-            initial="hidden" animate="show" variants={fadeUp} custom={1}
-            className="text-4xl md:text-6xl font-serif font-bold leading-tight mt-3"
-          >
-            {user ? `¡Hola, ${user.nombre}!` : 'Iglesia Nueva Vida'}
-            <span className="block text-gold-400 mt-1 text-3xl md:text-4xl">
+            <motion.h1
+              initial="hidden" animate="show" variants={heroVariants.title}
+              className="text-5xl md:text-7xl font-serif font-bold leading-tight drop-shadow-lg"
+            >
+              {user ? `¡Hola, ${user.nombre}!` : 'Iglesia Nueva Vida'}
+            </motion.h1>
+
+            <motion.span
+              initial="hidden" animate="show" variants={heroVariants.subtitle}
+              className="block text-gold-300 mt-2 text-3xl md:text-5xl font-serif font-bold drop-shadow-md"
+            >
               {user ? 'Nos alegra verte aquí' : '42 años de gracia'}
-            </span>
-          </motion.h1>
+            </motion.span>
 
-          <motion.p
-            initial="hidden" animate="show" variants={fadeUp} custom={2}
-            className="text-white/70 text-lg max-w-xl mx-auto mt-4"
-          >
-            Fe, comunidad y propósito para cada etapa de tu vida.
-          </motion.p>
+            <motion.p
+              initial="hidden" animate="show" variants={heroVariants.text}
+              className="text-white/75 text-xl max-w-xl mx-auto mt-6 drop-shadow"
+            >
+              Fe, comunidad y propósito para cada etapa de tu vida.
+            </motion.p>
 
-          <motion.div
-            initial="hidden" animate="show" variants={fadeUp} custom={3}
-            className="flex flex-wrap gap-3 justify-center mt-8"
-          >
-            <Link to="/predicas" className="btn-gold">
-              <Play className="w-4 h-4 mr-2 inline" />
-              Ver última prédica
-            </Link>
-            <Link to="/eventos" className="btn-outline border-white/60 text-white hover:bg-white/20 hover:border-white">
-              Próximos eventos
-            </Link>
-          </motion.div>
+            <motion.div
+              initial="hidden" animate="show" variants={heroVariants.buttons}
+              className="flex flex-wrap gap-4 justify-center mt-10"
+            >
+              <Link to="/predicas" className="btn-gold">
+                <Play className="w-4 h-4 mr-2 inline" />
+                Ver última prédica
+              </Link>
+              <Link to="/eventos" className="btn-outline border-white/60 text-white hover:bg-white/20 hover:border-white backdrop-blur-sm">
+                Próximos eventos
+              </Link>
+            </motion.div>
+          </div>
         </div>
       </section>
 

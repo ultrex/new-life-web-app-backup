@@ -165,12 +165,12 @@ export default function AboutPage() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="text-gray-600 leading-relaxed mt-4">
-                  Centro Cristiano Nueva Vida nació en 1984 con un grupo de doce familias que creyeron que Dios tenía algo grande reservado para nuestra ciudad. Hoy, cuatro décadas después, somos una congregación multigeneracional que abraza a cada persona sin importar su historia.
+                  Centro Cristiano Nueva Vida es una iglesia fundamentada en las enseñanzas de Jesús y un lugar de esperanza para todos, somos una comunidad donde todos son bienvenidos para crecer espiritualmente y adorar a Dios.
                 </p>
               </Reveal>
               <Reveal delay={0.15}>
                 <p className="text-gray-600 leading-relaxed mt-4">
-                  Creemos que la iglesia no es un edificio sino un pueblo: personas comunes que sirven a un Dios extraordinario. Aquí encontrarás un lugar de bienvenida, crecimiento genuino y propósito que va más allá de lo cotidiano.
+                  No tememos hacer ni responder preguntas difíciles ni reconocer cuando no tenemos todas las respuestas. Caminamos juntos en la fe, aprendiendo y creciendo en el conocimiento de Dios. Creemos firmemente en demostrar el amor de Dios de manera práctica, cercana y sincera hacia cada persona.
                 </p>
               </Reveal>
 
@@ -284,7 +284,7 @@ export default function AboutPage() {
               style={{ background: 'linear-gradient(135deg, #35B8D820, #3BAD8A20)', border: '1px solid #35B8D830' }}
             >
               <p className="font-serif text-2xl md:text-3xl font-bold text-primary-800 leading-snug">
-                Glorificar a Dios haciendo discípulos que transformen su mundo.
+                Que cada persona conozca verdaderamente a Jesús, que experimenten Su gracia y Su verdad.
               </p>
             </div>
           </Reveal>
@@ -332,10 +332,10 @@ export default function AboutPage() {
                   Ser una iglesia que impacte generaciones
                 </h3>
                 <p className="text-gray-600 leading-relaxed mb-4">
-                  Soñamos con una congregación donde cada persona — sin importar edad, origen o historia — encuentre a Dios, sea formada en su fe y salga a cambiar su entorno.
+                  Nuestra visión es ser una iglesia profundamente centrada en Jesús y en Su Palabra. Anhelamos ver vidas transformadas, familias restauradas y una comunidad comprometida con vivir y reflejar el amor de Jesús en cada área de su vida.
                 </p>
                 <p className="text-gray-600 leading-relaxed">
-                  Nuestra visión es ver familias restauradas, jóvenes con propósito, misioneros enviados y una ciudad que experimente el amor de Dios a través de nuestras manos.
+                  No medimos el crecimiento únicamente por números, si no por un cambio de vida real y un compromiso genuino con Jesús.
                 </p>
                 <div className="flex flex-wrap gap-2 mt-6">
                   {['Fe viva', 'Comunidad real', 'Impacto social', 'Misión global'].map((tag) => (

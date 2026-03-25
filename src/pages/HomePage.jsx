@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { Play, Headphones, Calendar, ArrowRight, Quote, BookOpen } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { verse, sermons, podcasts, events } from '../data/mockData'
 import PodcastModal from '../components/PodcastModal'
 import SermonModal from '../components/SermonModal'
+import EventModal from '../components/EventModal'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -32,6 +33,7 @@ export default function HomePage() {
   const { user } = useAuth()
   const [selectedPodcast, setSelectedPodcast] = useState(null)
   const [selectedSermon, setSelectedSermon] = useState(null)
+  const [selectedEvent, setSelectedEvent] = useState(null)
   const featuredSermon = sermons[0]
   const featuredPodcast = podcasts[0]
   const upcomingEvents = events.slice(0, 3)
@@ -240,6 +242,7 @@ export default function HomePage() {
               key={event.id}
               initial="hidden" whileInView="show" viewport={{ once: true }}
               variants={fadeUp} custom={i}
+              onClick={() => setSelectedEvent(event)}
               className="card group cursor-pointer"
             >
               <div className="relative overflow-hidden h-44">
@@ -265,6 +268,10 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <AnimatePresence>
+        {selectedEvent && <EventModal event={selectedEvent} onClose={() => setSelectedEvent(null)} />}
+      </AnimatePresence>
     </div>
   )
 }

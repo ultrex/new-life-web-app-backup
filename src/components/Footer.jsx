@@ -77,7 +77,7 @@ export default function Footer() {
             <div className="space-y-3">
               <div className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-primary-400 flex-shrink-0 mt-0.5" />
-                <p className="text-white/50 text-sm">Av. de la Fe 123, Col. Esperanza<br />Monterrey, N.L. 64000</p>
+                <p className="text-white/50 text-sm">Medina del Campo, esquina con Calle Ronda 313,<br />Lomas de Zapopan, 45130 Zapopan, Jalisco</p>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-primary-400 flex-shrink-0" />
@@ -90,8 +90,7 @@ export default function Footer() {
             </div>
             <div className="mt-4 p-3 bg-white/5 rounded-xl border border-white/10">
               <p className="text-white/40 text-xs font-medium uppercase tracking-wide">Cultos</p>
-              <p className="text-white/70 text-sm mt-1">Domingo 9:00 AM · Domingo 11:30 AM</p>
-              <p className="text-white/70 text-sm">Miércoles 7:00 PM</p>
+              <p className="text-white/70 text-sm mt-1">Domingo 10:00 AM · Domingo 12:00 AM</p>
             </div>
           </div>
         </div>

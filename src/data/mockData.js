@@ -15,7 +15,7 @@ export const sermons = [
     date: '16 Mar 2026',
     duration: '48 min',
     category: 'Fe',
-    thumbnail: 'https://scontent.fgdl5-4.fna.fbcdn.net/v/t51.82787-15/619350353_18112844785716299_2221265931545720278_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeH8jeGRpLyVXy7Wqtqo8jOvW5pzT016pcpbmnNPTXqlylud_qgO2fg6wofvhfw2CZE&_nc_ohc=GjxQJz5-0LIQ7kNvwFO4_Jj&_nc_oc=AdoC0HMaloHZR0DWeArPOY0dwGNy5ywEJSxQgRJjkhjqfFKTC13RRRe40CrKmXeQf0mbC0lvhnDSHMypSdC3w5Nj&_nc_zt=23&_nc_ht=scontent.fgdl5-4.fna&_nc_gid=Yh5Tomere25AbTQMVUbhng&_nc_ss=7a32e&oh=00_Afy9-Y3PWmNGMXSoGPVWlJDYog7QUrepAcGD46_spTOfcA&oe=69C56379',
+    thumbnail: '/last_sermon_home.jpg',
     youtubeId: 'D6TRMar2XQ4',
     youtubeUrl: 'https://www.youtube.com/watch?v=D6TRMar2XQ4',
     featured: true,

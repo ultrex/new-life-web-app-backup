@@ -74,7 +74,7 @@ export const sermons = [
 
 // ── Canal de YouTube de la iglesia ────────────────────────────────────────────
 export const youtubeChannel = {
-  name: 'Iglesia Nueva Vida Oficial',
+  name: 'Centro Cristiano Nueva Vida Oficial',
   url: 'https://www.youtube.com/@IglesiaEvangélicaNuevaVida',
   handle: '@NuevaVidaIglesia',
 }

@@ -11,10 +11,15 @@ import SermonsPage from './pages/SermonsPage'
 import PodcastsPage from './pages/PodcastsPage'
 import EventsPage from './pages/EventsPage'
 import ResourcesPage from './pages/ResourcesPage'
-import MissionariesPage from './pages/MissionariesPage'
+import EsperanzaPage from './pages/EsperanzaPage'
+import EsperanzaDetallePage from './pages/EsperanzaDetallePage'
 import BooksPage from './pages/BooksPage'
 import ServicesPage from './pages/ServicesPage'
 import AboutPage from './pages/AboutPage'
+import LoQueCreemosPage from './pages/LoQueCreemosPage'
+import HistoriaPage from './pages/HistoriaPage'
+import PastoresPage from './pages/PastoresPage'
+import MinisteriosPage from './pages/MinisteriosPage'
 
 function PageWrapper({ children, routeKey }) {
   return (
@@ -45,12 +50,17 @@ function AppRoutes() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/perfil" element={<PageWrapper routeKey="/perfil"><main><ProfilePage /></main></PageWrapper>} />
         <Route path="/" element={<PageWrapper routeKey="/"><main><HomePage /></main></PageWrapper>} />
-        <Route path="/nosotros" element={<PageWrapper routeKey="/nosotros"><main><AboutPage /></main></PageWrapper>} />
+        <Route path="/nosotros" element={<Navigate to="/nosotros/quienes-somos" replace />} />
+        <Route path="/nosotros/quienes-somos" element={<PageWrapper routeKey="/nosotros/quienes-somos"><main><LoQueCreemosPage /></main></PageWrapper>} />
+        <Route path="/nosotros/historia" element={<PageWrapper routeKey="/nosotros/historia"><main><HistoriaPage /></main></PageWrapper>} />
+        <Route path="/nosotros/pastores" element={<PageWrapper routeKey="/nosotros/pastores"><main><PastoresPage /></main></PageWrapper>} />
+        <Route path="/nosotros/ministerios" element={<PageWrapper routeKey="/nosotros/ministerios"><main><MinisteriosPage /></main></PageWrapper>} />
         <Route path="/predicas" element={<PageWrapper routeKey="/predicas"><main><SermonsPage /></main></PageWrapper>} />
         <Route path="/podcasts" element={<PageWrapper routeKey="/podcasts"><main><PodcastsPage /></main></PageWrapper>} />
         <Route path="/eventos" element={<PageWrapper routeKey="/eventos"><main><EventsPage /></main></PageWrapper>} />
         <Route path="/recursos" element={<PageWrapper routeKey="/recursos"><main><ResourcesPage /></main></PageWrapper>} />
-        <Route path="/misioneros" element={<PageWrapper routeKey="/misioneros"><main><MissionariesPage /></main></PageWrapper>} />
+        <Route path="/esperanza" element={<PageWrapper routeKey="/esperanza"><main><EsperanzaPage /></main></PageWrapper>} />
+        <Route path="/esperanza/:id" element={<PageWrapper routeKey="/esperanza-detalle"><main><EsperanzaDetallePage /></main></PageWrapper>} />
         <Route path="/libros" element={<PageWrapper routeKey="/libros"><main><BooksPage /></main></PageWrapper>} />
         <Route path="/servicios" element={<PageWrapper routeKey="/servicios"><main><ServicesPage /></main></PageWrapper>} />
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,18 +1,22 @@
 import { motion } from 'framer-motion'
-import {
-  Baby, BookOpen, Music, Users, Heart, Globe,
-} from 'lucide-react'
 import { services } from '../data/mockData'
 
-const iconMap = { Baby, BookOpen, Music, Users, Heart, Globe }
+const photoMap = {
+  1: 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=600&q=80', // Cuneros - bebé
+  2: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&q=80', // Librería - libros
+  3: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600&q=80', // Escuela música
+  4: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80', // Grupos de vida
+  5: 'https://images.unsplash.com/photo-1573497491765-dccce02b29df?w=600&q=80', // Consejería
+  6: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&q=80', // Misiones
+}
 
 const colorMap = {
-  pink:   { bg: 'bg-pink-50',   border: 'border-pink-100',   icon: 'bg-pink-100 text-pink-600',   dot: 'bg-pink-500' },
-  blue:   { bg: 'bg-blue-50',   border: 'border-blue-100',   icon: 'bg-blue-100 text-blue-600',   dot: 'bg-blue-500' },
-  purple: { bg: 'bg-purple-50', border: 'border-purple-100', icon: 'bg-purple-100 text-purple-600', dot: 'bg-purple-500' },
-  green:  { bg: 'bg-green-50',  border: 'border-green-100',  icon: 'bg-green-100 text-green-600',  dot: 'bg-green-500' },
-  red:    { bg: 'bg-red-50',    border: 'border-red-100',    icon: 'bg-red-100 text-red-600',      dot: 'bg-red-500' },
-  orange: { bg: 'bg-orange-50', border: 'border-orange-100', icon: 'bg-orange-100 text-orange-600', dot: 'bg-orange-500' },
+  pink:   { border: 'border-pink-100',   dot: 'bg-pink-500',   overlay: '#ec489960' },
+  blue:   { border: 'border-blue-100',   dot: 'bg-blue-500',   overlay: '#3b82f660' },
+  purple: { border: 'border-purple-100', dot: 'bg-purple-500', overlay: '#8b5cf660' },
+  green:  { border: 'border-green-100',  dot: 'bg-green-500',  overlay: '#10b98160' },
+  red:    { border: 'border-red-100',    dot: 'bg-red-500',    overlay: '#ef444460' },
+  orange: { border: 'border-orange-100', dot: 'bg-orange-500', overlay: '#f9731660' },
 }
 
 export default function ServicesPage() {
@@ -34,7 +38,6 @@ export default function ServicesPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, i) => {
-            const Icon = iconMap[service.icon] || Heart
             const c = colorMap[service.color]
 
             return (
@@ -43,22 +46,32 @@ export default function ServicesPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.08 }}
-                className={`card p-7 border ${c.border} hover:shadow-lg transition-shadow`}
+                className={`card border ${c.border} hover:shadow-lg transition-shadow overflow-hidden flex flex-col`}
               >
-                <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-5 ${c.icon}`}>
-                  <Icon className="w-7 h-7" />
+                {/* Foto */}
+                <div className="relative h-44 overflow-hidden">
+                  <img
+                    src={photoMap[service.id]}
+                    alt={service.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${c.overlay} 0%, transparent 60%)` }} />
+                  <h3 className="absolute bottom-3 left-4 font-serif text-lg font-bold text-white drop-shadow">
+                    {service.title}
+                  </h3>
                 </div>
 
-                <h3 className="font-serif text-xl font-bold text-primary-800 mb-2">{service.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed mb-5">{service.description}</p>
+                <div className="p-6 flex flex-col flex-1">
+                  <p className="text-gray-500 text-sm leading-relaxed mb-5">{service.description}</p>
 
-                <div className="space-y-2">
-                  {service.details.map((detail, j) => (
-                    <div key={j} className="flex items-center gap-2.5">
-                      <div className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${c.dot}`} />
-                      <p className="text-gray-600 text-sm">{detail}</p>
-                    </div>
-                  ))}
+                  <div className="space-y-2 mt-auto">
+                    {service.details.map((detail, j) => (
+                      <div key={j} className="flex items-center gap-2.5">
+                        <div className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${c.dot}`} />
+                        <p className="text-gray-600 text-sm">{detail}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </motion.div>
             )

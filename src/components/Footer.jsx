@@ -10,12 +10,15 @@ const socialLinks = [
 
 const footerLinks = [
   { label: 'Inicio', to: '/' },
-  { label: 'Nosotros', to: '/nosotros' },
+  { label: 'Lo que creemos', to: '/nosotros/quienes-somos' },
+  { label: 'Historia', to: '/nosotros/historia' },
+  { label: 'Pastores', to: '/nosotros/pastores' },
+  { label: 'Ministerios', to: '/nosotros/ministerios' },
   { label: 'Prédicas', to: '/predicas' },
   { label: 'Podcasts', to: '/podcasts' },
   { label: 'Eventos', to: '/eventos' },
   { label: 'Recursos', to: '/recursos' },
-  { label: 'Misioneros', to: '/misioneros' },
+  { label: 'Esperanza para la ciudad', to: '/esperanza' },
   { label: 'Librería', to: '/libros' },
   { label: 'Servicios', to: '/servicios' },
 ]

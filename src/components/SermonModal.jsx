@@ -89,7 +89,7 @@ export default function SermonModal({ sermon, onClose }) {
                   <p className="font-semibold text-gray-800 leading-tight">{sermon.pastor}</p>
                   <div className="flex items-center gap-1.5 text-gray-400 text-xs mt-0.5">
                     <User className="w-3.5 h-3.5" />
-                    Iglesia Nueva Vida
+                    Centro Cristiano Nueva Vida
                   </div>
                 </div>
               </div>

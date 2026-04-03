@@ -24,7 +24,7 @@ const pastores = [
     rol: 'Pastor Principal',
     descripcion: 'Con más de 25 años de ministerio, el Pastor Juan ha dedicado su vida a ver vidas transformadas por el evangelio de Cristo. Su pasión por la Palabra de Dios y su amor genuino por las personas han sido el motor de crecimiento de Centro Cristiano Nueva Vida. Antes de su llamado al ministerio a tiempo completo, estudió teología en el Seminario Bíblico Nacional y completó una maestría en liderazgo cristiano. Es esposo, padre de tres hijos y abuelo de dos nietos.',
     frase: '"No vine a ser servido, sino a servir. Ese es el corazón del evangelio."',
-    foto: 'https://scontent.fgdl5-2.fna.fbcdn.net/v/t51.82787-15/527568053_18095305285716299_3874986060576826272_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeH-y-bMNhMv9Z_LtGb07p-tIf_NhYxv78Uh_82FjG_vxZHTUwJLDJZZzQ42a95Zouc&_nc_ohc=22EIEiAidOEQ7kNvwF8pvzh&_nc_oc=AdqxLAyNQMlMFPNhP9Nlt-R26qZJqGF5r-2xwJfsNtMIqKshPY19yrqUoJ2dDxopjamV17BnFXuJiX0ZbL5XhEea&_nc_zt=23&_nc_ht=scontent.fgdl5-2.fna&_nc_gid=lpYDQ2VyNz8KEhB8NvYcWg&_nc_ss=7a32e&oh=00_Afwbb_doLKvxsgpUYbkTvKErrjTuEOaSl_SusHZPtJtifA&oe=69CE724A',
+    foto: '/pastor1.jpg',
     color: '#35B8D8',
   },
   {
@@ -32,7 +32,7 @@ const pastores = [
     rol: 'Pastor Asociado',
     descripcion: 'El Pastor Carlos se unió al equipo pastoral hace 12 años tras sentir el llamado de Dios a servir a la comunidad de Nueva Vida. Su ministerio se enfoca especialmente en el discipulado de jóvenes y familias, acompañando a cada persona en su caminar de fe. Es graduado del Instituto Bíblico y ha realizado viajes misioneros a más de 5 países. Su esposa María colabora activamente en el ministerio de mujeres de la iglesia.',
     frase: '"Hacer discípulos no es un programa, es un estilo de vida."',
-    foto: 'https://scontent.fgdl5-2.fna.fbcdn.net/v/t51.82787-15/527243391_18095305141716299_7984493122972783498_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeGKnaMqCkLlhcU-KcTjqIuHtOQHYlFdwI605AdiUV3AjoSdReeK9ygOEOzxLifzKDE&_nc_ohc=lvMR-BJRTGsQ7kNvwFzv1g8&_nc_oc=Adr8l2n60_-ZJZ2IqaRmuST4I_EXzc9jU2URh6eTUxfgAIHS4Qb5gAY52hvg_DEGO5y-QE5MhHe9lTS_Ye5B3m_q&_nc_zt=23&_nc_ht=scontent.fgdl5-2.fna&_nc_gid=UHRMdJtj1ZQoY0G-Nl4V8A&_nc_ss=7a32e&oh=00_AfzkJ2TcgIv5NcywAGSzSBAgCnelqzHieCXX9mke9E35Ww&oe=69CE73A1',
+    foto: '/pastor2.jpg',
     color: '#3BAD8A',
   },
 ]

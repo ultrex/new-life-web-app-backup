@@ -13,9 +13,10 @@ import EventsPage from './pages/EventsPage'
 import ResourcesPage from './pages/ResourcesPage'
 import EsperanzaPage from './pages/EsperanzaPage'
 import EsperanzaDetallePage from './pages/EsperanzaDetallePage'
+import CelulasPage from './pages/CelulasPage'
+import CelulaDetallePage from './pages/CelulaDetallePage'
 import BooksPage from './pages/BooksPage'
 import ServicesPage from './pages/ServicesPage'
-import AboutPage from './pages/AboutPage'
 import LoQueCreemosPage from './pages/LoQueCreemosPage'
 import HistoriaPage from './pages/HistoriaPage'
 import PastoresPage from './pages/PastoresPage'
@@ -61,6 +62,8 @@ function AppRoutes() {
         <Route path="/recursos" element={<PageWrapper routeKey="/recursos"><main><ResourcesPage /></main></PageWrapper>} />
         <Route path="/esperanza" element={<PageWrapper routeKey="/esperanza"><main><EsperanzaPage /></main></PageWrapper>} />
         <Route path="/esperanza/:id" element={<PageWrapper routeKey="/esperanza-detalle"><main><EsperanzaDetallePage /></main></PageWrapper>} />
+        <Route path="/celulas" element={<PageWrapper routeKey="/celulas"><main><CelulasPage /></main></PageWrapper>} />
+        <Route path="/celulas/:id" element={<PageWrapper routeKey="/celula-detalle"><main><CelulaDetallePage /></main></PageWrapper>} />
         <Route path="/libros" element={<PageWrapper routeKey="/libros"><main><BooksPage /></main></PageWrapper>} />
         <Route path="/servicios" element={<PageWrapper routeKey="/servicios"><main><ServicesPage /></main></PageWrapper>} />
         <Route path="*" element={<Navigate to="/" replace />} />

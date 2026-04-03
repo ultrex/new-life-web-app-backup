@@ -18,7 +18,6 @@ const navLinks = [
   { to: '/eventos', label: 'Eventos' },
   { to: '/recursos', label: 'Recursos' },
   { to: '/esperanza', label: 'Esperanza para la ciudad' },
-  { to: '/libros', label: 'Librería' },
   { to: '/servicios', label: 'Servicios' },
 ]
 
@@ -71,9 +70,8 @@ export default function Navbar() {
               className="w-9 h-9 rounded-xl object-cover shadow-sm"
             />
             <div className="leading-tight">
-              <p className="text-gray-400 text-xs uppercase tracking-widest">Centro Cristiano</p>
-              <p className="font-serif font-bold text-base bg-brand-gradient bg-clip-text text-transparent"
-                 style={{ backgroundImage: 'linear-gradient(135deg, #35B8D8, #3BAD8A)' }}>
+              <p className="text-gray-400 uppercase tracking-widest" style={{ fontSize: '10px' }}>Centro Cristiano</p>
+              <p className="font-serif font-bold bg-brand-gradient bg-clip-text text-transparent" style={{ fontSize: '14px', backgroundImage: 'linear-gradient(135deg, #35B8D8, #3BAD8A)' }}>
                 Nueva Vida
               </p>
             </div>

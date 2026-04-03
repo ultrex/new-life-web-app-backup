@@ -1,13 +1,15 @@
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { services } from '../data/mockData'
 
 const photoMap = {
-  1: 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=600&q=80', // Cuneros - bebé
-  2: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&q=80', // Librería - libros
-  3: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600&q=80', // Escuela música
-  4: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80', // Grupos de vida
-  5: 'https://images.unsplash.com/photo-1573497491765-dccce02b29df?w=600&q=80', // Consejería
-  6: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&q=80', // Misiones
+  1: 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=600&q=80',
+  2: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&q=80',
+  3: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600&q=80',
+  4: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80',
+  5: 'https://images.unsplash.com/photo-1573497491765-dccce02b29df?w=600&q=80',
+  6: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&q=80',
+  7: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=600&q=80',
 }
 
 const colorMap = {
@@ -17,6 +19,7 @@ const colorMap = {
   green:  { border: 'border-green-100',  dot: 'bg-green-500',  overlay: '#10b98160' },
   red:    { border: 'border-red-100',    dot: 'bg-red-500',    overlay: '#ef444460' },
   orange: { border: 'border-orange-100', dot: 'bg-orange-500', overlay: '#f9731660' },
+  teal:   { border: 'border-teal-100',   dot: 'bg-teal-500',   overlay: '#0d9488aa' },
 }
 
 export default function ServicesPage() {
@@ -38,7 +41,8 @@ export default function ServicesPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, i) => {
-            const c = colorMap[service.color]
+            const c = colorMap[service.color] ?? colorMap.green
+            const Wrapper = service.link ? Link : 'div'
 
             return (
               <motion.div
@@ -46,33 +50,37 @@ export default function ServicesPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.08 }}
-                className={`card border ${c.border} hover:shadow-lg transition-shadow overflow-hidden flex flex-col`}
               >
-                {/* Foto */}
-                <div className="relative h-44 overflow-hidden">
-                  <img
-                    src={photoMap[service.id]}
-                    alt={service.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${c.overlay} 0%, transparent 60%)` }} />
-                  <h3 className="absolute bottom-3 left-4 font-serif text-lg font-bold text-white drop-shadow">
-                    {service.title}
-                  </h3>
-                </div>
-
-                <div className="p-6 flex flex-col flex-1">
-                  <p className="text-gray-500 text-sm leading-relaxed mb-5">{service.description}</p>
-
-                  <div className="space-y-2 mt-auto">
-                    {service.details.map((detail, j) => (
-                      <div key={j} className="flex items-center gap-2.5">
-                        <div className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${c.dot}`} />
-                        <p className="text-gray-600 text-sm">{detail}</p>
-                      </div>
-                    ))}
+                <Wrapper
+                  {...(service.link ? { to: service.link } : {})}
+                  className={`card border ${c.border} hover:shadow-lg transition-shadow overflow-hidden flex flex-col h-full ${service.link ? 'cursor-pointer group' : ''}`}
+                >
+                  {/* Foto */}
+                  <div className="relative h-44 overflow-hidden">
+                    <img
+                      src={photoMap[service.id]}
+                      alt={service.title}
+                      className={`w-full h-full object-cover ${service.link ? 'group-hover:scale-105 transition-transform duration-500' : ''}`}
+                    />
+                    <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${c.overlay} 0%, transparent 60%)` }} />
+                    <h3 className="absolute bottom-3 left-4 font-serif text-lg font-bold text-white drop-shadow">
+                      {service.title}
+                    </h3>
                   </div>
-                </div>
+
+                  <div className="p-6 flex flex-col flex-1">
+                    <p className="text-gray-500 text-sm leading-relaxed mb-5">{service.description}</p>
+
+                    <div className="space-y-2 mt-auto">
+                      {service.details.map((detail, j) => (
+                        <div key={j} className="flex items-center gap-2.5">
+                          <div className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${c.dot}`} />
+                          <p className="text-gray-600 text-sm">{detail}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </Wrapper>
               </motion.div>
             )
           })}

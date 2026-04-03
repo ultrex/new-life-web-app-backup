@@ -1,18 +1,58 @@
 import { useState } from 'react'
 import { useNavigate, Navigate, Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Check, ArrowLeft, ChevronRight } from 'lucide-react'
+import { Check, ArrowLeft, ChevronRight, Eye, EyeOff, AlertCircle } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
 const COMO_SUPO = ['Redes sociales', 'Un amigo o familiar', 'Google', 'Pasé por aquí', 'Otro']
 
 const emptyForm = {
-  nombre: '', apellido: '', email: '', password: '', telefono: '',
-  direccion: '', comoSupo: '',
+  nombre: '', apellido: '', email: '', password: '', confirmPassword: '', telefono: '',
+  fechaNacimiento: '', esMiembro: false, direccion: '', comoSupo: '',
   asiste: false, bautizado: false, discipulado: false,
 }
 
 const emptyLogin = { email: '', password: '' }
+
+function ErrorModal({ message, onClose }) {
+  return (
+    <AnimatePresence>
+      {message && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-[500] flex items-center justify-center px-4"
+          style={{ background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(4px)' }}
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ scale: 0.85, y: 20 }}
+            animate={{ scale: 1, y: 0 }}
+            exit={{ scale: 0.85, y: 20 }}
+            transition={{ type: 'spring', damping: 20, stiffness: 300 }}
+            className="bg-white rounded-3xl shadow-2xl p-8 max-w-sm w-full text-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
+              style={{ background: 'linear-gradient(135deg, #fee2e2, #fecaca)' }}>
+              <AlertCircle className="w-8 h-8 text-red-500" />
+            </div>
+            <h3 className="font-serif text-xl font-bold text-gray-800 mb-2">Algo salió mal</h3>
+            <p className="text-gray-500 text-sm leading-relaxed mb-6">{message}</p>
+            <button
+              onClick={onClose}
+              className="w-full py-3 rounded-2xl font-semibold text-white transition-all"
+              style={{ background: 'linear-gradient(135deg, #35B8D8, #3BAD8A)' }}
+            >
+              Entendido
+            </button>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+}
 
 const Toggle = ({ value, onChange, label }) => (
   <button
@@ -47,6 +87,9 @@ export default function LoginPage() {
   const [form, setForm] = useState(emptyForm)
   const [loginForm, setLoginForm] = useState(emptyLogin)
   const [error, setError] = useState('')
+  const [showPass, setShowPass] = useState(false)
+  const [showConfirm, setShowConfirm] = useState(false)
+  const [showLoginPass, setShowLoginPass] = useState(false)
 
   if (isAuthenticated) return <Navigate to="/" replace />
 
@@ -64,13 +107,21 @@ export default function LoginPage() {
 
   const handleRegister = (e) => {
     e.preventDefault()
+    doRegister()
+  }
+
+  const doRegister = () => {
     setError('')
     const result = register(form)
     if (!result.ok) return setError(result.error)
-    navigate('/perfil')
+    navigate('/')
   }
 
-  const step1Valid = form.nombre.trim() && form.apellido.trim() && form.email.trim() && form.password.trim() && form.telefono.trim()
+  const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())
+  const passwordValida = form.password.length >= 8
+  const passwordsCoinciden = form.password === form.confirmPassword
+  const telefonoValido = /^[+]?[\d\s\-().]{8,15}$/.test(form.telefono.trim())
+  const step1Valid = form.nombre.trim().length >= 2 && form.apellido.trim().length >= 2 && emailValido && passwordValida && passwordsCoinciden && form.confirmPassword && telefonoValido && form.fechaNacimiento
   const step2Valid = form.comoSupo
 
   return (
@@ -80,6 +131,7 @@ export default function LoginPage() {
       <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full blur-3xl" style={{ background: 'radial-gradient(circle, #35B8D820, transparent)' }} />
       <div className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full blur-3xl" style={{ background: 'radial-gradient(circle, #3BAD8A20, transparent)' }} />
 
+      <ErrorModal message={error} onClose={() => setError('')} />
       <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} className="relative w-full max-w-md">
 
         {/* Header */}
@@ -108,7 +160,7 @@ export default function LoginPage() {
           {/* Step bar (registro) */}
           {mode === 'register' && (
             <div className="flex">
-              {[1, 2, 3].map((s) => (
+              {(form.esMiembro ? [1] : [1, 2, 3]).map((s) => (
                 <div key={s} className="flex-1 h-1 transition-all duration-500"
                   style={s <= step ? { background: 'linear-gradient(90deg, #35B8D8, #3BAD8A)' } : { background: '#f3f4f6' }} />
               ))}
@@ -131,13 +183,23 @@ export default function LoginPage() {
                   <div className="space-y-4">
                     <Field label="Correo electrónico">
                       <input className="input" type="email" placeholder="correo@ejemplo.com" value={loginForm.email} onChange={setL('email')} />
+                      {loginForm.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(loginForm.email.trim()) && (
+                        <p className="text-red-400 text-xs mt-1">Ingresa un correo válido</p>
+                      )}
                     </Field>
                     <Field label="Contraseña">
-                      <input className="input" type="password" placeholder="••••••••" value={loginForm.password} onChange={setL('password')} />
+                      <div className="relative">
+                        <input className="input pr-10" type={showLoginPass ? 'text' : 'password'} placeholder="Mínimo 8 caracteres" value={loginForm.password} onChange={setL('password')} />
+                        <button type="button" onClick={() => setShowLoginPass(!showLoginPass)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                          {showLoginPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                        </button>
+                      </div>
+                      {loginForm.password && loginForm.password.length < 8 && (
+                        <p className="text-red-400 text-xs mt-1">Mínimo 8 caracteres</p>
+                      )}
                     </Field>
                   </div>
-                  {error && <p className="text-red-500 text-sm text-center">{error}</p>}
-                  <button type="submit" disabled={!loginForm.email.trim() || !loginForm.password.trim()}
+                  <button type="submit" disabled={!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(loginForm.email.trim()) || loginForm.password.length < 8}
                     className="btn-primary w-full disabled:opacity-40 disabled:cursor-not-allowed">
                     Entrar
                   </button>
@@ -164,24 +226,59 @@ export default function LoginPage() {
                     <div className="grid grid-cols-2 gap-3">
                       <Field label="Nombre">
                         <input className="input" placeholder="Nombre" value={form.nombre} onChange={set('nombre')} />
+                        {form.nombre && form.nombre.trim().length < 2 && (
+                          <p className="text-red-400 text-xs mt-1">Mínimo 2 caracteres</p>
+                        )}
                       </Field>
                       <Field label="Apellido">
                         <input className="input" placeholder="Apellido" value={form.apellido} onChange={set('apellido')} />
+                        {form.apellido && form.apellido.trim().length < 2 && (
+                          <p className="text-red-400 text-xs mt-1">Mínimo 2 caracteres</p>
+                        )}
                       </Field>
                     </div>
                     <Field label="Correo electrónico">
                       <input className="input" type="email" placeholder="correo@ejemplo.com" value={form.email} onChange={set('email')} />
+                      {form.email && !emailValido && (
+                        <p className="text-red-400 text-xs mt-1">Ingresa un correo válido</p>
+                      )}
                     </Field>
                     <Field label="Contraseña">
-                      <input className="input" type="password" placeholder="••••••••" value={form.password} onChange={set('password')} />
+                      <div className="relative">
+                        <input className="input pr-10" type={showPass ? 'text' : 'password'} placeholder="Mínimo 8 caracteres" value={form.password} onChange={set('password')} />
+                        <button type="button" onClick={() => setShowPass(!showPass)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                          {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                        </button>
+                      </div>
+                      {form.password && !passwordValida && (
+                        <p className="text-red-400 text-xs mt-1">Mínimo 8 caracteres</p>
+                      )}
+                    </Field>
+                    <Field label="Confirmar contraseña">
+                      <div className="relative">
+                        <input className="input pr-10" type={showConfirm ? 'text' : 'password'} placeholder="Repite tu contraseña" value={form.confirmPassword} onChange={set('confirmPassword')} />
+                        <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                          {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                        </button>
+                      </div>
+                      {form.confirmPassword && !passwordsCoinciden && (
+                        <p className="text-red-400 text-xs mt-1">Las contraseñas no coinciden</p>
+                      )}
                     </Field>
                     <Field label="Teléfono">
                       <input className="input" type="tel" placeholder="+52 000 000 0000" value={form.telefono} onChange={set('telefono')} />
+                      {form.telefono && !telefonoValido && (
+                        <p className="text-red-400 text-xs mt-1">Ingresa un teléfono válido</p>
+                      )}
                     </Field>
+                    <Field label="Fecha de nacimiento">
+                      <input className="input" type="date" value={form.fechaNacimiento} onChange={set('fechaNacimiento')} />
+                    </Field>
+                    <Toggle value={form.esMiembro} onChange={(v) => setForm({ ...form, esMiembro: v })} label="Ya soy miembro de la iglesia" />
                   </div>
-                  <button onClick={() => { setError(''); setStep(2) }} disabled={!step1Valid}
+                  <button onClick={() => { form.esMiembro ? doRegister() : setStep(2) }} disabled={!step1Valid}
                     className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
-                    Continuar <ChevronRight className="w-4 h-4" />
+                    {form.esMiembro ? 'Registrarme' : <><span>Continuar</span><ChevronRight className="w-4 h-4" /></>}
                   </button>
                   <p className="text-center text-sm text-gray-400">
                     ¿Ya tienes cuenta?{' '}

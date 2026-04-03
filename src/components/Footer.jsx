@@ -19,7 +19,6 @@ const footerLinks = [
   { label: 'Eventos', to: '/eventos' },
   { label: 'Recursos', to: '/recursos' },
   { label: 'Esperanza para la ciudad', to: '/esperanza' },
-  { label: 'Librería', to: '/libros' },
   { label: 'Servicios', to: '/servicios' },
 ]
 

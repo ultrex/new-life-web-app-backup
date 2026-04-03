@@ -36,13 +36,36 @@ export function AuthProvider({ children }) {
     return { ok: true }
   }
 
+  const updateUser = (updates) => {
+    const users = getUsers()
+    const idx = users.findIndex((u) => u.email === user.email)
+    if (idx === -1) return { ok: false, error: 'Usuario no encontrado.' }
+    const updated = { ...users[idx], ...updates, email: users[idx].email }
+    users[idx] = updated
+    saveUsers(users)
+    const { password, ...safeUser } = updated
+    setUser(safeUser)
+    localStorage.setItem(SESSION_KEY, JSON.stringify(safeUser))
+    return { ok: true }
+  }
+
+  const updatePassword = (currentPassword, newPassword) => {
+    const users = getUsers()
+    const idx = users.findIndex((u) => u.email === user.email)
+    if (idx === -1) return { ok: false, error: 'Usuario no encontrado.' }
+    if (users[idx].password !== currentPassword) return { ok: false, error: 'La contraseña actual es incorrecta.' }
+    users[idx] = { ...users[idx], password: newPassword }
+    saveUsers(users)
+    return { ok: true }
+  }
+
   const logout = () => {
     setUser(null)
     localStorage.removeItem(SESSION_KEY)
   }
 
   return (
-    <AuthContext.Provider value={{ user, login, register, logout, isAuthenticated: !!user }}>
+    <AuthContext.Provider value={{ user, login, register, logout, updateUser, updatePassword, isAuthenticated: !!user }}>
       {children}
     </AuthContext.Provider>
   )

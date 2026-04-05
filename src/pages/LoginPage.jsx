@@ -136,7 +136,9 @@ export default function LoginPage() {
 
         {/* Header */}
         <div className="text-center mb-8">
-          <img src="/logo.jpg" alt="Nueva Vida" className="w-20 h-20 rounded-2xl mx-auto mb-4 shadow-2xl object-cover" />
+          <Link to="/">
+            <img src="/logo.jpg" alt="Nueva Vida" className="w-20 h-20 rounded-2xl mx-auto mb-4 shadow-2xl object-cover hover:opacity-90 transition-opacity" />
+          </Link>
           <h1 className="text-white font-serif text-3xl font-bold">Nueva Vida</h1>
           <p className="text-white/60 text-sm mt-1">Bienvenido a nuestra comunidad</p>
         </div>

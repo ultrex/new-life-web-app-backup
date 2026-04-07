@@ -20,7 +20,7 @@ export const noticias = [
     fechas: ['8 de febrero, 2026'],
     lugar: 'Centro de Rehabilitación Nueva Esperanza',
     fotos: [
-      'https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=1200&q=85',
+      '/note2.jpeg',
       'https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=1200&q=85',
     ],
     categoria: 'Apoyo social',

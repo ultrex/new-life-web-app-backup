@@ -8,7 +8,7 @@ const COMO_SUPO = ['Redes sociales', 'Un amigo o familiar', 'Google', 'Pasé por
 
 const emptyForm = {
   nombre: '', apellido: '', email: '', password: '', confirmPassword: '', telefono: '',
-  fechaNacimiento: '', esMiembro: false, direccion: '', comoSupo: '',
+  fechaNacimiento: '', esMiembro: false, comoSupo: '',
   asiste: false, bautizado: false, discipulado: false,
 }
 
@@ -122,7 +122,7 @@ export default function LoginPage() {
   const passwordsCoinciden = form.password === form.confirmPassword
   const telefonoValido = /^[+]?[\d\s\-().]{8,15}$/.test(form.telefono.trim())
   const step1Valid = form.nombre.trim().length >= 2 && form.apellido.trim().length >= 2 && emailValido && passwordValida && passwordsCoinciden && form.confirmPassword && telefonoValido && form.fechaNacimiento
-  const step2Valid = form.comoSupo
+  const step2Valid = form.comoSupo !== ''
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-10 relative overflow-hidden"
@@ -162,7 +162,7 @@ export default function LoginPage() {
           {/* Step bar (registro) */}
           {mode === 'register' && (
             <div className="flex">
-              {(form.esMiembro ? [1] : [1, 2, 3]).map((s) => (
+              {(form.esMiembro ? [1] : [1, 2]).map((s) => (
                 <div key={s} className="flex-1 h-1 transition-all duration-500"
                   style={s <= step ? { background: 'linear-gradient(90deg, #35B8D8, #3BAD8A)' } : { background: '#f3f4f6' }} />
               ))}
@@ -221,7 +221,7 @@ export default function LoginPage() {
                   className="space-y-5"
                 >
                   <div>
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1">Paso 1 de 3</p>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1">Paso 1 de 2</p>
                     <h2 className="text-2xl font-serif font-bold text-primary-800">Datos personales</h2>
                   </div>
                   <div className="space-y-4">
@@ -291,57 +291,33 @@ export default function LoginPage() {
                 </motion.div>
               )}
 
-              {/* ── REGISTRO PASO 2 — Contacto ── */}
+              {/* ── REGISTRO PASO 2 — Fe y origen ── */}
               {mode === 'register' && step === 2 && (
-                <motion.div key="reg-2"
+                <motion.form key="reg-2"
                   initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }}
-                  className="space-y-5"
+                  onSubmit={handleRegister} className="space-y-5"
                 >
                   <div>
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1">Paso 2 de 3</p>
-                    <h2 className="text-2xl font-serif font-bold text-primary-800">Tu ubicación</h2>
+                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1">Paso 2 de 2</p>
+                    <h2 className="text-2xl font-serif font-bold text-primary-800">Tu caminar de fe</h2>
+                    <p className="text-gray-400 text-sm mt-1">Cuéntanos un poco más, {form.nombre}</p>
                   </div>
                   <div className="space-y-4">
-                    <Field label="Dirección">
-                      <textarea className="input resize-none" rows={3} placeholder="Calle, colonia, ciudad" value={form.direccion} onChange={set('direccion')} />
-                    </Field>
                     <Field label="¿Cómo supo de nosotros?">
                       <select className="input" value={form.comoSupo} onChange={set('comoSupo')}>
                         <option value="">Selecciona una opción</option>
                         {COMO_SUPO.map((o) => <option key={o} value={o}>{o}</option>)}
                       </select>
                     </Field>
+                    <div className="space-y-2">
+                      <Toggle value={form.asiste} onChange={(v) => setForm({ ...form, asiste: v })} label="Asistes a una iglesia" />
+                      <Toggle value={form.bautizado} onChange={(v) => setForm({ ...form, bautizado: v })} label="Estás bautizado" />
+                      <Toggle value={form.discipulado} onChange={(v) => setForm({ ...form, discipulado: v })} label="Has tomado un discipulado" />
+                    </div>
                   </div>
                   <div className="flex gap-3">
                     <button type="button" onClick={() => setStep(1)} className="btn-outline flex-1">Atrás</button>
-                    <button onClick={() => setStep(3)} disabled={!step2Valid}
-                      className="btn-primary flex-1 flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
-                      Continuar <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </motion.div>
-              )}
-
-              {/* ── REGISTRO PASO 3 — Fe ── */}
-              {mode === 'register' && step === 3 && (
-                <motion.form key="reg-3"
-                  initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }}
-                  onSubmit={handleRegister} className="space-y-5"
-                >
-                  <div>
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-1">Paso 3 de 3</p>
-                    <h2 className="text-2xl font-serif font-bold text-primary-800">Tu caminar de fe</h2>
-                    <p className="text-gray-400 text-sm mt-1">Cuéntanos un poco más, {form.nombre}</p>
-                  </div>
-                  <div className="space-y-3">
-                    <Toggle value={form.asiste} onChange={(v) => setForm({ ...form, asiste: v })} label="Asistes a una iglesia" />
-                    <Toggle value={form.bautizado} onChange={(v) => setForm({ ...form, bautizado: v })} label="Estás bautizado" />
-                    <Toggle value={form.discipulado} onChange={(v) => setForm({ ...form, discipulado: v })} label="Has tomado un discipulado" />
-                  </div>
-                  {error && <p className="text-red-500 text-sm text-center">{error}</p>}
-                  <div className="flex gap-3">
-                    <button type="button" onClick={() => setStep(2)} className="btn-outline flex-1">Atrás</button>
-                    <button type="submit" className="btn-primary flex-1">Registrarme</button>
+                    <button type="submit" disabled={!step2Valid} className="btn-primary flex-1 disabled:opacity-40 disabled:cursor-not-allowed">Registrarme</button>
                   </div>
                 </motion.form>
               )}

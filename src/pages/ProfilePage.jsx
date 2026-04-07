@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, Navigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { LogOut, Shield, Mail, Phone, MapPin, Calendar, BookMarked, Check, Users, Heart, Star, Pencil, X, Save, Eye, EyeOff, Lock } from 'lucide-react'
+import { LogOut, Shield, Mail, Phone, Calendar, BookMarked, Check, Users, Heart, Star, Pencil, X, Save, Eye, EyeOff, Lock } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
 const COMO_SUPO = ['Redes sociales', 'Un amigo o familiar', 'Google', 'Pasé por aquí', 'Otro']
@@ -94,7 +94,6 @@ export default function ProfilePage() {
       apellido: user.apellido || '',
       telefono: user.telefono || '',
       fechaNacimiento: user.fechaNacimiento || '',
-      direccion: user.direccion || '',
       comoSupo: user.comoSupo || '',
       asiste: user.asiste || false,
       bautizado: user.bautizado || false,
@@ -163,8 +162,7 @@ export default function ProfilePage() {
                   <InfoRow icon={Mail} label="Correo electrónico" value={user.email} color="#35B8D8" />
                   <InfoRow icon={Phone} label="Teléfono" value={user.telefono} color="#3BAD8A" />
                   <InfoRow icon={Calendar} label="Fecha de nacimiento" value={formatDate(user.fechaNacimiento)} color="#F59E0B" />
-                  <InfoRow icon={MapPin} label="Dirección" value={user.direccion || null} color="#8B5CF6" />
-                </div>
+                    </div>
               </div>
 
               {user.comoSupo && (
@@ -233,10 +231,6 @@ export default function ProfilePage() {
               <Field label="Fecha de nacimiento">
                 <input className="input" type="date" value={form.fechaNacimiento} onChange={set('fechaNacimiento')} />
                 {!form.fechaNacimiento && <p className="text-red-400 text-xs mt-1">Este campo es requerido</p>}
-              </Field>
-
-              <Field label="Dirección (opcional)">
-                <textarea className="input resize-none" rows={3} value={form.direccion} onChange={set('direccion')} />
               </Field>
 
               {!user.esMiembro && (

@@ -1,11 +1,9 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Play, Headphones, Calendar, ArrowRight, Quote, BookOpen } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { verse, sermons, podcasts, events } from '../data/mockData'
-import PodcastModal from '../components/PodcastModal'
-import SermonModal from '../components/SermonModal'
 import EventModal from '../components/EventModal'
 
 const fadeUp = {
@@ -31,8 +29,7 @@ const eventColors = {
 
 export default function HomePage() {
   const { user } = useAuth()
-  const [selectedPodcast, setSelectedPodcast] = useState(null)
-  const [selectedSermon, setSelectedSermon] = useState(null)
+  const navigate = useNavigate()
   const [selectedEvent, setSelectedEvent] = useState(null)
   const featuredSermon = sermons[0]
   const featuredPodcast = podcasts[0]
@@ -137,7 +134,7 @@ export default function HomePage() {
 
         <motion.div
           initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp}
-          onClick={() => setSelectedSermon(featuredSermon)}
+          onClick={() => navigate(`/predicas/${featuredSermon.id}`)}
           className="card md:flex overflow-hidden group cursor-pointer hover:ring-2 hover:ring-primary-200 transition-all md:h-72"
         >
           <div className="md:w-2/5 relative overflow-hidden h-72 md:h-full flex-shrink-0">
@@ -165,7 +162,6 @@ export default function HomePage() {
         </motion.div>
       </section>
 
-      {selectedSermon && <SermonModal sermon={selectedSermon} onClose={() => setSelectedSermon(null)} />}
 
       {/* ── ÚLTIMO PODCAST ───────────────────────────────────────── */}
       <section className="bg-primary-50/50 py-16">
@@ -182,7 +178,7 @@ export default function HomePage() {
 
           <motion.div
             initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp}
-            onClick={() => setSelectedPodcast(featuredPodcast)}
+            onClick={() => navigate(`/podcasts/${featuredPodcast.id}`)}
             className="card flex items-stretch p-0 group cursor-pointer hover:ring-2 hover:ring-primary-200 transition-all min-h-[280px] overflow-hidden"
           >
             <div className="relative flex-shrink-0 w-52 overflow-hidden">
@@ -220,9 +216,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {selectedPodcast && (
-        <PodcastModal pod={selectedPodcast} onClose={() => setSelectedPodcast(null)} />
-      )}
 
       {/* ── PRÓXIMOS EVENTOS ─────────────────────────────────────── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">

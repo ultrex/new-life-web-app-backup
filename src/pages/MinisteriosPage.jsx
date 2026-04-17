@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { Church, Users, Music, Globe, BookOpen, Baby, Heart, Zap } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Church, Users, Music, Globe, BookOpen, Baby, Heart, Zap, Handshake } from 'lucide-react'
 
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useRef(null)
@@ -82,6 +83,16 @@ const ministerios = [
     icon: Users,
     color: '#10B981',
   },
+  {
+    nombre: 'Esperanza para la Ciudad',
+    lider: 'Equipo Pastoral',
+    descripcion: 'Una iniciativa que extiende el amor de Cristo a los sectores más vulnerables de nuestra ciudad. A través de atención social, ayuda alimentaria y acompañamiento espiritual, buscamos ser luz y esperanza para quienes más lo necesitan.',
+    fotolider: null,
+    fotoministerio: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=80',
+    icon: Handshake,
+    color: '#E5704A',
+    link: '/esperanza',
+  },
 ]
 
 export default function MinisteriosPage() {
@@ -129,9 +140,10 @@ export default function MinisteriosPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {ministerios.map((min, i) => {
+              const Card = min.link ? Link : 'div'
               return (
                 <Reveal key={min.nombre} delay={i * 0.07}>
-                  <div className="bg-white rounded-3xl shadow-sm hover:shadow-md transition-all overflow-hidden h-full flex flex-col">
+                  <Card {...(min.link ? { to: min.link } : {})} className="bg-white rounded-3xl shadow-sm hover:shadow-md transition-all overflow-hidden h-full flex flex-col block">
                     {/* Foto del ministerio */}
                     <div className="relative h-44 overflow-hidden">
                       <img
@@ -177,13 +189,13 @@ export default function MinisteriosPage() {
                             {min.lider.split(' ').map(n => n[0]).slice(0, 2).join('')}
                           </div>
                         )}
-                        <div>
+                        <div className="flex-1">
                           <p className="text-sm font-semibold text-gray-700">{min.lider}</p>
                           <p className="text-xs text-gray-400">Líder del ministerio</p>
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </Card>
                 </Reveal>
               )
             })}

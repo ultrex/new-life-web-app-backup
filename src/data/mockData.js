@@ -79,8 +79,17 @@ export const youtubeChannel = {
   handle: '@NuevaVidaIglesia',
 }
 
+// ── Canal de Spotify de la iglesia ────────────────────────────────────────────
+export const spotifyChannel = {
+  name: 'Nueva Vida Podcast',
+  url: 'https://open.spotify.com/show/NuevaVidaIglesia',
+  handle: 'Nueva Vida en Spotify',
+}
+
 // ── Podcasts ──────────────────────────────────────────────────────────────────
-// youtubeId: reemplaza con el ID real del video (parte después de ?v= en la URL de YouTube)
+// youtubeId: ID del video de YouTube (parte después de ?v=)
+// spotifyUrl: URL del episodio en Spotify (opcional)
+// Si no tiene youtubeId, se muestra el player de Spotify en el modal
 export const podcasts = [
   {
     id: 1,
@@ -93,6 +102,7 @@ export const podcasts = [
     thumbnail: '/marcos.jpg',
     youtubeId: 'D6TRMar2XQ4',
     youtubeUrl: 'https://www.youtube.com/watch?v=D6TRMar2XQ4',
+    spotifyUrl: 'https://open.spotify.com/intl-es/track/0eI19vR5WZ12fuYcEFUVkw?si=26624cf9ca9d4d00',
     featured: true,
     topics: ['Gracia', 'Vida cotidiana', 'Fe'],
     description: 'En esta conversación el Pastor Roberto Salinas comparte cómo la gracia de Dios no es solo para los momentos grandes de la vida, sino el fundamento de cada día ordinario. Una plática honesta, profunda y llena de esperanza sobre vivir bajo la gracia en el trabajo, la familia y los momentos difíciles.',
@@ -114,6 +124,7 @@ export const podcasts = [
     thumbnail: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80',
     youtubeId: 'D6TRMar2XQ4',
     youtubeUrl: 'https://www.youtube.com/watch?v=D6TRMar2XQ4',
+    spotifyUrl: null,
     featured: false,
     topics: ['Familia', 'Matrimonio', 'Ministerio'],
     description: 'Javier y María Torres llevan 22 años sirviendo juntos en el ministerio. En esta entrevista hablan con total honestidad sobre los retos de equilibrar el llamado pastoral con la vida familiar, cómo han cuidado su matrimonio en medio de la demanda del ministerio, y qué le dirían a parejas que están iniciando este camino.',
@@ -135,6 +146,7 @@ export const podcasts = [
     thumbnail: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=800&q=80',
     youtubeId: 'D6TRMar2XQ4',
     youtubeUrl: 'https://www.youtube.com/watch?v=D6TRMar2XQ4',
+    spotifyUrl: 'https://open.spotify.com/intl-es/track/0eI19vR5WZ12fuYcEFUVkw?si=26624cf9ca9d4d00',
     featured: false,
     topics: ['Evangelismo', 'Misiones', 'Cultura'],
     description: 'El evangelismo ha cambiado radicalmente en los últimos años. Luis Hernández, con más de 15 años en misiones urbanas, analiza cómo compartir el evangelio en una cultura posmoderna, el papel de las redes sociales en el alcance, y por qué la autenticidad es hoy la herramienta evangelística más poderosa.',
@@ -143,6 +155,50 @@ export const podcasts = [
       'Evangelismo relacional: la estrategia más efectiva hoy',
       'Cómo usar redes sociales para alcanzar a tu generación',
       'Testimonios de alcance en contextos urbanos difíciles',
+    ],
+  },
+  {
+    id: 4,
+    title: 'El Sermón del Monte: Las Bienaventuranzas',
+    guest: 'Dr. Samuel Fuentes',
+    guestPhoto: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80',
+    church: 'Seminario Bíblico Nacional, CDMX',
+    date: '22 Feb 2026',
+    duration: '74 min',
+    thumbnail: 'https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=80',
+    youtubeId: 'D6TRMar2XQ4',
+    youtubeUrl: 'https://www.youtube.com/watch?v=D6TRMar2XQ4',
+    spotifyUrl: 'https://open.spotify.com/intl-es/track/0eI19vR5WZ12fuYcEFUVkw?si=26624cf9ca9d4d00',
+    featured: false,
+    topics: ['Estudio bíblico', 'Sermón del Monte', 'Fe'],
+    description: 'El Dr. Samuel Fuentes nos lleva versículo a versículo por las Bienaventuranzas de Mateo 5, uno de los pasajes más radicales y mal interpretados del Nuevo Testamento. Una enseñanza densa, académica y profundamente práctica sobre lo que significa vivir el reino de Dios hoy.',
+    keyPoints: [
+      'Contexto histórico y cultural del Sermón del Monte',
+      '¿Qué significaba "bienaventurado" en el mundo greco-romano?',
+      'Análisis de cada bienaventuranza y su aplicación actual',
+      'Por qué las bienaventuranzas son la descripción del discípulo, no la receta para serlo',
+    ],
+  },
+  {
+    id: 5,
+    title: 'Apocalipsis: Esperanza en Tiempos Difíciles',
+    guest: 'Mtra. Andrea Villanueva',
+    guestPhoto: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80',
+    church: 'Instituto Bíblico Nazareth, Monterrey',
+    date: '15 Feb 2026',
+    duration: '58 min',
+    thumbnail: 'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=800&q=80',
+    youtubeId: null,
+    youtubeUrl: null,
+    spotifyUrl: 'https://open.spotify.com/intl-es/track/0eI19vR5WZ12fuYcEFUVkw?si=26624cf9ca9d4d00',
+    featured: false,
+    topics: ['Estudio bíblico', 'Apocalipsis', 'Esperanza'],
+    description: 'Apocalipsis es quizás el libro más temido y más malinterpretado de la Biblia. La Mtra. Andrea Villanueva desmitifica su lenguaje simbólico y nos muestra que fue escrito como una carta de esperanza y resistencia para creyentes bajo persecución —un mensaje igual de vigente hoy.',
+    keyPoints: [
+      '¿Por qué Apocalipsis fue escrito en lenguaje simbólico?',
+      'El contexto histórico: la iglesia bajo el Imperio Romano',
+      'Los grandes temas: adoración, juicio, nueva creación',
+      'Cómo leer Apocalipsis sin obsesionarse con las profecías futuras',
     ],
   },
 ]

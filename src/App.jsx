@@ -21,6 +21,11 @@ import LoQueCreemosPage from './pages/LoQueCreemosPage'
 import HistoriaPage from './pages/HistoriaPage'
 import PastoresPage from './pages/PastoresPage'
 import MinisteriosPage from './pages/MinisteriosPage'
+import MisionesPage from './pages/MisionesPage'
+import MisioneroDetallePage from './pages/MisioneroDetallePage'
+import PredicaDetallePage from './pages/PredicaDetallePage'
+import PodcastDetallePage from './pages/PodcastDetallePage'
+import PrivacidadPage from './pages/PrivacidadPage'
 
 function PageWrapper({ children, routeKey }) {
   return (
@@ -57,7 +62,9 @@ function AppRoutes() {
         <Route path="/nosotros/pastores" element={<PageWrapper routeKey="/nosotros/pastores"><main><PastoresPage /></main></PageWrapper>} />
         <Route path="/nosotros/ministerios" element={<PageWrapper routeKey="/nosotros/ministerios"><main><MinisteriosPage /></main></PageWrapper>} />
         <Route path="/predicas" element={<PageWrapper routeKey="/predicas"><main><SermonsPage /></main></PageWrapper>} />
+        <Route path="/predicas/:id" element={<PageWrapper routeKey="/predica-detalle"><main><PredicaDetallePage /></main></PageWrapper>} />
         <Route path="/podcasts" element={<PageWrapper routeKey="/podcasts"><main><PodcastsPage /></main></PageWrapper>} />
+        <Route path="/podcasts/:id" element={<PageWrapper routeKey="/podcast-detalle"><main><PodcastDetallePage /></main></PageWrapper>} />
         <Route path="/eventos" element={<PageWrapper routeKey="/eventos"><main><EventsPage /></main></PageWrapper>} />
         <Route path="/recursos" element={<PageWrapper routeKey="/recursos"><main><ResourcesPage /></main></PageWrapper>} />
         <Route path="/esperanza" element={<PageWrapper routeKey="/esperanza"><main><EsperanzaPage /></main></PageWrapper>} />
@@ -66,6 +73,9 @@ function AppRoutes() {
         <Route path="/celulas/:id" element={<PageWrapper routeKey="/celula-detalle"><main><CelulaDetallePage /></main></PageWrapper>} />
         <Route path="/libros" element={<PageWrapper routeKey="/libros"><main><BooksPage /></main></PageWrapper>} />
         <Route path="/servicios" element={<PageWrapper routeKey="/servicios"><main><ServicesPage /></main></PageWrapper>} />
+        <Route path="/misiones" element={<PageWrapper routeKey="/misiones"><main><MisionesPage /></main></PageWrapper>} />
+        <Route path="/misiones/:id" element={<PageWrapper routeKey="/misiones-detalle"><main><MisioneroDetallePage /></main></PageWrapper>} />
+        <Route path="/privacidad" element={<PageWrapper routeKey="/privacidad"><main><PrivacidadPage /></main></PageWrapper>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       {!isLogin && <Footer />}

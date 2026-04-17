@@ -9,6 +9,7 @@ export default function CelulaDetallePage() {
   const celula = celulas.find((c) => c.id === Number(id))
   const [notaAbierta, setNotaAbierta] = useState(null)
 
+  if (!id) return null
   if (!celula) {
     return (
       <div className="min-h-screen flex items-center justify-center">

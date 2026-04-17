@@ -115,7 +115,7 @@ export default function ProfilePage() {
   const nombreValido = form.nombre?.trim().length >= 2
   const apellidoValido = form.apellido?.trim().length >= 2
   const telefonoValido = /^[+]?[\d\s\-().]{8,15}$/.test(form.telefono?.trim() || '')
-  const formValido = nombreValido && apellidoValido && telefonoValido && form.fechaNacimiento
+  const formValido = nombreValido && apellidoValido && telefonoValido
 
   return (
     <div className="min-h-screen" style={{ background: 'linear-gradient(180deg, #f0f9fa 0%, white 60%)' }}>
@@ -228,9 +228,8 @@ export default function ProfilePage() {
                 {form.telefono && !telefonoValido && <p className="text-red-400 text-xs mt-1">Ingresa un teléfono válido</p>}
               </Field>
 
-              <Field label="Fecha de nacimiento">
+              <Field label="Fecha de nacimiento (opcional)">
                 <input className="input" type="date" value={form.fechaNacimiento} onChange={set('fechaNacimiento')} />
-                {!form.fechaNacimiento && <p className="text-red-400 text-xs mt-1">Este campo es requerido</p>}
               </Field>
 
               {!user.esMiembro && (

@@ -43,6 +43,7 @@ export default function EsperanzaDetallePage() {
   const [galeriaOpen, setGaleriaOpen] = useState(false)
   const [fotoInicial, setFotoInicial] = useState(0)
 
+  if (!id) return null
   if (!nota) return <Navigate to="/esperanza" replace />
 
   const openGaleria = (i) => { setFotoInicial(i); setGaleriaOpen(true) }

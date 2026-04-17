@@ -1,8 +1,8 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import {
-  Heart, BookOpen, Globe, Users, Zap, Shield,
-  Star, Flame, HandHeart, Leaf, Church,
+  Heart, BookOpen, Users, Shield,
+  Star, Flame, Church,
 } from 'lucide-react'
 
 function Reveal({ children, delay = 0, className = '' }) {
@@ -54,32 +54,6 @@ const beliefs = [
   },
 ]
 
-const pillars = [
-  {
-    icon: HandHeart,
-    title: 'Amar a Dios',
-    body: 'Todo lo que hacemos nace del amor y la adoración a Dios, el centro de nuestra vida y comunidad.',
-    color: '#35B8D8',
-  },
-  {
-    icon: Globe,
-    title: 'Alcanzar al mundo',
-    body: 'Llevamos el evangelio más allá de nuestras paredes, local y globalmente, con urgencia y compasión.',
-    color: '#37B2B1',
-  },
-  {
-    icon: Zap,
-    title: 'Transformar vidas',
-    body: 'Creemos en la transformación radical que solo Cristo produce: familias, comunidades y naciones renovadas.',
-    color: '#3BAD8A',
-  },
-  {
-    icon: Leaf,
-    title: 'Hacer discípulos',
-    body: 'No buscamos asistentes sino discípulos: personas que vivan, piensen y amen como Jesús.',
-    color: '#2E9172',
-  },
-]
 
 export default function LoQueCreemosPage() {
   return (
@@ -192,39 +166,33 @@ export default function LoQueCreemosPage() {
       </section>
 
       {/* ══ NUESTRA MISIÓN ═══════════════════════════════════════════════ */}
-      <section className="bg-cream py-20">
+      <section className="py-20" style={{ background: 'linear-gradient(180deg, #f0f9fa 0%, #e8f7f2 100%)' }}>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="text-center mb-16">
-            <p className="section-subtitle">Nuestra Misión</p>
-            <h2 className="section-title text-4xl mb-4">Por qué existimos</h2>
-            <div
-              className="inline-block rounded-3xl px-8 py-5 max-w-2xl mx-auto"
-              style={{ background: 'linear-gradient(135deg, #35B8D820, #3BAD8A20)', border: '1px solid #35B8D830' }}
-            >
-              <p className="font-serif text-2xl md:text-3xl font-bold text-primary-800 leading-snug">
-                Que cada persona conozca verdaderamente a Jesús, que experimenten Su gracia y Su verdad.
-              </p>
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <Reveal>
+                <p className="section-subtitle">Nuestra Misión</p>
+                <h2 className="section-title text-4xl leading-tight">
+                  Por qué existimos
+                </h2>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="text-gray-600 leading-relaxed mt-4">
+                  Que cada persona conozca verdaderamente a Jesús, que experimenten Su gracia y Su verdad.
+                </p>
+              </Reveal>
             </div>
-          </Reveal>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {pillars.map((p, i) => {
-              const Icon = p.icon
-              return (
-                <Reveal key={p.title} delay={i * 0.08}>
-                  <div className="group text-center">
-                    <div
-                      className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-md group-hover:scale-110 transition-transform"
-                      style={{ background: `${p.color}18`, border: `1px solid ${p.color}30` }}
-                    >
-                      <Icon className="w-8 h-8" style={{ color: p.color }} />
-                    </div>
-                    <h3 className="font-serif font-bold text-primary-800 text-lg mb-2">{p.title}</h3>
-                    <p className="text-gray-500 text-sm leading-relaxed">{p.body}</p>
-                  </div>
-                </Reveal>
-              )
-            })}
+            {/* Imagen decorativa */}
+            <Reveal delay={0.1}>
+              <div className="rounded-3xl overflow-hidden shadow-xl h-80">
+                <img
+                  src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80"
+                  alt="Misión"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>

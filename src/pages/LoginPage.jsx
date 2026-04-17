@@ -121,7 +121,7 @@ export default function LoginPage() {
   const passwordValida = form.password.length >= 8
   const passwordsCoinciden = form.password === form.confirmPassword
   const telefonoValido = /^[+]?[\d\s\-().]{8,15}$/.test(form.telefono.trim())
-  const step1Valid = form.nombre.trim().length >= 2 && form.apellido.trim().length >= 2 && emailValido && passwordValida && passwordsCoinciden && form.confirmPassword && telefonoValido && form.fechaNacimiento
+  const step1Valid = form.nombre.trim().length >= 2 && form.apellido.trim().length >= 2 && emailValido && passwordValida && passwordsCoinciden && form.confirmPassword && telefonoValido
   const step2Valid = form.comoSupo !== ''
 
   return (
@@ -273,7 +273,7 @@ export default function LoginPage() {
                         <p className="text-red-400 text-xs mt-1">Ingresa un teléfono válido</p>
                       )}
                     </Field>
-                    <Field label="Fecha de nacimiento">
+                    <Field label="Fecha de nacimiento (opcional)">
                       <input className="input" type="date" value={form.fechaNacimiento} onChange={set('fechaNacimiento')} />
                     </Field>
                     <Toggle value={form.esMiembro} onChange={(v) => setForm({ ...form, esMiembro: v })} label="Ya soy miembro de la iglesia" />
@@ -282,6 +282,12 @@ export default function LoginPage() {
                     className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
                     {form.esMiembro ? 'Registrarme' : <><span>Continuar</span><ChevronRight className="w-4 h-4" /></>}
                   </button>
+                  <p className="text-center text-xs text-gray-400 leading-relaxed">
+                    Al registrarte aceptas nuestro{' '}
+                    <Link to="/privacidad" target="_blank" className="text-primary-500 hover:underline font-medium">
+                      Aviso de Privacidad
+                    </Link>
+                  </p>
                   <p className="text-center text-sm text-gray-400">
                     ¿Ya tienes cuenta?{' '}
                     <button type="button" onClick={() => switchMode('login')} className="text-primary-600 font-semibold hover:underline">
@@ -319,6 +325,12 @@ export default function LoginPage() {
                     <button type="button" onClick={() => setStep(1)} className="btn-outline flex-1">Atrás</button>
                     <button type="submit" disabled={!step2Valid} className="btn-primary flex-1 disabled:opacity-40 disabled:cursor-not-allowed">Registrarme</button>
                   </div>
+                  <p className="text-center text-xs text-gray-400 leading-relaxed">
+                    Al registrarte aceptas nuestro{' '}
+                    <Link to="/privacidad" target="_blank" className="text-primary-500 hover:underline font-medium">
+                      Aviso de Privacidad
+                    </Link>
+                  </p>
                 </motion.form>
               )}
 

@@ -17,7 +17,7 @@ const navLinks = [
   { to: '/podcasts', label: 'Podcasts' },
   { to: '/eventos', label: 'Eventos' },
   { to: '/recursos', label: 'Recursos' },
-  { to: '/esperanza', label: 'Esperanza para la ciudad' },
+  { to: '/misiones', label: 'Misiones' },
   { to: '/servicios', label: 'Servicios' },
 ]
 

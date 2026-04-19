@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useInView } from 'framer-motion'
-import { Globe, Church, MapPin, Heart } from 'lucide-react'
+import { Globe, Church, MapPin } from 'lucide-react'
 import { misioneros } from '../data/misionesData'
 
 function Reveal({ children, delay = 0, className = '' }) {
@@ -20,7 +20,94 @@ function Reveal({ children, delay = 0, className = '' }) {
   )
 }
 
+function ApoyamosCard({ m }) {
+  return (
+    <Link
+      to={`/misiones/${m.id}`}
+      className="bg-white border-l-4 border-gray-100 rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition-shadow cursor-pointer block"
+      style={{ borderLeftColor: m.color }}
+    >
+      <div className="flex flex-col md:flex-row">
+        <div
+          className="flex-shrink-0 flex items-center justify-center w-full md:w-64 min-h-[220px]"
+          style={{ background: `linear-gradient(160deg, ${m.color}25, ${m.color}0a)` }}
+        >
+          {m.foto ? (
+            <img src={m.foto} alt={m.nombre} className="w-full h-full object-cover" />
+          ) : (
+            <div className="text-center p-6">
+              <div
+                className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-3 text-white text-3xl font-bold font-serif"
+                style={{ background: `linear-gradient(135deg, ${m.color}, ${m.color}80)` }}
+              >
+                {m.nombre.split(' ').map(n => n[0]).slice(0, 2).join('')}
+              </div>
+              <p className="text-3xl">{m.bandera}</p>
+            </div>
+          )}
+        </div>
+        <div className="flex-1 p-7 md:p-9">
+          <h2 className="font-serif text-2xl font-bold text-primary-800">{m.nombre}</h2>
+          <div className="flex items-center gap-2 mt-1 mb-3">
+            <MapPin className="w-3.5 h-3.5 text-gray-400" />
+            <span className="text-sm text-gray-500">{m.pais} {m.bandera}</span>
+            <span className="text-gray-300">·</span>
+            <span className="text-sm text-gray-500">Desde {m.inicio}</span>
+          </div>
+          <div className="w-10 h-[2px] rounded-full mb-3" style={{ background: m.color }} />
+          <p className="text-sm text-gray-500 mb-2">
+            <span className="font-medium text-gray-700">{m.organizacion}</span>
+            <span className="text-gray-300 mx-2">·</span>
+            {m.ministerio}
+          </p>
+          <p className="text-sm text-gray-500 leading-relaxed line-clamp-3">{m.bio}</p>
+        </div>
+      </div>
+    </Link>
+  )
+}
+
+function AliadoCard({ m }) {
+  return (
+    <div className="bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden">
+      <div
+        className="flex items-center justify-center min-h-[140px]"
+        style={{ background: `linear-gradient(160deg, ${m.color}20, ${m.color}08)` }}
+      >
+        {m.foto ? (
+          <img src={m.foto} alt={m.nombre} className="w-full h-full object-cover" />
+        ) : (
+          <div className="text-center py-5">
+            <div
+              className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-2 text-white text-xl font-bold font-serif"
+              style={{ background: `linear-gradient(135deg, ${m.color}, ${m.color}80)` }}
+            >
+              {m.nombre.split(' ').map(n => n[0]).slice(0, 2).join('')}
+            </div>
+            <p className="text-2xl">{m.bandera}</p>
+          </div>
+        )}
+      </div>
+      <div className="p-5">
+        <h3 className="font-serif text-lg font-bold text-primary-800">{m.nombre}</h3>
+        <div className="flex items-center gap-1.5 mt-1 mb-2">
+          <MapPin className="w-3 h-3 text-gray-400" />
+          <span className="text-xs text-gray-500">{m.pais} · Desde {m.inicio}</span>
+        </div>
+        <div className="w-8 h-[2px] rounded-full mb-2" style={{ background: m.color }} />
+        <p className="text-xs text-gray-500 mb-1">
+          <span className="font-medium text-gray-700">{m.organizacion}</span>
+        </p>
+        <p className="text-xs text-gray-500 leading-relaxed line-clamp-2">{m.ministerio}</p>
+      </div>
+    </div>
+  )
+}
+
 export default function MisionesPage() {
+  const aliados = misioneros.filter(m => m.tipo === 'aliado')
+  const apoyamos = misioneros.filter(m => m.tipo === 'apoyamos')
+
   return (
     <div className="min-h-screen overflow-x-hidden">
 
@@ -60,74 +147,47 @@ export default function MisionesPage() {
         </div>
       </section>
 
-      {/* ══ LISTA DE MISIONEROS ════════════════════════════════════════════ */}
-      <section className="py-16 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          {misioneros.map((m, i) => (
-            <Reveal key={m.id} delay={i * 0.08}>
-              <Link to={`/misiones/${m.id}`} className="bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition-shadow cursor-pointer block">
-                <div className="flex flex-col md:flex-row">
-
-                  {/* Foto / placeholder */}
-                  <div
-                    className="w-full md:w-56 flex-shrink-0 flex items-center justify-center min-h-[200px]"
-                    style={{ background: `linear-gradient(160deg, ${m.color}20, ${m.color}08)` }}
-                  >
-                    {m.foto ? (
-                      <img src={m.foto} alt={m.nombre} className="w-full h-full object-cover" />
-                    ) : (
-                      <div className="text-center p-6">
-                        <div
-                          className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-3 text-white text-2xl font-bold font-serif"
-                          style={{ background: `linear-gradient(135deg, ${m.color}, ${m.color}80)` }}
-                        >
-                          {m.nombre.split(' ').map(n => n[0]).slice(0, 2).join('')}
-                        </div>
-                        <p className="text-2xl">{m.bandera}</p>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Contenido */}
-                  <div className="flex-1 p-6 md:p-8">
-                    <div className="flex flex-wrap items-start justify-between gap-3 mb-1">
-                      <div>
-                        <h2 className="font-serif text-2xl font-bold text-primary-800">{m.nombre}</h2>
-                        <div className="flex items-center gap-2 mt-1">
-                          <MapPin className="w-3.5 h-3.5 text-gray-400" />
-                          <span className="text-sm text-gray-500">{m.pais} {m.bandera}</span>
-                          <span className="text-gray-300">·</span>
-                          <span className="text-sm text-gray-500">Desde {m.inicio}</span>
-                        </div>
-                      </div>
-                      <div className="flex gap-2 flex-wrap">
-                        {m.apoyado && (
-                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-green-50 text-green-700 border border-green-100">
-                            <Heart className="w-3 h-3" />
-                            Apoyado
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Línea acento */}
-                    <div className="w-10 h-[2px] rounded-full my-3" style={{ background: m.color }} />
-
-                    <p className="text-sm text-gray-500 mb-2">
-                      <span className="font-medium text-gray-700">{m.organizacion}</span>
-                      <span className="text-gray-300 mx-2">·</span>
-                      {m.ministerio}
-                    </p>
-
-                    <p className="text-sm text-gray-500 leading-relaxed line-clamp-2">{m.bio}</p>
-                  </div>
-
-                </div>
-              </Link>
-            </Reveal>
-          ))}
+      {/* ══ MISIONEROS QUE APOYAMOS ═══════════════════════════════════════ */}
+      <section className="py-16" style={{ background: 'linear-gradient(180deg, #f0f9fa 0%, white 60%)' }}>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="mb-8">
+            <p className="section-subtitle">Apoyo y oración</p>
+            <h2 className="section-title text-3xl">Misioneros que Apoyamos</h2>
+            <p className="text-gray-500 mt-2 max-w-xl">
+              Misioneros a quienes respaldamos con oración y recursos como parte de nuestro compromiso con las misiones globales.
+            </p>
+          </Reveal>
+          <div className="space-y-6">
+            {apoyamos.map((m, i) => (
+              <Reveal key={m.id} delay={i * 0.08}>
+                <ApoyamosCard m={m} />
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
+
+      {/* ══ MISIONEROS ALIADOS ════════════════════════════════════════════ */}
+      {aliados.length > 0 && (
+        <section className="py-16" style={{ background: 'linear-gradient(180deg, #f0f9fa 0%, #e8f7f2 100%)' }}>
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Reveal className="mb-8">
+              <p className="section-subtitle">Alianza estratégica</p>
+              <h2 className="section-title text-3xl">Misioneros Aliados</h2>
+              <p className="text-gray-500 mt-2 max-w-xl">
+                Misioneros con quienes tenemos una relación estratégica y un compromiso profundo de apoyo, oración y coparticipación.
+              </p>
+            </Reveal>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {aliados.map((m, i) => (
+                <Reveal key={m.id} delay={i * 0.08}>
+                  <AliadoCard m={m} />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ══ CTA ════════════════════════════════════════════════════════════ */}
       <section

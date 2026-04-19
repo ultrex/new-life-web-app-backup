@@ -70,7 +70,7 @@ export default function HomePage() {
               initial="hidden" animate="show" variants={heroVariants.subtitle}
               className="block text-gold-300 mt-2 text-3xl md:text-5xl font-serif font-bold drop-shadow-md"
             >
-              {user ? 'Nos alegra verte aquí' : '42 años de gracia'}
+              {user ? 'Nos alegra verte aquí' : 'Una comunidad de gracia'}
             </motion.span>
 
             <motion.p

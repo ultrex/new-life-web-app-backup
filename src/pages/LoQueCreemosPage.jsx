@@ -1,8 +1,9 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import {
-  Heart, BookOpen, Users, Shield,
-  Star, Flame, Church,
+  Heart, BookOpen, Shield,
+  Star, Flame, Church, Zap, Plus, DollarSign,
+  ArrowUpFromLine, Crown, Gavel, Globe, Droplets, Wine, XCircle,
 } from 'lucide-react'
 
 function Reveal({ children, delay = 0, className = '' }) {
@@ -24,33 +25,83 @@ function Reveal({ children, delay = 0, className = '' }) {
 const beliefs = [
   {
     icon: BookOpen,
-    title: 'La Biblia',
-    body: 'Creemos que la Biblia es la Palabra inspirada e infalible de Dios, autoridad suprema en fe y conducta.',
+    title: 'La inspiración de las Escrituras',
+    body: 'Creemos que la Biblia es la palabra de Dios, nuestra única regla infalible de fe y conducta, por haber sido inspirada por el Espíritu Santo.',
   },
   {
     icon: Star,
-    title: 'La Trinidad',
-    body: 'Creemos en un solo Dios eterno que se revela en tres personas: Padre, Hijo y Espíritu Santo.',
+    title: 'El Dios único y verdadero',
+    body: 'Creemos que hay un solo Dios verdadero, que se ha revelado como el Creador de todas las cosas, y que existe eternamente. En la unidad esencial de Dios hay distinción de personas: el Padre, el Hijo y el Espíritu Santo. Esta doctrina de un solo Dios que subsiste eternamente en tres personas es llamada la Trinidad.',
   },
   {
     icon: Heart,
-    title: 'La Salvación',
-    body: 'Creemos que la salvación es por gracia mediante la fe en Jesucristo, no por obras humanas.',
-  },
-  {
-    icon: Flame,
-    title: 'El Espíritu Santo',
-    body: 'Creemos en el Espíritu Santo que mora en cada creyente, guiando, consolando y capacitando para el servicio.',
-  },
-  {
-    icon: Users,
-    title: 'La Iglesia',
-    body: 'Creemos que la iglesia es el cuerpo de Cristo, llamada a discipular naciones y glorificar a Dios.',
+    title: 'El hombre, su caída, redención y esperanza',
+    body: 'Creemos que el hombre fue creado por Dios en estado de inocencia, pero a consecuencia de la desobediencia adquirió una naturaleza pecaminosa y quedó sujeto a la condenación eterna. Su única fuente de redención y esperanza de vida eterna está en el sacrificio de Jesucristo en la cruz del Calvario y su resurrección de entre los muertos.',
   },
   {
     icon: Shield,
-    title: 'La Segunda Venida',
-    body: 'Creemos en el regreso visible y glorioso de Jesucristo y en la resurrección de los muertos.',
+    title: 'La salvación del hombre',
+    body: 'Creemos que la salvación se obtiene cuando el hombre se arrepiente de sus pecados y acepta por la fe el perdón de Dios ofrecido a través de Jesucristo. Además, el Espíritu Santo le da seguridad interna de que ha sido hecho hijo de Dios. A partir de este momento el hombre salvo debe vivir una nueva vida, recta y santa.',
+  },
+  {
+    icon: Flame,
+    title: 'La santificación del creyente',
+    body: 'Creemos que la santificación es un estado de gracia al cual entra el creyente al aceptar a Cristo, e implica separarse de la mundanalidad y consagrarse a Dios, procurando vivir en un estado de pureza moral mediante la ayuda diaria del Espíritu Santo.',
+  },
+  {
+    icon: Zap,
+    title: 'El bautismo en el Espíritu Santo',
+    body: 'Creemos que el bautismo en el Espíritu Santo es una experiencia espiritual diferente a la salvación y posterior al nuevo nacimiento en Cristo. La manifestación de que se ha recibido es hablar en otras lenguas, no por propio impulso del hombre, sino bajo la dirección del Espíritu Santo. Es dado para capacitar al creyente en el cumplimiento de la gran comisión.',
+  },
+  {
+    icon: Plus,
+    title: 'La sanidad divina',
+    body: 'Creemos en la sanidad divina, y ésta se recibe por fe con base en el sacrificio expiatorio de Cristo.',
+  },
+  {
+    icon: Church,
+    title: 'La Iglesia',
+    body: 'Creemos que la Iglesia es el cuerpo místico de Cristo; está compuesta por cada creyente nacido del Espíritu cuyo nombre está escrito en el libro de la vida. Su propósito es adorar a Dios, evangelizar al mundo, edificar a los fieles y llevar a cabo la obra social. En un sentido amplio todo creyente es un ministro, llamado para servir, testificar, interceder y contribuir, aunque también han sido provistos un llamamiento específico y un servicio escrituralmente ordenado por Dios para los ministros de la Palabra.',
+  },
+  {
+    icon: DollarSign,
+    title: 'La mayordomía financiera',
+    body: 'Creemos que la mayordomía financiera es deber y privilegio de todos los cristianos, que como fieles mayordomos de Cristo contribuyen al sostenimiento y extensión de la obra con sus ofrendas, primicias y diezmos.',
+  },
+  {
+    icon: ArrowUpFromLine,
+    title: 'El arrebatamiento de la Iglesia',
+    body: 'Creemos que el arrebatamiento de la Iglesia ocurrirá cuando Jesucristo regrese por los suyos, en ese momento los que hayan muerto siendo salvos serán resucitados primero y trasladados junto con aquellos creyentes que se encuentren vivos, para estar con el Señor por la eternidad. Este acontecimiento puede ocurrir en cualquier momento y será antes de la gran tribulación.',
+  },
+  {
+    icon: Crown,
+    title: 'La segunda venida de Cristo y el reino milenial',
+    body: 'Creemos que la segunda venida de Cristo en gloria será cuando el Señor regrese con sus santos a la tierra para establecer su reinado físico y visible por mil años. Este reino milenial traerá paz universal y el cumplimiento de las promesas hechas a Israel en el Antiguo Testamento.',
+  },
+  {
+    icon: Gavel,
+    title: 'El juicio final de los incrédulos',
+    body: 'Creemos que el juicio final será para todos los impíos que rehusaron aceptar a Jesucristo. Ellos, junto con Satanás y los ángeles caídos, serán arrojados al lago de fuego donde estarán por la eternidad.',
+  },
+  {
+    icon: Globe,
+    title: 'Los cielos nuevos y tierra nueva',
+    body: 'Creemos que habrá cielos nuevos y tierra nueva, donde morará la justicia. Allí vivirán todos los santos por la eternidad.',
+  },
+  {
+    icon: Droplets,
+    title: 'El bautismo en agua',
+    body: 'Creemos en el bautismo en agua por inmersión, en el nombre del Padre y del Hijo y del Espíritu Santo. Es un sacramento para la Iglesia, un testimonio público de la fe del creyente que ha aceptado a Jesús como su Salvador.',
+  },
+  {
+    icon: Wine,
+    title: 'La santa cena del Señor',
+    body: 'Creemos que la santa cena es también un sacramento para la Iglesia, del que participan los miembros de la congregación que ya fueron bautizados en agua, como un símbolo de nuestra unión con Cristo, un recordatorio de su sufrimiento y muerte y un anuncio de su inminente retorno.',
+  },
+  {
+    icon: XCircle,
+    title: 'La desaprobación de doctrinas erróneas',
+    body: 'Creemos que la desaprobación de doctrinas erróneas es necesaria para evitar confusiones y herejías, preservando la sana doctrina y la unidad del cuerpo de Cristo.',
   },
 ]
 

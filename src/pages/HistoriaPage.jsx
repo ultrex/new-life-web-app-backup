@@ -65,8 +65,8 @@ const historia = [
   },
   {
     year: '2026',
-    title: '42 años proclamando esperanza',
-    description: 'Hoy, Centro Cristiano Nueva Vida celebra 42 años de historia fiel. Lo que comenzó con 12 familias se ha convertido en una comunidad de más de 800 familias, con alcance en 3 países y un corazón que sigue ardiendo por ver vidas transformadas.',
+    title: 'Proclamando esperanza',
+    description: 'Hoy, Centro Cristiano Nueva Vida celebra una historia fiel. Lo que comenzó con 12 familias se ha convertido en una comunidad de más de 800 familias, con alcance en 3 países y un corazón que sigue ardiendo por ver vidas transformadas.',
     photos: [
       'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=600&q=80',
     ],
@@ -92,7 +92,7 @@ export default function HistoriaPage() {
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <span className="inline-flex items-center gap-2 badge bg-white/10 border border-white/20 text-white/70 mb-6 px-4 py-2">
               <Church className="w-3.5 h-3.5" />
-              42 años de historia
+              Nuestra historia
             </span>
             <h1 className="font-serif text-5xl md:text-6xl font-bold leading-tight">
               Nuestra<br />

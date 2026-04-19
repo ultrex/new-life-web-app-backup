@@ -1,11 +1,31 @@
 import { Link } from 'react-router-dom'
-import { Facebook, Instagram, Youtube, Twitter, MapPin, Phone, Mail, Heart } from 'lucide-react'
+import { MapPin, Phone, Mail, Heart } from 'lucide-react'
 
 const socialLinks = [
-  { icon: Facebook, label: 'Facebook', href: '#', color: 'hover:text-blue-400' },
-  { icon: Instagram, label: 'Instagram', href: '#', color: 'hover:text-pink-400' },
-  { icon: Youtube, label: 'YouTube', href: '#', color: 'hover:text-red-400' },
-  { icon: Twitter, label: 'X / Twitter', href: '#', color: 'hover:text-sky-400' },
+  {
+    label: 'Facebook',
+    href: 'https://www.facebook.com/centrocristianonv',
+    color: 'hover:text-blue-400',
+    svg: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>,
+  },
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/centrocristianonv19?igsh=MnBrcm44Znd5b2Zy',
+    color: 'hover:text-pink-400',
+    svg: <><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></>,
+  },
+  {
+    label: 'YouTube',
+    href: 'https://www.youtube.com/@CCNVChurch',
+    color: 'hover:text-red-400',
+    svg: <><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></>,
+  },
+  {
+    label: 'TikTok',
+    href: 'https://www.tiktok.com/@iglesiaccnv?_r=1&_t=ZS-95f3EUhcvEA',
+    color: 'hover:text-white',
+    svg: <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/>,
+  },
 ]
 
 const footerLinks = [
@@ -41,17 +61,21 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-white/50 text-sm leading-relaxed">
-              42 años proclamando el evangelio con amor, fe y esperanza. Una comunidad para toda la familia.
+              Proclamando el evangelio con amor, fe y esperanza. Una comunidad para toda la familia.
             </p>
             <div className="flex gap-3 mt-5">
-              {socialLinks.map(({ icon: Icon, label, href, color }) => (
+              {socialLinks.map(({ svg, label, href, color }) => (
                 <a
                   key={label}
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={label}
                   className={`w-9 h-9 bg-white/10 rounded-xl flex items-center justify-center text-white/50 ${color} transition-colors hover:bg-white/20`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    {svg}
+                  </svg>
                 </a>
               ))}
             </div>

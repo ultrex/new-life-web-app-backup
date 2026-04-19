@@ -266,7 +266,7 @@ export const events = [
     location: 'Auditorio Principal',
     color: 'gold',
     image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80',
-    description: 'Celebramos 42 años de historia, testimonio y gracia. Una noche especial de adoración, testimonios y convivencia para toda la familia.',
+    description: 'Celebramos nuestra historia, testimonio y gracia. Una noche especial de adoración, testimonios y convivencia para toda la familia.',
     requirements: ['Toda la familia bienvenida', 'Ropa formal'],
     recurring: null,
   },
@@ -479,22 +479,6 @@ export const services = [
   },
   {
     id: 3,
-    icon: 'Music',
-    title: 'Escuela de Música',
-    description: 'Clases de guitarra, piano, batería y canto para todas las edades. Desarrolla tu talento al servicio de Dios.',
-    details: ['Docentes certificados', 'Grupos reducidos', 'Instrumentos disponibles', 'Sábados 10 AM – 2 PM'],
-    color: 'purple',
-  },
-  {
-    id: 4,
-    icon: 'Users',
-    title: 'Grupos de Vida',
-    description: 'Comunidades pequeñas que se reúnen entre semana para estudiar la Biblia, orar y hacer vida juntos.',
-    details: ['15+ grupos activos', 'Zona norte y sur', 'Todas las edades', 'Lunes a jueves'],
-    color: 'green',
-  },
-  {
-    id: 5,
     icon: 'Heart',
     title: 'Consejería Pastoral',
     description: 'Atención personalizada con pastores capacitados para orientación espiritual, familiar y matrimonial.',
@@ -502,15 +486,15 @@ export const services = [
     color: 'red',
   },
   {
-    id: 6,
-    icon: 'Globe',
-    title: 'Ministerio de Misiones',
-    description: 'Participamos activamente en misiones locales, nacionales e internacionales. Sé parte del impacto global.',
-    details: ['Viajes misioneros', 'Apoyo a misioneros', 'Proyectos sociales', 'Todo el año'],
+    id: 4,
+    icon: 'Baby',
+    title: 'Iglesia Infantil',
+    description: 'Un espacio diseñado especialmente para niños de 4 a 12 años donde aprenden sobre Dios de forma divertida y dinámica.',
+    details: ['Maestros capacitados', 'Material didáctico', 'Ambiente seguro', 'Domingos en culto'],
     color: 'orange',
   },
   {
-    id: 7,
+    id: 5,
     icon: 'Users',
     title: 'Células',
     description: 'Pequeñas comunidades que se reúnen entre semana en distintas zonas de la ciudad para estudiar la Palabra, orar y hacer vida juntos.',
@@ -519,3 +503,4 @@ export const services = [
     link: '/celulas',
   },
 ]
+

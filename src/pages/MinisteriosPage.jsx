@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { Church, Users, Music, Globe, BookOpen, Baby, Heart, Zap, Handshake } from 'lucide-react'
+import { Church, Music, Globe, BookOpen, Baby, Heart, Zap, Handshake } from 'lucide-react'
 
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useRef(null)
@@ -30,16 +30,25 @@ const ministerios = [
     color: '#35B8D8',
   },
   {
-    nombre: 'Ministerio de Jóvenes',
+    nombre: 'Ministerio de Jóvenes Adultos',
     lider: 'Ana Torres',
-    descripcion: 'Un espacio donde los jóvenes pueden encontrar a Dios, construir amistades auténticas y descubrir su propósito. Se reúnen semanalmente con dinámicas, estudio bíblico y actividades que impactan su generación.',
+    descripcion: 'Un espacio para jóvenes adultos donde encuentran a Dios, construyen amistades auténticas y descubren su propósito. Se reúnen semanalmente con estudio bíblico, dinámicas y actividades que impactan su generación.',
     fotolider: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=face',
     fotoministerio: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80',
     icon: Zap,
     color: '#3BAD8A',
   },
   {
-    nombre: 'Ministerio de Niños',
+    nombre: 'Ministerio de Jóvenes Adolescentes',
+    lider: 'Ana Torres',
+    descripcion: 'Un lugar seguro donde los adolescentes pueden crecer en su fe, formar amistades y descubrir quiénes son en Cristo. Con actividades, estudio de la Palabra y espacios de comunidad pensados para esta etapa de vida.',
+    fotolider: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=face',
+    fotoministerio: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80',
+    icon: Zap,
+    color: '#176A7F',
+  },
+  {
+    nombre: 'Iglesia Infantil',
     lider: 'Patricia Ruiz',
     descripcion: 'Dedicado a enseñar a los más pequeños el amor de Dios de una manera divertida y significativa. Con clases diseñadas para cada etapa de desarrollo, los niños aprenden que son amados y llamados por Dios.',
     fotolider: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&h=200&fit=crop&crop=face',
@@ -75,13 +84,13 @@ const ministerios = [
     color: '#0EA5E9',
   },
   {
-    nombre: 'Ministerio de Hombres',
+    nombre: 'Ministerio de Ujieres',
     lider: 'José Luis Moreno',
-    descripcion: 'Un espacio donde los hombres pueden ser auténticos, crecer en fe y asumir su rol como líderes en sus familias y comunidades. Con reuniones de camaradería, estudio y servicio, se forman hombres íntegros.',
+    descripcion: 'El equipo de ujieres es el primer rostro de bienvenida en cada servicio. Con vocación de servicio y amor a la iglesia, reciben a cada persona, orientan a los visitantes y apoyan en el orden y la hospitalidad de cada reunión.',
     fotolider: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&crop=face',
-    fotoministerio: 'https://images.unsplash.com/photo-1543269865-cbf427effbad?w=800&q=80',
-    icon: Users,
-    color: '#10B981',
+    fotoministerio: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80',
+    icon: Handshake,
+    color: '#F59E0B',
   },
   {
     nombre: 'Esperanza para la Ciudad',
@@ -169,7 +178,6 @@ export default function MinisteriosPage() {
                     </div>
                     <div className="p-6 flex-1 flex flex-col">
                       <h3 className="font-serif font-bold text-primary-800 text-lg leading-tight mb-1">{min.nombre}</h3>
-                      <p className="text-xs font-medium mb-4" style={{ color: min.color }}>Líder: {min.lider}</p>
                       {/* Descripción */}
                       <p className="text-gray-500 text-sm leading-relaxed flex-1">{min.descripcion}</p>
 

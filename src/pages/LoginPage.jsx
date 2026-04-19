@@ -344,7 +344,7 @@ export default function LoginPage() {
             Volver al inicio
           </Link>
           <span className="text-white/20">·</span>
-          <p className="text-white/40 text-xs">Centro Cristiano Nueva Vida · 42 años</p>
+          <p className="text-white/40 text-xs">Centro Cristiano Nueva Vida</p>
         </div>
       </motion.div>
     </div>

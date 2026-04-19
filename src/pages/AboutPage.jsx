@@ -89,7 +89,7 @@ const milestones = [
   { year: '2003', event: 'Inicio del ministerio de misiones internacionales' },
   { year: '2010', event: 'Apertura de la escuela de música y discipulado' },
   { year: '2018', event: 'Planta de iglesia en zona norte de la ciudad' },
-  { year: '2026', event: '42 años proclamando esperanza en Nueva Vida' },
+  { year: '2026', event: 'Proclamando esperanza en Nueva Vida' },
 ]
 
 // ── Página ──────────────────────────────────────────────────────────────────

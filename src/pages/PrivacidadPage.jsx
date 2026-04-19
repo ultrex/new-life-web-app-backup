@@ -36,7 +36,7 @@ const sections = [
   },
   {
     titulo: '9. Menores de Edad',
-    contenido: `Nos comprometemos a proteger especialmente la información de los menores de edad. Cuando recopilamos datos de niños o jóvenes en el contexto de nuestros ministerios (Ministerio de Niños, Ministerio de Jóvenes, células juveniles), lo hacemos con el conocimiento y consentimiento de sus padres o tutores legales.`,
+    contenido: `Nos comprometemos a proteger especialmente la información de los menores de edad. Cuando recopilamos datos de niños o jóvenes en el contexto de nuestros ministerios (Iglesia Infantil, Ministerio de Jóvenes Adultos, Ministerio de Jóvenes Adolescentes, células juveniles), lo hacemos con el conocimiento y consentimiento de sus padres o tutores legales.`,
   },
   {
     titulo: '10. Cambios a Este Aviso',

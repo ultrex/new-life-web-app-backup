@@ -217,6 +217,11 @@ export const events = [
     description: 'Únete a nuestro estudio profundo del libro de Romanos. Aprenderemos juntos las verdades fundamentales de la fe.',
     requirements: ['Trae tu Biblia', 'Libreta de apuntes', 'Corazón dispuesto a aprender'],
     recurring: 'Cada miércoles',
+    fotos: [
+      'https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1200&q=85',
+      'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&q=85',
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&q=85',
+    ],
   },
   {
     id: 2,
@@ -230,6 +235,11 @@ export const events = [
     description: 'Un espacio íntimo para conectar, adorar y crecer juntas. La temática de este mes: "Mujeres de Propósito".',
     requirements: ['Trae tu Biblia', 'Libreta y pluma', 'Comparte un café con nosotras'],
     recurring: 'Último sábado del mes',
+    fotos: [
+      'https://images.unsplash.com/photo-1529543544282-ea669407fca3?w=1200&q=85',
+      'https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=1200&q=85',
+      'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=1200&q=85',
+    ],
   },
   {
     id: 3,
@@ -243,6 +253,11 @@ export const events = [
     description: 'Este mes llevaremos amor y esperanza al Refugio Belén. Distribuiremos despensa, ropa y oraremos con las familias. Nos reunimos en la iglesia a las 8:00 AM.',
     requirements: ['Ropa cómoda', 'Artículos no perecederos (opcional)', 'Disponibilidad todo el día'],
     recurring: 'Primer domingo del mes',
+    fotos: [
+      'https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1200&q=85',
+      'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1200&q=85',
+      'https://images.unsplash.com/photo-1469471571486-292-0ba58a3f068b?w=1200&q=85',
+    ],
   },
   {
     id: 4,
@@ -256,6 +271,12 @@ export const events = [
     description: 'Una noche de celebración mexicana con juegos tradicionales, gastronomía típica, música y mucha convivencia. ¡No te lo pierdas!',
     requirements: ['Traje típico (opcional)', 'Platillo mexicano para compartir', 'Muchas ganas de divertirse'],
     recurring: null,
+    fotos: [
+      'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=1200&q=85',
+      'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&q=85',
+      'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&q=85',
+      'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1200&q=85',
+    ],
   },
   {
     id: 5,
@@ -269,6 +290,11 @@ export const events = [
     description: 'Celebramos nuestra historia, testimonio y gracia. Una noche especial de adoración, testimonios y convivencia para toda la familia.',
     requirements: ['Toda la familia bienvenida', 'Ropa formal'],
     recurring: null,
+    fotos: [
+      'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&q=85',
+      'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=1200&q=85',
+      'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1200&q=85',
+    ],
   },
 ]
 

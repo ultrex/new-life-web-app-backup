@@ -26,6 +26,7 @@ import MisioneroDetallePage from './pages/MisioneroDetallePage'
 import PredicaDetallePage from './pages/PredicaDetallePage'
 import PodcastDetallePage from './pages/PodcastDetallePage'
 import PrivacidadPage from './pages/PrivacidadPage'
+import EventoPasadoDetallePage from './pages/EventoPasadoDetallePage'
 
 function PageWrapper({ children, routeKey }) {
   return (
@@ -66,6 +67,7 @@ function AppRoutes() {
         <Route path="/podcasts" element={<PageWrapper routeKey="/podcasts"><main><PodcastsPage /></main></PageWrapper>} />
         <Route path="/podcasts/:id" element={<PageWrapper routeKey="/podcast-detalle"><main><PodcastDetallePage /></main></PageWrapper>} />
         <Route path="/eventos" element={<PageWrapper routeKey="/eventos"><main><EventsPage /></main></PageWrapper>} />
+        <Route path="/eventos/:id" element={<PageWrapper routeKey="/evento-detalle"><main><EventoPasadoDetallePage /></main></PageWrapper>} />
         <Route path="/recursos" element={<PageWrapper routeKey="/recursos"><main><ResourcesPage /></main></PageWrapper>} />
         <Route path="/esperanza" element={<PageWrapper routeKey="/esperanza"><main><EsperanzaPage /></main></PageWrapper>} />
         <Route path="/esperanza/:id" element={<PageWrapper routeKey="/esperanza-detalle"><main><EsperanzaDetallePage /></main></PageWrapper>} />

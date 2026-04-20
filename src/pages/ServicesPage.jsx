@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom'
 import { services } from '../data/mockData'
 
 const photoMap = {
-  1: 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=600&q=80',
-  2: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&q=80',
-  3: 'https://images.unsplash.com/photo-1573497491765-dccce02b29df?w=600&q=80',
+  1: '/cunero.jpg',
+  2: '/biblioteca.png',
+  3: '/consejeria.png',
   4: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600&q=80',
   5: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=600&q=80',
 }

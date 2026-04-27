@@ -47,7 +47,8 @@ export default function EventoPasadoDetallePage() {
   const [galeriaOpen, setGaleriaOpen] = useState(false)
   const [fotoInicial, setFotoInicial] = useState(0)
 
-  if (!event) return <Navigate to="/eventos" replace />
+  if (id && !event) return <Navigate to="/eventos" replace />
+  if (!event) return null
 
   const accentColor = colorHex[event.color] ?? '#176A7F'
   const fotos = event.fotos ?? [event.image]

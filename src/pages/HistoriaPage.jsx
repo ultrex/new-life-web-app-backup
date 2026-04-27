@@ -20,55 +20,90 @@ function Reveal({ children, delay = 0, className = '' }) {
 
 const historia = [
   {
-    year: '1984',
-    title: 'Los comienzos',
+    year: '1986',
+    title: 'El inicio en la carpa',
     description: 'La iglesia fue fundada con 12 familias llenas de fe y visión. Desde una pequeña sala, comenzó a crecer lo que hoy es Centro Cristiano Nueva Vida. Esos primeros encuentros estaban marcados por la oración, el estudio de la Palabra y un profundo anhelo de ver a Dios moverse en la ciudad.',
     photos: [
-      'https://images.unsplash.com/photo-1438032005730-c779502df39b?w=600&q=80',
-      'https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=600&q=80',
+      '/history/1986/1.jpeg',
+      '/history/1986/2.jpeg',
+      '/history/1986/3.jpeg',
     ],
   },
   {
-    year: '1992',
-    title: 'Nuestro primer templo',
+    year: '1986',
+    title: 'El inicio en la carpa',
     description: 'Después de años de crecimiento, la congregación construyó su primer templo propio con sus propias manos y recursos. Fue un testimonio poderoso de la fidelidad de Dios y el sacrificio de una comunidad comprometida.',
     photos: [
-      'https://images.unsplash.com/photo-1560328055-e938bb2ed50a?w=600&q=80',
-      'https://images.unsplash.com/photo-1445445290350-18a3b86e0b5a?w=600&q=80',
+      '/history/1986/4.jpeg',
+      '/history/1986/5.jpeg',
     ],
   },
   {
-    year: '2003',
-    title: 'Misiones internacionales',
+    year: '1986',
+    title: 'El inicio en la carpa',
     description: 'Se inauguró el ministerio de misiones internacionales, llevando el evangelio más allá de las fronteras. Equipos de la iglesia comenzaron a viajar a diferentes países para servir y proclamar la esperanza de Cristo.',
     photos: [
-      'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&q=80',
-      'https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=600&q=80',
+      '/history/1986/6.jpeg',
+      '/history/1986/7.jpeg',
     ],
   },
   {
-    year: '2010',
-    title: 'Escuela de música y discipulado',
+    year: '1986',
+    title: 'Primera piedra de la iglesia',
     description: 'Nació la escuela de música y el programa formal de discipulado, formando líderes que hoy sirven en diferentes ministerios dentro y fuera de la iglesia. Una inversión en la próxima generación.',
     photos: [
-      'https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600&q=80',
+      '/history/1986_2/1.jpeg',
+      '/history/1986_2/2.jpeg',
+      '/history/1986_2/3.jpeg',
     ],
   },
   {
-    year: '2018',
-    title: 'Planta en zona norte',
+    year: '1986',
+    title: 'Primera piedra de la iglesia',
     description: 'Con la visión de alcanzar más comunidades, se plantó una iglesia hija en la zona norte de la ciudad. Este paso de fe marcó el inicio de una nueva etapa de expansión y multiplicación.',
     photos: [
-      'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80',
-      'https://images.unsplash.com/photo-1609234656388-0ff363383899?w=600&q=80',
+      '/history/1986_2/4.jpeg',
+      '/history/1986_2/5.jpeg',
     ],
   },
   {
-    year: '2026',
-    title: 'Proclamando esperanza',
+    year: '1987',
+    title: 'Empezó la construcción',
     description: 'Hoy, Centro Cristiano Nueva Vida celebra una historia fiel. Lo que comenzó con 12 familias se ha convertido en una comunidad de más de 800 familias, con alcance en 3 países y un corazón que sigue ardiendo por ver vidas transformadas.',
     photos: [
-      'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=600&q=80',
+      '/history/1987/1.jpeg',
+      '/history/1987/2.jpeg',
+    ],
+  },
+  {
+    year: '1988-1996',
+    dot: '88',
+    title: 'Se terminó la construcción',
+    description: 'Después de años de esfuerzo y sacrificio, la congregación vio terminada la construcción de su templo. Un logro que representó la fidelidad de Dios y el trabajo unido de toda la comunidad.',
+    photos: [
+      '/history/1988-1996/1.jpeg',
+      '/history/1988-1996/2.jpeg',
+    ],
+  },
+  {
+    year: '1988-1996',
+    dot: '90',
+    title: 'Primeros cultos en la Iglesia',
+    description: 'Con las puertas del nuevo templo abiertas, comenzaron los primeros cultos en el recinto propio. Cada reunión era una celebración del camino recorrido y una declaración de fe hacia el futuro.',
+    photos: [
+      '/history/1988-1996/3.jpeg',
+      '/history/1988-1996/4.jpeg',
+    ],
+  },
+  {
+    year: '1988-1996',
+    dot: '96',
+    title: 'Primeros cultos en la Iglesia',
+    description: 'La comunidad creció en unidad y propósito durante estos años, formando los cimientos de lo que hoy es Centro Cristiano Nueva Vida. Cada rostro, una historia de transformación.',
+    photos: [
+      '/history/1988-1996/5.jpeg',
+      '/history/1988-1996/6.jpeg',
+      '/history/1988-1996/7.jpeg',
     ],
   },
 ]
@@ -147,7 +182,7 @@ export default function HistoriaPage() {
                       {/* Dot central */}
                       <div className="hidden md:flex flex-shrink-0 w-14 h-14 rounded-full border-4 border-white shadow-lg items-center justify-center z-10"
                         style={{ background: `linear-gradient(135deg, ${color}, ${i % 2 === 0 ? '#3BAD8A' : '#35B8D8'})` }}>
-                        <span className="text-white text-xs font-bold">{item.year.slice(2)}</span>
+                        <span className="text-white text-xs font-bold">{item.dot ?? item.year.slice(2)}</span>
                       </div>
 
                       {/* Foto / placeholder */}
@@ -156,7 +191,12 @@ export default function HistoriaPage() {
                           <div className="flex flex-col gap-3">
                             {item.photos.map((photo, pi) => (
                               <div key={pi} className="rounded-2xl overflow-hidden aspect-video shadow-sm">
-                                <img src={photo} alt={`${item.year} - ${pi + 1}`} className="w-full h-full object-cover" />
+                                <img
+                                  src={photo}
+                                  alt={`${item.year} - ${pi + 1}`}
+                                  className="w-full h-full object-cover"
+                                  style={photo.includes('1986_2/3') ? { objectPosition: 'center 30%' } : photo.includes('1988-1996/4') ? { objectPosition: 'center 15%' } : undefined}
+                                />
                               </div>
                             ))}
                           </div>

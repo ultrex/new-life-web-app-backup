@@ -6,6 +6,13 @@ import { useAuth } from '../context/AuthContext'
 
 const COMO_SUPO = ['Redes sociales', 'Un amigo o familiar', 'Google', 'Pasé por aquí', 'Otro']
 
+function getInitials(user) {
+  const first = user?.nombre || user?.name || ''
+  const last = user?.apellido || user?.last_name || ''
+  if (first || last) return `${first.charAt(0)}${last.charAt(0)}`.toUpperCase()
+  return user?.email?.charAt(0).toUpperCase() || '?'
+}
+
 function InfoRow({ icon: Icon, label, value, color = '#35B8D8' }) {
   if (!value && value !== false) return null
   return (
@@ -90,24 +97,37 @@ export default function ProfilePage() {
 
   const startEdit = () => {
     setForm({
-      nombre: user.nombre || '',
-      apellido: user.apellido || '',
-      telefono: user.telefono || '',
-      fechaNacimiento: user.fechaNacimiento || '',
-      comoSupo: user.comoSupo || '',
-      asiste: user.asiste || false,
-      bautizado: user.bautizado || false,
-      discipulado: user.discipulado || false,
+      nombre: user.nombre || user.name || '',
+      apellido: user.apellido || user.last_name || '',
+      telefono: user.telefono || user.phone || '',
+      fechaNacimiento: user.fechaNacimiento || user.birth_date || '',
+      comoSupo: user.comoSupo || user.como_supo || '',
+      asiste: user.asiste ?? false,
+      bautizado: user.bautizado ?? false,
+      discipulado: user.discipulado ?? false,
     })
     setEditing(true)
     setSaved(false)
   }
 
-  const handleSave = () => {
-    updateUser(form)
-    setEditing(false)
-    setSaved(true)
-    setTimeout(() => setSaved(false), 3000)
+  const handleSave = async () => {
+    try {
+      await updateUser({
+        name:        form.nombre   || undefined,
+        last_name:   form.apellido || undefined,
+        phone:       form.telefono || undefined,
+        birth_date:  form.fechaNacimiento || undefined,
+        como_supo:   form.comoSupo || undefined,
+        asiste:      form.asiste,
+        bautizado:   form.bautizado,
+        discipulado: form.discipulado,
+      })
+      setEditing(false)
+      setSaved(true)
+      setTimeout(() => setSaved(false), 3000)
+    } catch {
+      // el error se mostrará en consola; se puede expandir con un estado de error
+    }
   }
 
   const set = (field) => (e) => setForm({ ...form, [field]: e.target.value })
@@ -128,12 +148,12 @@ export default function ProfilePage() {
               className="inline-flex items-center justify-center w-24 h-24 rounded-3xl text-white text-3xl font-bold shadow-xl mb-4"
               style={{ background: 'linear-gradient(135deg, #35B8D8, #3BAD8A)' }}
             >
-              {user.nombre?.charAt(0)}{user.apellido?.charAt(0)}
+              {getInitials(user)}
             </div>
-            <h1 className="font-serif text-3xl font-bold text-primary-800">{user.nombre} {user.apellido}</h1>
+            <h1 className="font-serif text-3xl font-bold text-primary-800">{user.nombre || user.name} {user.apellido || user.last_name}</h1>
             <p className="text-gray-400 mt-1 flex items-center justify-center gap-1.5 text-sm">
               <Shield className="w-4 h-4 text-primary-400" />
-              {user.esMiembro ? 'Miembro de la congregación' : 'Visitante registrado'}
+              {(user.esMiembro || user.es_miembro) ? 'Miembro de la congregación' : 'Visitante registrado'}
             </p>
           </div>
 
@@ -160,30 +180,29 @@ export default function ProfilePage() {
                 </div>
                 <div className="space-y-2">
                   <InfoRow icon={Mail} label="Correo electrónico" value={user.email} color="#35B8D8" />
-                  <InfoRow icon={Phone} label="Teléfono" value={user.telefono} color="#3BAD8A" />
-                  <InfoRow icon={Calendar} label="Fecha de nacimiento" value={formatDate(user.fechaNacimiento)} color="#F59E0B" />
-                    </div>
+                  <InfoRow icon={Users} label="Nombre completo" value={[user.nombre || user.name, user.apellido || user.last_name].filter(Boolean).join(' ') || null} color="#35B8D8" />
+                  <InfoRow icon={Phone} label="Teléfono" value={user.telefono || user.phone} color="#3BAD8A" />
+                  <InfoRow icon={Calendar} label="Fecha de nacimiento" value={formatDate(user.fechaNacimiento || user.birth_date)} color="#F59E0B" />
+                </div>
               </div>
 
-              {user.comoSupo && (
+              {(user.comoSupo || user.como_supo) && (
                 <div>
                   <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3 px-1">¿Cómo supo de nosotros?</p>
-                  <InfoRow icon={Star} label="Nos conoció por" value={user.comoSupo} color="#EC4899" />
+                  <InfoRow icon={Star} label="Nos conoció por" value={user.comoSupo || user.como_supo} color="#EC4899" />
                 </div>
               )}
 
-              {!user.esMiembro && (
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3 px-1">Caminar de fe</p>
-                  <div className="space-y-2">
-                    <BoolRow icon={Users} label="Asiste a una iglesia" value={user.asiste} />
-                    <BoolRow icon={Check} label="Está bautizado" value={user.bautizado} />
-                    <BoolRow icon={BookMarked} label="Ha tomado un discipulado" value={user.discipulado} />
-                  </div>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3 px-1">Caminar de fe</p>
+                <div className="space-y-2">
+                  <BoolRow icon={Users} label="Asiste a una iglesia" value={user.asiste} />
+                  <BoolRow icon={Check} label="Está bautizado" value={user.bautizado} />
+                  <BoolRow icon={BookMarked} label="Ha tomado un discipulado" value={user.discipulado} />
                 </div>
-              )}
+              </div>
 
-              {user.esMiembro && (
+              {(user.esMiembro || user.es_miembro) && (
                 <div className="flex items-center gap-3 p-4 bg-white rounded-2xl shadow-sm">
                   <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-green-100 flex-shrink-0">
                     <Heart className="w-4 h-4 text-green-600" />
@@ -232,25 +251,21 @@ export default function ProfilePage() {
                 <input className="input" type="date" value={form.fechaNacimiento} onChange={set('fechaNacimiento')} />
               </Field>
 
-              {!user.esMiembro && (
-                <>
-                  <Field label="¿Cómo supo de nosotros?">
-                    <select className="input" value={form.comoSupo} onChange={set('comoSupo')}>
-                      <option value="">Selecciona una opción</option>
-                      {COMO_SUPO.map((o) => <option key={o} value={o}>{o}</option>)}
-                    </select>
-                  </Field>
+              <Field label="¿Cómo supo de nosotros?">
+                <select className="input" value={form.comoSupo} onChange={set('comoSupo')}>
+                  <option value="">Selecciona una opción</option>
+                  {COMO_SUPO.map((o) => <option key={o} value={o}>{o}</option>)}
+                </select>
+              </Field>
 
-                  <div>
-                    <p className="text-xs font-medium text-gray-500 uppercase tracking-widest mb-3">Caminar de fe</p>
-                    <div className="space-y-2">
-                      <Toggle value={form.asiste} onChange={(v) => setForm({ ...form, asiste: v })} label="Asisto a una iglesia" />
-                      <Toggle value={form.bautizado} onChange={(v) => setForm({ ...form, bautizado: v })} label="Estoy bautizado" />
-                      <Toggle value={form.discipulado} onChange={(v) => setForm({ ...form, discipulado: v })} label="He tomado un discipulado" />
-                    </div>
-                  </div>
-                </>
-              )}
+              <div>
+                <p className="text-xs font-medium text-gray-500 uppercase tracking-widest mb-3">Caminar de fe</p>
+                <div className="space-y-2">
+                  <Toggle value={form.asiste} onChange={(v) => setForm({ ...form, asiste: v })} label="Asisto a una iglesia" />
+                  <Toggle value={form.bautizado} onChange={(v) => setForm({ ...form, bautizado: v })} label="Estoy bautizado" />
+                  <Toggle value={form.discipulado} onChange={(v) => setForm({ ...form, discipulado: v })} label="He tomado un discipulado" />
+                </div>
+              </div>
 
               <div className="flex gap-3 pt-2">
                 <button onClick={() => setEditing(false)}
@@ -336,13 +351,16 @@ export default function ProfilePage() {
                     </button>
                     <button
                       disabled={!passForm.current || passForm.new.length < 8 || passForm.new !== passForm.confirm}
-                      onClick={() => {
+                      onClick={async () => {
                         setPassError('')
-                        const result = updatePassword(passForm.current, passForm.new)
-                        if (!result.ok) return setPassError(result.error)
-                        setPassSaved(true)
-                        setPassForm({ current: '', new: '', confirm: '' })
-                        setTimeout(() => { setPassSaved(false); setEditingPass(false) }, 2000)
+                        try {
+                          await updatePassword(passForm.current, passForm.new)
+                          setPassSaved(true)
+                          setPassForm({ current: '', new: '', confirm: '' })
+                          setTimeout(() => { setPassSaved(false); setEditingPass(false) }, 2000)
+                        } catch (err) {
+                          setPassError(err.response?.data?.data?.message || 'Error al cambiar la contraseña')
+                        }
                       }}
                       className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl font-semibold text-white text-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed"
                       style={{ background: 'linear-gradient(135deg, #35B8D8, #3BAD8A)' }}>

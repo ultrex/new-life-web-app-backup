@@ -1,8 +1,8 @@
-import { useRef } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useInView } from 'framer-motion'
 import { Globe, Church, MapPin } from 'lucide-react'
-import { misioneros } from '../data/misionesData'
+import { fetchMisioneros } from '../api/misiones'
 
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useRef(null)
@@ -105,6 +105,16 @@ function AliadoCard({ m }) {
 }
 
 export default function MisionesPage() {
+  const [misioneros, setMisioneros] = useState([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    fetchMisioneros()
+      .then(setMisioneros)
+      .catch(() => {})
+      .finally(() => setLoading(false))
+  }, [])
+
   const aliados = misioneros.filter(m => m.tipo === 'aliado')
   const apoyamos = misioneros.filter(m => m.tipo === 'apoyamos')
 
@@ -147,46 +157,55 @@ export default function MisionesPage() {
         </div>
       </section>
 
-      {/* ══ MISIONEROS QUE APOYAMOS ═══════════════════════════════════════ */}
-      <section className="py-16" style={{ background: 'linear-gradient(180deg, #f0f9fa 0%, white 60%)' }}>
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="mb-8">
-            <p className="section-subtitle">Apoyo y oración</p>
-            <h2 className="section-title text-3xl">Misioneros que Apoyamos</h2>
-            <p className="text-gray-500 mt-2 max-w-xl">
-              Misioneros a quienes respaldamos con oración y recursos como parte de nuestro compromiso con las misiones globales.
-            </p>
-          </Reveal>
-          <div className="space-y-6">
-            {apoyamos.map((m, i) => (
-              <Reveal key={m.id} delay={i * 0.08}>
-                <ApoyamosCard m={m} />
-              </Reveal>
-            ))}
-          </div>
+      {loading && (
+        <div className="flex items-center justify-center py-24">
+          <div className="w-10 h-10 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin" />
         </div>
-      </section>
+      )}
 
-      {/* ══ MISIONEROS ALIADOS ════════════════════════════════════════════ */}
-      {aliados.length > 0 && (
-        <section className="py-16" style={{ background: 'linear-gradient(180deg, #f0f9fa 0%, #e8f7f2 100%)' }}>
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Reveal className="mb-8">
-              <p className="section-subtitle">Alianza estratégica</p>
-              <h2 className="section-title text-3xl">Misioneros Aliados</h2>
-              <p className="text-gray-500 mt-2 max-w-xl">
-                Misioneros con quienes tenemos una relación estratégica y un compromiso profundo de apoyo, oración y coparticipación.
-              </p>
-            </Reveal>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {aliados.map((m, i) => (
-                <Reveal key={m.id} delay={i * 0.08}>
-                  <AliadoCard m={m} />
-                </Reveal>
-              ))}
+      {/* ══ MISIONEROS QUE APOYAMOS + ALIADOS ═══════════════════════════════ */}
+      {!loading && (
+        <>
+          <section className="py-16" style={{ background: 'linear-gradient(180deg, #f0f9fa 0%, white 60%)' }}>
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+              <Reveal className="mb-8">
+                <p className="section-subtitle">Apoyo y oración</p>
+                <h2 className="section-title text-3xl">Misioneros que Apoyamos</h2>
+                <p className="text-gray-500 mt-2 max-w-xl">
+                  Misioneros a quienes respaldamos con oración y recursos como parte de nuestro compromiso con las misiones globales.
+                </p>
+              </Reveal>
+              <div className="space-y-6">
+                {apoyamos.map((m, i) => (
+                  <Reveal key={m.id} delay={i * 0.08}>
+                    <ApoyamosCard m={m} />
+                  </Reveal>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+
+          {aliados.length > 0 && (
+            <section className="py-16" style={{ background: 'linear-gradient(180deg, #f0f9fa 0%, #e8f7f2 100%)' }}>
+              <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <Reveal className="mb-8">
+                  <p className="section-subtitle">Alianza estratégica</p>
+                  <h2 className="section-title text-3xl">Misioneros Aliados</h2>
+                  <p className="text-gray-500 mt-2 max-w-xl">
+                    Misioneros con quienes tenemos una relación estratégica y un compromiso profundo de apoyo, oración y coparticipación.
+                  </p>
+                </Reveal>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {aliados.map((m, i) => (
+                    <Reveal key={m.id} delay={i * 0.08}>
+                      <AliadoCard m={m} />
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+        </>
       )}
 
       {/* ══ CTA ════════════════════════════════════════════════════════════ */}

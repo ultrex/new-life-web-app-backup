@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { MapPin, ChevronRight, ChevronLeft, Clock } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { events } from '../data/mockData'
+import { fetchUpcomingEvents, fetchPastEvents } from '../api/events'
 import EventModal from '../components/EventModal'
 
 const categoryColors = {
@@ -13,21 +13,8 @@ const categoryColors = {
   gold:   { bg: 'bg-yellow-100', text: 'text-yellow-700', border: 'border-yellow-200', dot: 'bg-yellow-500' },
 }
 
-const monthMap = { 'Ene': 0, 'Feb': 1, 'Mar': 2, 'Abr': 3, 'May': 4, 'Jun': 5, 'Jul': 6, 'Ago': 7, 'Sep': 8, 'Oct': 9, 'Nov': 10, 'Dic': 11 }
-
-function parseEventDate(dateStr) {
-  const [day, mon, year] = dateStr.split(' ')
-  return new Date(parseInt(year), monthMap[mon], parseInt(day))
-}
-
-const today = new Date()
-today.setHours(0, 0, 0, 0)
-
-const upcoming = events.filter(e => e.recurring || parseEventDate(e.date) >= today)
-const past     = events.filter(e => !e.recurring && parseEventDate(e.date) < today)
-
 function EventCard({ event, onSelect, muted = false }) {
-  const c = categoryColors[event.color]
+  const c = categoryColors[event.color] || categoryColors.blue
   const Wrapper = muted ? Link : 'div'
   const wrapperProps = muted
     ? { to: `/eventos/${event.id}` }
@@ -38,11 +25,15 @@ function EventCard({ event, onSelect, muted = false }) {
       className={`card group cursor-pointer h-full flex flex-col block ${muted ? 'opacity-70' : ''}`}
     >
       <div className="relative overflow-hidden h-48 flex-shrink-0">
-        <img
-          src={event.image}
-          alt={event.title}
-          className={`w-full h-full object-cover transition-transform duration-500 ${muted ? 'grayscale-[40%]' : 'group-hover:scale-105'}`}
-        />
+        {event.image ? (
+          <img
+            src={event.image}
+            alt={event.title}
+            className={`w-full h-full object-cover transition-transform duration-500 ${muted ? 'grayscale-[40%]' : 'group-hover:scale-105'}`}
+          />
+        ) : (
+          <div className={`w-full h-full ${c.bg}`} />
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
         <span className={`absolute top-3 left-3 badge border ${c.bg} ${c.text} ${c.border}`}>
           {event.category}
@@ -52,23 +43,18 @@ function EventCard({ event, onSelect, muted = false }) {
             <Clock className="w-3 h-3" /> Finalizado
           </span>
         )}
-        {!muted && event.recurring && (
-          <span className="absolute bottom-3 right-3 badge bg-black/40 text-white/90 backdrop-blur-sm border border-white/20 text-xs">
-            Recurrente
-          </span>
-        )}
       </div>
       <div className="p-5 flex flex-col flex-1">
         <div className="flex items-center gap-2 mb-2">
           <div className={`w-2 h-2 rounded-full flex-shrink-0 ${c.dot}`} />
-          <span className="text-xs text-gray-400 font-medium">{event.date} · {event.time}</span>
+          <span className="text-xs text-gray-400 font-medium">{event.date}{event.time ? ` · ${event.time}` : ''}</span>
         </div>
         <h3 className="font-serif font-bold text-primary-800 text-lg leading-tight mb-2">{event.title}</h3>
         <p className="text-gray-500 text-sm line-clamp-2 mb-4 flex-1">{event.description}</p>
         <div className="flex items-center justify-between mt-auto">
           <div className="flex items-center gap-1.5 text-gray-400 text-xs">
             <MapPin className="w-3.5 h-3.5" />
-            {event.location}
+            {event.location || '—'}
           </div>
           <ChevronRight className="w-5 h-5 text-primary-400 group-hover:translate-x-1 transition-transform" />
         </div>
@@ -97,6 +83,8 @@ function UpcomingCarousel({ events, onSelect }) {
     return () => window.removeEventListener('resize', measure)
   }, [])
 
+  useEffect(() => { setIndex(0) }, [events])
+
   const maxIndex = Math.max(0, events.length - visibleCount)
   const prev = () => setIndex(i => Math.max(0, i - 1))
   const next = () => setIndex(i => Math.min(maxIndex, i + 1))
@@ -104,7 +92,6 @@ function UpcomingCarousel({ events, onSelect }) {
 
   return (
     <div className="relative px-1">
-      {/* Track */}
       <div ref={trackRef} className="overflow-hidden">
         <motion.div
           className="flex gap-6 items-stretch"
@@ -112,26 +99,18 @@ function UpcomingCarousel({ events, onSelect }) {
           transition={{ type: 'spring', stiffness: 280, damping: 32 }}
         >
           {events.map((event) => (
-            <div
-              key={event.id}
-              className="flex-shrink-0"
-              style={{ width: cardWidth || undefined }}
-            >
+            <div key={event.id} className="flex-shrink-0" style={{ width: cardWidth || undefined }}>
               <EventCard event={event} onSelect={onSelect} />
             </div>
           ))}
         </motion.div>
       </div>
 
-      {/* Flechas */}
       <AnimatePresence>
         {index > 0 && (
           <motion.button
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
+            whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}
             onClick={prev}
             className="absolute -left-5 top-[40%] -translate-y-1/2 w-11 h-11 rounded-full bg-white shadow-lg border border-gray-100 flex items-center justify-center text-primary-700 z-10"
           >
@@ -140,11 +119,8 @@ function UpcomingCarousel({ events, onSelect }) {
         )}
         {index < maxIndex && (
           <motion.button
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
+            whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}
             onClick={next}
             className="absolute -right-5 top-[40%] -translate-y-1/2 w-11 h-11 rounded-full bg-white shadow-lg border border-gray-100 flex items-center justify-center text-primary-700 z-10"
           >
@@ -153,7 +129,6 @@ function UpcomingCarousel({ events, onSelect }) {
         )}
       </AnimatePresence>
 
-      {/* Dots */}
       {events.length > visibleCount && (
         <div className="flex justify-center gap-2 mt-7">
           {Array.from({ length: maxIndex + 1 }, (_, i) => (
@@ -161,9 +136,7 @@ function UpcomingCarousel({ events, onSelect }) {
               key={i}
               onClick={() => setIndex(i)}
               className={`rounded-full transition-all duration-300 ${
-                i === index
-                  ? 'w-6 h-2 bg-primary-600'
-                  : 'w-2 h-2 bg-gray-300 hover:bg-gray-400'
+                i === index ? 'w-6 h-2 bg-primary-600' : 'w-2 h-2 bg-gray-300 hover:bg-gray-400'
               }`}
             />
           ))}
@@ -173,8 +146,25 @@ function UpcomingCarousel({ events, onSelect }) {
   )
 }
 
+function EmptyState({ message }) {
+  return (
+    <div className="flex flex-col items-center justify-center py-16 text-center text-gray-400">
+      <p className="text-lg font-medium">{message}</p>
+    </div>
+  )
+}
+
 export default function EventsPage() {
+  const [upcoming, setUpcoming] = useState([])
+  const [past, setPast]         = useState([])
+  const [loading, setLoading]   = useState(true)
   const [selected, setSelected] = useState(null)
+
+  useEffect(() => {
+    Promise.all([fetchUpcomingEvents(), fetchPastEvents()])
+      .then(([up, pa]) => { setUpcoming(up); setPast(pa) })
+      .finally(() => setLoading(false))
+  }, [])
 
   return (
     <div className="min-h-screen">
@@ -203,17 +193,25 @@ export default function EventsPage() {
         </div>
       </section>
 
-      {/* ══ PRÓXIMOS EVENTOS ══════════════════════════════════════════════ */}
+      {/* ══ PRÓXIMOS EVENTOS ══ */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10" style={{ background: 'linear-gradient(180deg, #f0f9fa 0%, white 60%)' }}>
         <div className="mb-8">
           <p className="section-subtitle">Agenda</p>
           <h2 className="section-title text-3xl">Próximos Eventos</h2>
         </div>
-        <UpcomingCarousel events={upcoming} onSelect={setSelected} />
+        {loading ? (
+          <div className="flex justify-center py-16">
+            <div className="w-10 h-10 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin" />
+          </div>
+        ) : upcoming.length === 0 ? (
+          <EmptyState message="No hay eventos próximos por el momento." />
+        ) : (
+          <UpcomingCarousel events={upcoming} onSelect={setSelected} />
+        )}
       </div>
 
-      {/* ══ EVENTOS PASADOS ═══════════════════════════════════════════════ */}
-      {past.length > 0 && (
+      {/* ══ EVENTOS PASADOS ══ */}
+      {!loading && past.length > 0 && (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
           <div className="mb-8 pt-8 border-t border-gray-100">
             <p className="section-subtitle">Historial</p>

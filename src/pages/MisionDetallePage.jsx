@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowLeft, MapPin, Calendar, X, ChevronLeft, ChevronRight } from 'lucide-react'
-import { misioneros } from '../data/misionesData'
+import { fetchMisioneroById } from '../api/misiones'
 
 function GaleriaModal({ fotos, inicial, onClose }) {
   const [idx, setIdx] = useState(inicial)
@@ -39,12 +39,32 @@ function GaleriaModal({ fotos, inicial, onClose }) {
 
 export default function MisionDetallePage() {
   const { misioneroId, misionId } = useParams()
-  const misionero = misioneros.find((m) => String(m.id) === misioneroId)
-  const mision = misionero?.misiones.find((ms) => String(ms.id) === misionId)
 
+  const [misionero, setMisionero] = useState(null)
+  const [loading, setLoading]     = useState(true)
+  const [notFound, setNotFound]   = useState(false)
   const [galeriaOpen, setGaleriaOpen] = useState(false)
   const [fotoInicial, setFotoInicial] = useState(0)
 
+  useEffect(() => {
+    if (!misioneroId) return
+    fetchMisioneroById(misioneroId)
+      .then(setMisionero)
+      .catch(() => setNotFound(true))
+      .finally(() => setLoading(false))
+  }, [misioneroId])
+
+  if (notFound) return <Navigate to="/misiones" replace />
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="w-10 h-10 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin" />
+      </div>
+    )
+  }
+
+  const mision = misionero?.misiones.find((ms) => ms.id === misionId)
   if (!misionero || !mision) return <Navigate to="/misiones" replace />
 
   const openGaleria = (i) => { setFotoInicial(i); setGaleriaOpen(true) }

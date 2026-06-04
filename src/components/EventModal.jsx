@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Calendar, Clock, MapPin, CheckCircle, X } from 'lucide-react'
+import { Calendar, Clock, MapPin, X } from 'lucide-react'
 
 const categoryColors = {
   blue:   { bg: 'bg-blue-100',   text: 'text-blue-700',   border: 'border-blue-200' },
@@ -50,21 +50,29 @@ export default function EventModal({ event, onClose }) {
             </div>
             <div className="flex items-center gap-3 text-gray-600 text-sm">
               <MapPin className="w-4 h-4 text-primary-500 flex-shrink-0" />
-              <span>{event.location}</span>
+              {event.maps_url ? (
+                <a href={event.maps_url} target="_blank" rel="noopener noreferrer"
+                  className="text-primary-600 hover:underline transition-colors">
+                  {event.location}
+                </a>
+              ) : (
+                <span>{event.location}</span>
+              )}
             </div>
           </div>
-          <p className="text-gray-600 leading-relaxed mb-5">{event.description}</p>
-          {event.requirements.length > 0 && (
+          {event.description && (
+            <div
+              className="prose prose-sm prose-gray max-w-none mb-5 prose-headings:font-serif prose-p:text-gray-600 prose-li:text-gray-600"
+              dangerouslySetInnerHTML={{ __html: event.description }}
+            />
+          )}
+          {event.requirements && (
             <div className={`rounded-2xl p-4 ${c.bg} border ${c.border}`}>
               <p className={`text-sm font-semibold mb-2 ${c.text}`}>¿Qué necesitas traer?</p>
-              <ul className="space-y-1.5">
-                {event.requirements.map((req, i) => (
-                  <li key={i} className="flex items-center gap-2 text-sm text-gray-700">
-                    <CheckCircle className={`w-4 h-4 flex-shrink-0 ${c.text}`} />
-                    {req}
-                  </li>
-                ))}
-              </ul>
+              <div
+                className="prose prose-sm max-w-none prose-p:text-gray-700 prose-li:text-gray-700 prose-headings:text-gray-800"
+                dangerouslySetInnerHTML={{ __html: event.requirements }}
+              />
             </div>
           )}
         </div>

@@ -80,13 +80,12 @@ const Field = ({ label, children }) => (
 )
 
 export default function LoginPage() {
-  const { isAuthenticated, login, register } = useAuth()
+  const { isAuthenticated, login, register, error, setError } = useAuth()
   const navigate = useNavigate()
   const [mode, setMode] = useState('login')
   const [step, setStep] = useState(1)
   const [form, setForm] = useState(emptyForm)
   const [loginForm, setLoginForm] = useState(emptyLogin)
-  const [error, setError] = useState('')
   const [showPass, setShowPass] = useState(false)
   const [showConfirm, setShowConfirm] = useState(false)
   const [showLoginPass, setShowLoginPass] = useState(false)
@@ -97,12 +96,14 @@ export default function LoginPage() {
   const setL = (field) => (e) => setLoginForm({ ...loginForm, [field]: e.target.value })
   const switchMode = (m) => { setMode(m); setStep(1); setForm(emptyForm); setLoginForm(emptyLogin); setError('') }
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault()
-    setError('')
-    const result = login(loginForm.email, loginForm.password)
-    if (!result.ok) return setError(result.error)
-    navigate('/')
+    try {
+      await login(loginForm.email, loginForm.password)
+      navigate('/')
+    } catch {
+      // error is set in AuthContext
+    }
   }
 
   const handleRegister = (e) => {
@@ -110,11 +111,25 @@ export default function LoginPage() {
     doRegister()
   }
 
-  const doRegister = () => {
-    setError('')
-    const result = register(form)
-    if (!result.ok) return setError(result.error)
-    navigate('/')
+  const doRegister = async () => {
+    try {
+      await register({
+        name:        form.nombre.trim(),
+        last_name:   form.apellido.trim(),
+        email:       form.email.trim(),
+        password:    form.password,
+        phone:       form.telefono.trim() || undefined,
+        birth_date:  form.fechaNacimiento || undefined,
+        como_supo:   form.comoSupo || undefined,
+        es_miembro:  form.esMiembro,
+        asiste:      form.asiste,
+        bautizado:   form.bautizado,
+        discipulado: form.discipulado,
+      })
+      navigate('/')
+    } catch {
+      // error is set in AuthContext
+    }
   }
 
   const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())

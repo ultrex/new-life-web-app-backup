@@ -63,7 +63,7 @@ export default function HomePage() {
               initial="hidden" animate="show" variants={heroVariants.title}
               className="text-5xl md:text-7xl font-serif font-bold leading-tight drop-shadow-lg"
             >
-              {user ? `¡Hola, ${user.nombre}!` : 'Centro Cristiano Nueva Vida'}
+              {user ? `¡Hola, ${user.nombre || user.name}!` : 'Centro Cristiano Nueva Vida'}
             </motion.h1>
 
             <motion.span

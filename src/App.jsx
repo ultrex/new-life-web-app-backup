@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { AuthProvider } from './context/AuthContext'
+import { AuthProvider, useAuth } from './context/AuthContext'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
@@ -27,6 +27,16 @@ import PredicaDetallePage from './pages/PredicaDetallePage'
 import PodcastDetallePage from './pages/PodcastDetallePage'
 import PrivacidadPage from './pages/PrivacidadPage'
 import EventoPasadoDetallePage from './pages/EventoPasadoDetallePage'
+
+function ProtectedRoute({ children }) {
+  const { user, initializing } = useAuth()
+  if (initializing) return (
+    <div className="min-h-screen flex items-center justify-center">
+      <div className="w-10 h-10 rounded-full border-4 border-primary-200 border-t-primary-500 animate-spin" />
+    </div>
+  )
+  return user ? children : <Navigate to="/login" replace />
+}
 
 function PageWrapper({ children, routeKey }) {
   return (
@@ -55,7 +65,7 @@ function AppRoutes() {
       {!isLogin && <Navbar />}
       <Routes location={location}>
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/perfil" element={<PageWrapper routeKey="/perfil"><main><ProfilePage /></main></PageWrapper>} />
+        <Route path="/perfil" element={<ProtectedRoute><PageWrapper routeKey="/perfil"><main><ProfilePage /></main></PageWrapper></ProtectedRoute>} />
         <Route path="/" element={<PageWrapper routeKey="/"><main><HomePage /></main></PageWrapper>} />
         <Route path="/nosotros" element={<Navigate to="/nosotros/quienes-somos" replace />} />
         <Route path="/nosotros/quienes-somos" element={<PageWrapper routeKey="/nosotros/quienes-somos"><main><LoQueCreemosPage /></main></PageWrapper>} />

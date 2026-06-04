@@ -21,6 +21,17 @@ const navLinks = [
   { to: '/servicios', label: 'Servicios' },
 ]
 
+function getInitials(user) {
+  const first = user?.nombre || user?.name || ''
+  const last  = user?.apellido || user?.last_name || ''
+  if (first || last) return `${first.charAt(0)}${last.charAt(0)}`.toUpperCase()
+  return user?.email?.charAt(0).toUpperCase() || '?'
+}
+
+function getDisplayName(user) {
+  return user?.nombre || user?.name || user?.email || ''
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
@@ -166,10 +177,10 @@ export default function Navbar() {
                     className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold"
                     style={{ background: 'linear-gradient(135deg, #35B8D8, #3BAD8A)' }}
                   >
-                    {user.nombre?.charAt(0)}{user.apellido?.charAt(0)}
+                    {getInitials(user)}
                   </div>
                   <span className="hidden sm:block text-sm font-medium text-gray-700">
-                    {user.nombre}
+                    {getDisplayName(user)}
                   </span>
                   <ChevronDown className="w-4 h-4 text-gray-400" />
                 </button>
@@ -182,8 +193,16 @@ export default function Navbar() {
                       exit={{ opacity: 0, y: -8 }}
                       className="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-gray-100 py-2 z-50"
                     >
-                      <div className="px-4 py-3 border-b border-gray-50">
-                        <p className="font-semibold text-gray-800">{user.nombre} {user.apellido}</p>
+                      <div className="px-4 py-3 border-b border-gray-50 flex items-center gap-3">
+                        <div
+                          className="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0"
+                          style={{ background: 'linear-gradient(135deg, #35B8D8, #3BAD8A)' }}
+                        >
+                          {getInitials(user)}
+                        </div>
+                        <p className="font-semibold text-gray-800 leading-tight">
+                          {user.nombre || user.name} {user.apellido || user.last_name}
+                        </p>
                       </div>
                       <Link
                         to="/perfil"

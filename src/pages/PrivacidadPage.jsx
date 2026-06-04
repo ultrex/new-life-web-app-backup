@@ -7,43 +7,47 @@ const sections = [
     contenido: `Centro Cristiano Nueva Vida (en adelante "la Iglesia") es una organización religiosa de carácter evangélico cristiano, con domicilio en Medina del Campo, esquina con Calle Ronda 313, Lomas de Zapopan, 45130 Zapopan, Jalisco, México. Como ministerio comprometido con el evangelio de Jesucristo, reconocemos la importancia de tratar con respeto y responsabilidad la información personal de quienes forman parte de nuestra comunidad.`,
   },
   {
-    titulo: '2. Datos Personales que Podemos Recopilar',
-    contenido: `En el ejercicio de nuestras actividades ministeriales podemos recopilar la siguiente información personal:\n\n• Nombre completo\n• Dirección de correo electrónico\n• Número de teléfono\n• Dirección postal\n• Información de participación en grupos, células y ministerios\n• Registros de asistencia a eventos, retiros y servicios\n• Información de voluntariado y servicio\n• Datos de contacto de emergencia\n\nEn ningún caso recabamos datos financieros, bancarios ni de tarjetas de crédito a través de este sitio web.`,
+    titulo: '2. Datos Personales que Recopilamos',
+    contenido: `Al crear una cuenta en nuestra plataforma digital recopilamos la siguiente información personal:\n\n• Nombre y apellido\n• Dirección de correo electrónico\n• Contraseña (almacenada de forma cifrada; nunca en texto plano)\n• Número de teléfono (opcional)\n• Fecha de nacimiento (opcional)\n• Cómo se enteró de nuestra iglesia (opcional)\n\nAdicional y de forma voluntaria, el usuario puede registrar información sobre su caminar de fe:\n\n• Si es miembro activo de la iglesia\n• Si asiste regularmente a los cultos\n• Si ha sido bautizado\n• Si ha completado un programa de discipulado\n\nNo recopilamos dirección postal, datos financieros, bancarios ni de tarjetas de crédito a través de este sitio web.`,
   },
   {
     titulo: '3. Finalidad del Tratamiento de Datos',
-    contenido: `La información personal recopilada es utilizada exclusivamente con los siguientes fines:\n\n• Comunicar actividades ministeriales, cultos, eventos y retiros de la iglesia\n• Coordinar la participación en grupos de células, ministerios y proyectos de servicio\n• Enviar contenido de edificación espiritual: prédicas, podcasts, devocionales y recursos bíblicos\n• Gestionar el seguimiento pastoral y el acompañamiento espiritual\n• Informar sobre programas de misiones y proyectos de alcance comunitario ("Esperanza para la Ciudad")\n• Dar respuesta a solicitudes, peticiones de oración o consultas enviadas a través de nuestros canales de comunicación\n\nNo utilizamos sus datos con fines comerciales, publicitarios ni los cedemos a terceros ajenos a la iglesia.`,
+    contenido: `La información personal recopilada es utilizada exclusivamente con los siguientes fines:\n\n• Crear y gestionar la cuenta del usuario dentro de la plataforma\n• Permitir el acceso personalizado a contenido ministerial: prédicas, podcasts, eventos y recursos bíblicos\n• Facilitar el seguimiento pastoral y el acompañamiento espiritual por parte de los líderes de la iglesia\n• Coordinar la participación en grupos de células, ministerios y proyectos de servicio\n• Informar sobre actividades, eventos, retiros y programas de misiones ("Esperanza para la Ciudad")\n• Dar respuesta a solicitudes, peticiones de oración o consultas enviadas a través de nuestros canales\n\nNo utilizamos sus datos con fines comerciales, publicitarios ni los cedemos a terceros ajenos a la iglesia.`,
   },
   {
     titulo: '4. Fundamento Ministerial y Compromiso Ético',
     contenido: `Centro Cristiano Nueva Vida opera bajo los principios bíblicos de integridad, respeto a la dignidad humana y amor al prójimo (Mateo 22:39). Consideramos que la información personal que usted comparte con nosotros es un acto de confianza, y nos comprometemos a honrarla. Tratamos sus datos únicamente en el marco de nuestra misión: proclamar el evangelio de Jesucristo y servir a nuestra comunidad con amor.`,
   },
   {
-    titulo: '5. Cookies y Tecnologías de Rastreo',
-    contenido: `Este sitio web puede utilizar cookies técnicas esenciales para su correcto funcionamiento (como mantener la sesión iniciada). No utilizamos cookies de seguimiento publicitario ni compartimos información de navegación con terceros con fines comerciales.\n\nLos reproductores de YouTube y Spotify integrados en el sitio pueden generar sus propias cookies según las políticas de privacidad de dichas plataformas, ajenas a nuestra organización.`,
+    titulo: '5. Sesiones y Tecnologías de Autenticación',
+    contenido: `Este sitio web utiliza tokens de sesión (JWT) almacenados en cookies seguras con el único propósito de mantener la sesión del usuario activa. Estas cookies son estrictamente necesarias para el funcionamiento de la plataforma y no se utilizan con fines de seguimiento publicitario.\n\nLas sesiones se registran en nuestros servidores para permitir la gestión de accesos y el cierre de sesión remoto. No compartimos información de navegación ni de sesión con terceros.`,
   },
   {
-    titulo: '6. Derechos ARCO',
-    contenido: `De conformidad con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) de México, usted tiene derecho a:\n\n• Acceso: conocer qué datos personales tenemos sobre usted\n• Rectificación: corregir datos inexactos o incompletos\n• Cancelación: solicitar la eliminación de sus datos\n• Oposición: oponerse al uso de sus datos para fines específicos\n\nPara ejercer estos derechos, puede contactarnos directamente a través de los medios indicados al final de este aviso. Atenderemos su solicitud en un plazo no mayor a 20 días hábiles.`,
+    titulo: '6. Contenido de Terceros',
+    contenido: `Nuestro sitio integra contenido externo de las siguientes plataformas, las cuales pueden generar sus propias cookies o registros de acceso de acuerdo con sus propias políticas de privacidad, ajenas a nuestra organización:\n\n• YouTube (Google LLC): reproductores de prédicas y podcasts en video\n• Spotify AB: reproductores de episodios de podcast en audio\n• Google Maps: vínculos externos a ubicaciones de eventos\n\nRecomendamos revisar las políticas de privacidad de cada plataforma para conocer cómo tratan su información.`,
   },
   {
-    titulo: '7. Transferencia de Datos',
+    titulo: '7. Derechos ARCO',
+    contenido: `De conformidad con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) de México, usted tiene derecho a:\n\n• Acceso: conocer qué datos personales tenemos sobre usted\n• Rectificación: corregir datos inexactos o incompletos directamente desde su perfil en la plataforma\n• Cancelación: solicitar la eliminación de su cuenta y datos asociados\n• Oposición: oponerse al uso de sus datos para fines específicos\n\nPara ejercer estos derechos, puede actualizar su información desde la sección "Mi perfil" o contactarnos directamente a través de los medios indicados al final de este aviso. Atenderemos su solicitud en un plazo no mayor a 20 días hábiles.`,
+  },
+  {
+    titulo: '8. Transferencia de Datos',
     contenido: `Centro Cristiano Nueva Vida no vende, alquila ni comparte su información personal con terceros con fines comerciales. Únicamente podremos compartir información con:\n\n• Líderes pastorales y de ministerio dentro de la iglesia, en el marco del acompañamiento espiritual\n• Organizaciones misioneras afiliadas, exclusivamente en el contexto de proyectos misioneros previamente informados\n• Autoridades competentes, cuando la ley así lo requiera\n\nEn todos los casos, la transferencia se realizará bajo estrictos compromisos de confidencialidad.`,
   },
   {
-    titulo: '8. Seguridad de la Información',
-    contenido: `Implementamos medidas administrativas y técnicas razonables para proteger su información personal contra acceso no autorizado, pérdida o divulgación indebida. El acceso a los datos está restringido al personal pastoral y administrativo autorizado, quienes han asumido compromisos de confidencialidad.`,
+    titulo: '9. Seguridad de la Información',
+    contenido: `Implementamos medidas técnicas y administrativas para proteger su información personal, entre ellas:\n\n• Las contraseñas se almacenan cifradas mediante algoritmos de hash seguros (bcrypt); ningún miembro del equipo puede acceder a su contraseña en texto claro\n• La comunicación entre el navegador y nuestros servidores se realiza mediante conexiones cifradas (HTTPS)\n• El acceso a los datos de usuarios está restringido al personal pastoral y administrativo autorizado\n• Los servidores cuentan con medidas de control de acceso y monitoreo\n\nA pesar de estas medidas, ningún sistema es completamente infalible. En caso de una brecha de seguridad que afecte sus datos, le notificaremos oportunamente conforme a la ley.`,
   },
   {
-    titulo: '9. Menores de Edad',
-    contenido: `Nos comprometemos a proteger especialmente la información de los menores de edad. Cuando recopilamos datos de niños o jóvenes en el contexto de nuestros ministerios (Iglesia Infantil, Ministerio de Jóvenes Adultos, Ministerio de Jóvenes Adolescentes, células juveniles), lo hacemos con el conocimiento y consentimiento de sus padres o tutores legales.`,
+    titulo: '10. Menores de Edad',
+    contenido: `Nuestro sitio web es de acceso general; sin embargo, el registro de cuenta está orientado a personas mayores de 13 años. Cuando recopilamos datos de menores en el contexto de nuestros ministerios presenciales (Iglesia Infantil, Ministerio de Jóvenes Adolescentes, células juveniles), lo hacemos con el conocimiento y consentimiento de sus padres o tutores legales.`,
   },
   {
-    titulo: '10. Cambios a Este Aviso',
+    titulo: '11. Cambios a Este Aviso',
     contenido: `Centro Cristiano Nueva Vida se reserva el derecho de actualizar o modificar el presente Aviso de Privacidad en cualquier momento. Cualquier cambio relevante será comunicado a nuestra comunidad a través de los canales oficiales de la iglesia (sitio web, redes sociales o comunicados pastorales). La versión vigente siempre estará disponible en este sitio.`,
   },
   {
-    titulo: '11. Contacto',
+    titulo: '12. Contacto',
     contenido: `Si tiene preguntas, inquietudes o desea ejercer sus derechos sobre sus datos personales, puede comunicarse con nosotros a través de los medios de contacto que encontrará en la parte inferior de este sitio (pie de página), donde se indica nuestra dirección, teléfono y correo electrónico institucional.`,
     esContacto: true,
   },
@@ -72,7 +76,7 @@ export default function PrivacidadPage() {
               Aviso de Privacidad
             </h1>
             <p className="text-white/60 text-base leading-relaxed max-w-xl">
-              Centro Cristiano Nueva Vida — Última actualización: abril de 2026
+              Centro Cristiano Nueva Vida — Última actualización: mayo de 2026
             </p>
           </motion.div>
         </div>

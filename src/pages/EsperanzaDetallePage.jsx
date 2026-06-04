@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { MapPin, Calendar, ArrowLeft, X, ChevronLeft, ChevronRight } from 'lucide-react'
-import { noticias } from '../data/esperanzaData'
+import { fetchEsperanzaNotaById } from '../api/esperanza'
 
 function GaleriaModal({ fotos, inicial, onClose }) {
   const [idx, setIdx] = useState(inicial)
@@ -39,14 +39,35 @@ function GaleriaModal({ fotos, inicial, onClose }) {
 
 export default function EsperanzaDetallePage() {
   const { id } = useParams()
-  const nota = noticias.find((n) => n.id === Number(id))
+  const [nota, setNota]       = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [notFound, setNotFound] = useState(false)
   const [galeriaOpen, setGaleriaOpen] = useState(false)
   const [fotoInicial, setFotoInicial] = useState(0)
 
+  useEffect(() => {
+    if (!id) return
+    fetchEsperanzaNotaById(id)
+      .then(setNota)
+      .catch(() => setNotFound(true))
+      .finally(() => setLoading(false))
+  }, [id])
+
   if (!id) return null
-  if (!nota) return <Navigate to="/esperanza" replace />
+  if (notFound) return <Navigate to="/esperanza" replace />
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="w-10 h-10 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin" />
+      </div>
+    )
+  }
+
+  if (!nota) return null
 
   const openGaleria = (i) => { setFotoInicial(i); setGaleriaOpen(true) }
+  const accentColor = nota.categoriaColor || '#35B8D8'
 
   return (
     <div className="min-h-screen overflow-x-hidden">
@@ -59,7 +80,11 @@ export default function EsperanzaDetallePage() {
 
       {/* ══ HERO con foto principal ════════════════════════════════════════ */}
       <div className="relative h-[55vh] min-h-[380px] overflow-hidden">
-        <img src={nota.fotos[0]} alt={nota.titulo} className="w-full h-full object-cover" />
+        {(nota.coverPhoto || nota.fotos[0]) ? (
+          <img src={nota.coverPhoto || nota.fotos[0]} alt={nota.titulo} className="w-full h-full object-cover" />
+        ) : (
+          <div className="w-full h-full bg-gradient-to-br from-teal-800 to-cyan-900" />
+        )}
         <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, #0A3342ee 30%, #0A334260 100%)' }} />
 
         {/* Back */}
@@ -76,12 +101,14 @@ export default function EsperanzaDetallePage() {
         {/* Título sobre la foto */}
         <div className="absolute bottom-0 left-0 right-0 px-4 sm:px-8 pb-10 max-w-4xl mx-auto w-full" style={{ left: '50%', transform: 'translateX(-50%)' }}>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <span
-              className="inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-4"
-              style={{ background: `${nota.categoriaColor}30`, color: nota.categoriaColor, border: `1px solid ${nota.categoriaColor}50` }}
-            >
-              {nota.categoria}
-            </span>
+            {nota.categoria && (
+              <span
+                className="inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-4"
+                style={{ background: `${accentColor}30`, color: accentColor, border: `1px solid ${accentColor}50` }}
+              >
+                {nota.categoria}
+              </span>
+            )}
             <h1 className="font-serif text-3xl md:text-5xl font-bold text-white leading-tight">
               {nota.titulo}
             </h1>
@@ -94,33 +121,39 @@ export default function EsperanzaDetallePage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-8">
 
           {/* Meta */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="flex flex-wrap gap-4 mb-8 pb-8 border-b border-gray-100"
-          >
-            <div className="flex items-center gap-2 text-gray-500 text-sm">
-              <Calendar className="w-4 h-4" style={{ color: nota.categoriaColor }} />
-              <span>{nota.fechas.join(' · ')}</span>
-            </div>
-            {nota.lugar && (
-              <div className="flex items-center gap-2 text-gray-500 text-sm">
-                <MapPin className="w-4 h-4" style={{ color: nota.categoriaColor }} />
-                <span>{nota.lugar}</span>
-              </div>
-            )}
-          </motion.div>
+          {(nota.fechas.length > 0 || nota.lugar) && (
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+              className="flex flex-wrap gap-4 mb-8 pb-8 border-b border-gray-100"
+            >
+              {nota.fechas.length > 0 && (
+                <div className="flex items-center gap-2 text-gray-500 text-sm">
+                  <Calendar className="w-4 h-4" style={{ color: accentColor }} />
+                  <span>{nota.fechas.join(' · ')}</span>
+                </div>
+              )}
+              {nota.lugar && (
+                <div className="flex items-center gap-2 text-gray-500 text-sm">
+                  <MapPin className="w-4 h-4" style={{ color: accentColor }} />
+                  <span>{nota.lugar}</span>
+                </div>
+              )}
+            </motion.div>
+          )}
 
           {/* Descripción */}
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 }}
-            className="text-gray-600 text-lg leading-relaxed mb-12"
-          >
-            {nota.descripcion}
-          </motion.p>
+          {nota.descripcion && (
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15 }}
+              className="text-gray-600 text-lg leading-relaxed mb-12"
+            >
+              {nota.descripcion}
+            </motion.p>
+          )}
 
           {/* Galería de fotos */}
           {nota.fotos.length > 1 && (
@@ -153,7 +186,7 @@ export default function EsperanzaDetallePage() {
             <Link
               to="/esperanza"
               className="inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:underline"
-              style={{ color: nota.categoriaColor }}
+              style={{ color: accentColor }}
             >
               <ArrowLeft className="w-4 h-4" />
               Ver todas las notas

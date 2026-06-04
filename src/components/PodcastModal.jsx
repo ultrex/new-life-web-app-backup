@@ -6,6 +6,24 @@ import {
 } from 'lucide-react'
 import { youtubeChannel } from '../data/mockData'
 
+function guestInitials(name) {
+  return (name || '')
+    .split(' ').filter(Boolean).slice(0, 2)
+    .map(w => w.charAt(0).toUpperCase()).join('') || '?'
+}
+
+function GuestAvatar({ name, photo, className }) {
+  if (photo) return <img src={photo} alt={name} className={`${className} object-cover`} />
+  return (
+    <div
+      className={`${className} flex items-center justify-center text-white font-bold text-base`}
+      style={{ background: 'linear-gradient(135deg, #35B8D8, #3BAD8A)' }}
+    >
+      {guestInitials(name)}
+    </div>
+  )
+}
+
 function SpotifyIcon({ className = 'w-5 h-5' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -48,7 +66,10 @@ export default function PodcastModal({ pod, onClose }) {
             <div className="relative bg-black" style={{ aspectRatio: '16/9' }}>
               {!videoReady && (
                 <div className="absolute inset-0">
-                  <img src={pod.thumbnail} alt={pod.title} className="w-full h-full object-cover opacity-60" />
+                  {pod.thumbnail
+                    ? <img src={pod.thumbnail} alt={pod.title} className="w-full h-full object-cover opacity-60" />
+                    : <div className="w-full h-full" style={{ background: 'linear-gradient(135deg, #176A7F, #23745C)' }} />
+                  }
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center animate-pulse">
                       <Headphones className="w-7 h-7 text-white" />
@@ -109,10 +130,10 @@ export default function PodcastModal({ pod, onClose }) {
             {/* Guest + meta */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 pb-5 mb-5 border-b border-gray-100">
               <div className="flex items-center gap-3">
-                <img
-                  src={pod.guestPhoto}
-                  alt={pod.guest}
-                  className="w-12 h-12 rounded-2xl object-cover flex-shrink-0 shadow-sm"
+                <GuestAvatar
+                  name={pod.guest}
+                  photo={pod.guestPhoto}
+                  className="w-12 h-12 rounded-2xl flex-shrink-0 shadow-sm"
                 />
                 <div>
                   <p className="font-semibold text-gray-800 leading-tight">{pod.guest}</p>

@@ -1,8 +1,16 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { MapPin, Calendar, Clock, ArrowLeft, CheckCircle, X, ChevronLeft, ChevronRight } from 'lucide-react'
-import { events } from '../data/mockData'
+import { MapPin, Calendar, Clock, ArrowLeft, X, ChevronLeft, ChevronRight, Users } from 'lucide-react'
+import { fetchEventById } from '../api/events'
+
+const colorHex = {
+  blue:   '#3b82f6',
+  pink:   '#ec4899',
+  green:  '#10b981',
+  orange: '#f97316',
+  gold:   '#eab308',
+}
 
 function GaleriaModal({ fotos, inicial, onClose }) {
   const [idx, setIdx] = useState(inicial)
@@ -33,25 +41,34 @@ function GaleriaModal({ fotos, inicial, onClose }) {
   )
 }
 
-const colorHex = {
-  blue:   '#3b82f6',
-  pink:   '#ec4899',
-  green:  '#10b981',
-  orange: '#f97316',
-  gold:   '#eab308',
-}
-
 export default function EventoPasadoDetallePage() {
   const { id } = useParams()
-  const event = events.find(e => String(e.id) === id)
+  const [event, setEvent]           = useState(null)
+  const [loading, setLoading]       = useState(true)
+  const [notFound, setNotFound]     = useState(false)
   const [galeriaOpen, setGaleriaOpen] = useState(false)
   const [fotoInicial, setFotoInicial] = useState(0)
 
-  if (id && !event) return <Navigate to="/eventos" replace />
-  if (!event) return null
+  useEffect(() => {
+    if (!id) return
+    fetchEventById(id)
+      .then(setEvent)
+      .catch(() => setNotFound(true))
+      .finally(() => setLoading(false))
+  }, [id])
+
+  if (notFound) return <Navigate to="/eventos" replace />
+
+  if (loading || !event) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="w-10 h-10 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin" />
+      </div>
+    )
+  }
 
   const accentColor = colorHex[event.color] ?? '#176A7F'
-  const fotos = event.fotos ?? [event.image]
+  const fotos = event.fotos?.length > 0 ? event.fotos : (event.image ? [event.image] : [])
   const openGaleria = (i) => { setFotoInicial(i); setGaleriaOpen(true) }
 
   return (
@@ -63,27 +80,22 @@ export default function EventoPasadoDetallePage() {
         )}
       </AnimatePresence>
 
-      {/* ══ HERO ══════════════════════════════════════════════════════════ */}
+      {/* ══ HERO ══ */}
       <div className="relative h-[55vh] min-h-[380px] overflow-hidden">
-        <img
-          src={event.image}
-          alt={event.title}
-          className="w-full h-full object-cover grayscale-[30%]"
-        />
+        {event.image ? (
+          <img src={event.image} alt={event.title} className="w-full h-full object-cover grayscale-[30%]" />
+        ) : (
+          <div className="w-full h-full" style={{ background: 'linear-gradient(135deg, #0A3342, #176A7F)' }} />
+        )}
         <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, #0A3342ee 30%, #0A334260 100%)' }} />
 
-        {/* Back */}
         <div className="absolute top-0 left-0 right-0 pt-20 px-4 sm:px-8">
-          <Link
-            to="/eventos"
-            className="inline-flex items-center gap-2 text-white/70 hover:text-white text-sm font-medium transition-colors"
-          >
+          <Link to="/eventos" className="inline-flex items-center gap-2 text-white/70 hover:text-white text-sm font-medium transition-colors">
             <ArrowLeft className="w-4 h-4" />
             Eventos
           </Link>
         </div>
 
-        {/* Título */}
         <div
           className="absolute bottom-0 left-0 right-0 pb-10 px-4 sm:px-8 max-w-4xl w-full"
           style={{ left: '50%', transform: 'translateX(-50%)' }}
@@ -102,68 +114,77 @@ export default function EventoPasadoDetallePage() {
         </div>
       </div>
 
-      {/* ══ CONTENIDO ══════════════════════════════════════════════════════ */}
+      {/* ══ CONTENIDO ══ */}
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-8">
 
           {/* Meta */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
+            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
             className="flex flex-wrap gap-5 mb-8 pb-8 border-b border-gray-100"
           >
-            <div className="flex items-center gap-2 text-gray-500 text-sm">
-              <Calendar className="w-4 h-4" style={{ color: accentColor }} />
-              <span>{event.date}</span>
-            </div>
-            <div className="flex items-center gap-2 text-gray-500 text-sm">
-              <Clock className="w-4 h-4" style={{ color: accentColor }} />
-              <span>{event.time}</span>
-            </div>
-            <div className="flex items-center gap-2 text-gray-500 text-sm">
-              <MapPin className="w-4 h-4" style={{ color: accentColor }} />
-              <span>{event.location}</span>
-            </div>
+            {event.date && (
+              <div className="flex items-center gap-2 text-gray-500 text-sm">
+                <Calendar className="w-4 h-4" style={{ color: accentColor }} />
+                <span>{event.date}</span>
+              </div>
+            )}
+            {event.time && (
+              <div className="flex items-center gap-2 text-gray-500 text-sm">
+                <Clock className="w-4 h-4" style={{ color: accentColor }} />
+                <span>{event.time}{event.end_time ? ` – ${event.end_time}` : ''}</span>
+              </div>
+            )}
+            {event.location && (
+              <div className="flex items-center gap-2 text-gray-500 text-sm">
+                <MapPin className="w-4 h-4 flex-shrink-0" style={{ color: accentColor }} />
+                {event.maps_url ? (
+                  <a href={event.maps_url} target="_blank" rel="noopener noreferrer"
+                    className="hover:underline transition-colors"
+                    style={{ color: accentColor }}>
+                    {event.location}
+                  </a>
+                ) : (
+                  <span>{event.location}</span>
+                )}
+              </div>
+            )}
+            {event.attendance > 0 && (
+              <div className="flex items-center gap-2 text-gray-500 text-sm">
+                <Users className="w-4 h-4" style={{ color: accentColor }} />
+                <span>{event.attendance} asistentes</span>
+              </div>
+            )}
           </motion.div>
 
           {/* Descripción */}
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 }}
-            className="text-gray-600 text-lg leading-relaxed mb-12"
-          >
-            {event.description}
-          </motion.p>
+          {event.description && (
+            <motion.div
+              initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
+              className="prose prose-gray max-w-none mb-12 prose-headings:font-serif prose-headings:text-primary-800 prose-a:text-primary-600"
+              dangerouslySetInnerHTML={{ __html: event.description }}
+            />
+          )}
 
           {/* Requerimientos */}
-          {event.requirements?.length > 0 && (
+          {event.requirements && (
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
+              initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
               className="rounded-2xl p-6 mb-12"
               style={{ background: `${accentColor}0d`, border: `1px solid ${accentColor}25` }}
             >
               <h2 className="font-serif text-xl font-bold text-primary-800 mb-4">Lo que se pidió llevar</h2>
-              <ul className="space-y-3">
-                {event.requirements.map((req, i) => (
-                  <li key={i} className="flex items-start gap-3 text-gray-600 text-sm">
-                    <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: accentColor }} />
-                    {req}
-                  </li>
-                ))}
-              </ul>
+              <div
+                className="prose prose-sm max-w-none prose-headings:font-serif prose-headings:text-primary-800 prose-li:text-gray-600 prose-p:text-gray-600"
+                dangerouslySetInnerHTML={{ __html: event.requirements }}
+              />
             </motion.div>
           )}
 
           {/* Galería */}
           {fotos.length > 1 && (
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.25 }}
+              initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}
               className="mb-12"
             >
               <h2 className="font-serif text-2xl font-bold text-primary-800 mb-5">Galería</h2>
@@ -174,11 +195,7 @@ export default function EventoPasadoDetallePage() {
                     className="rounded-2xl overflow-hidden aspect-video cursor-pointer group"
                     onClick={() => openGaleria(i)}
                   >
-                    <img
-                      src={foto}
-                      alt=""
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+                    <img src={foto} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
                 ))}
               </div>

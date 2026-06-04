@@ -1,8 +1,8 @@
-import { useRef } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { MapPin, Calendar, ArrowRight } from 'lucide-react'
-import { noticias } from '../data/esperanzaData'
+import { fetchEsperanzaNotas } from '../api/esperanza'
 
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useRef(null)
@@ -21,6 +21,16 @@ function Reveal({ children, delay = 0, className = '' }) {
 }
 
 export default function EsperanzaPage() {
+  const [notas, setNotas]     = useState([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    fetchEsperanzaNotas()
+      .then(setNotas)
+      .catch(() => {})
+      .finally(() => setLoading(false))
+  }, [])
+
   return (
     <div className="min-h-screen overflow-x-hidden">
 
@@ -63,59 +73,75 @@ export default function EsperanzaPage() {
       {/* ══ NOTAS ══════════════════════════════════════════════════════════ */}
       <section className="py-20" style={{ background: 'linear-gradient(180deg, #f0f9fa 0%, white 100%)' }}>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-8">
-            {noticias.map((nota, i) => (
-              <Reveal key={nota.id} delay={i * 0.08}>
-                <Link to={`/esperanza/${nota.id}`} className="group block bg-white rounded-3xl shadow-sm hover:shadow-md transition-all overflow-hidden">
+          {loading ? (
+            <div className="flex justify-center py-20">
+              <div className="w-10 h-10 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin" />
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 gap-8">
+              {notas.map((nota, i) => (
+                <Reveal key={nota.id} delay={i * 0.08}>
+                  <Link to={`/esperanza/${nota.id}`} className="group block bg-white rounded-3xl shadow-sm hover:shadow-md transition-all overflow-hidden">
 
-                  {/* Foto principal */}
-                  <div className="h-56 overflow-hidden relative">
-                    <img
-                      src={nota.fotos[0]}
-                      alt={nota.titulo}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    {nota.fotos.length > 1 && (
-                      <div className="absolute bottom-3 right-3 bg-black/50 backdrop-blur-sm text-white text-xs font-medium px-2.5 py-1 rounded-full">
-                        +{nota.fotos.length - 1} fotos
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Contenido */}
-                  <div className="p-6">
-                    <div className="flex items-center gap-3 mb-3 flex-wrap">
-                      <span
-                        className="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full"
-                        style={{ background: `${nota.categoriaColor}18`, color: nota.categoriaColor }}
-                      >
-                        {nota.categoria}
-                      </span>
-                      <div className="flex items-center gap-1 text-gray-400 text-xs">
-                        <Calendar className="w-3.5 h-3.5" />
-                        {nota.fechas[0]}
-                      </div>
-                      {nota.lugar && (
-                        <div className="flex items-center gap-1 text-gray-400 text-xs">
-                          <MapPin className="w-3.5 h-3.5" />
-                          {nota.lugar}
+                    {/* Foto principal */}
+                    <div className="h-56 overflow-hidden relative bg-gray-100">
+                      {(nota.coverPhoto || nota.fotos[0]) ? (
+                        <img
+                          src={nota.coverPhoto || nota.fotos[0]}
+                          alt={nota.titulo}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-teal-50 to-cyan-100">
+                          <span className="text-4xl opacity-30">🕊</span>
+                        </div>
+                      )}
+                      {nota.fotos.length > 1 && (
+                        <div className="absolute bottom-3 right-3 bg-black/50 backdrop-blur-sm text-white text-xs font-medium px-2.5 py-1 rounded-full">
+                          +{nota.fotos.length - 1} fotos
                         </div>
                       )}
                     </div>
 
-                    <h3 className="font-serif text-xl font-bold text-primary-800 mb-2 leading-snug group-hover:text-primary-600 transition-colors">
-                      {nota.titulo}
-                    </h3>
-                    <p className="text-gray-500 text-sm leading-relaxed line-clamp-3">{nota.descripcion}</p>
+                    {/* Contenido */}
+                    <div className="p-6">
+                      <div className="flex items-center gap-3 mb-3 flex-wrap">
+                        {nota.categoria && (
+                          <span
+                            className="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full"
+                            style={{ background: `${nota.categoriaColor}18`, color: nota.categoriaColor }}
+                          >
+                            {nota.categoria}
+                          </span>
+                        )}
+                        {nota.fechas[0] && (
+                          <div className="flex items-center gap-1 text-gray-400 text-xs">
+                            <Calendar className="w-3.5 h-3.5" />
+                            {nota.fechas[0]}
+                          </div>
+                        )}
+                        {nota.lugar && (
+                          <div className="flex items-center gap-1 text-gray-400 text-xs">
+                            <MapPin className="w-3.5 h-3.5" />
+                            {nota.lugar}
+                          </div>
+                        )}
+                      </div>
 
-                    <div className="flex items-center gap-1.5 mt-4 text-sm font-semibold transition-colors" style={{ color: nota.categoriaColor }}>
-                      Leer más <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      <h3 className="font-serif text-xl font-bold text-primary-800 mb-2 leading-snug group-hover:text-primary-600 transition-colors">
+                        {nota.titulo}
+                      </h3>
+                      <p className="text-gray-500 text-sm leading-relaxed line-clamp-3">{nota.descripcion}</p>
+
+                      <div className="flex items-center gap-1.5 mt-4 text-sm font-semibold transition-colors" style={{ color: nota.categoriaColor }}>
+                        Leer más <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </div>
                     </div>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

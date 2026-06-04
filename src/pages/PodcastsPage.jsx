@@ -1,7 +1,35 @@
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Headphones, Clock, Mic, ExternalLink, Youtube, ChevronRight } from 'lucide-react'
-import { podcasts, youtubeChannel, spotifyChannel } from '../data/mockData'
+import { Headphones, Clock, Mic, ExternalLink, ChevronRight } from 'lucide-react'
+import { youtubeChannel, spotifyChannel } from '../data/mockData'
+import { fetchPodcasts } from '../api/podcasts'
+
+function podcastInitials(title) {
+  return (title || '')
+    .split(' ').filter(Boolean).slice(0, 2)
+    .map(w => w.charAt(0).toUpperCase()).join('') || '?'
+}
+
+function PodcastCover({ title, thumbnail, className }) {
+  if (thumbnail) return <img src={thumbnail} alt={title} className={`${className} object-cover`} />
+  return (
+    <div
+      className={`${className} flex items-center justify-center text-white font-bold`}
+      style={{ background: 'linear-gradient(135deg, #35B8D8, #3BAD8A)' }}
+    >
+      {podcastInitials(title)}
+    </div>
+  )
+}
+
+function YoutubeIcon({ className = 'w-4 h-4' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+    </svg>
+  )
+}
 
 function SpotifyIcon({ className = 'w-4 h-4' }) {
   return (
@@ -12,7 +40,22 @@ function SpotifyIcon({ className = 'w-4 h-4' }) {
 }
 
 export default function PodcastsPage() {
-  const featured = podcasts[0]
+  const [podcasts, setPodcasts] = useState([])
+  const [loading, setLoading]   = useState(true)
+
+  useEffect(() => {
+    fetchPodcasts()
+      .then(setPodcasts)
+      .finally(() => setLoading(false))
+  }, [])
+
+  const featured = podcasts.find((p) => p.featured) ?? podcasts[0]
+
+  if (loading) return (
+    <div className="min-h-screen flex items-center justify-center">
+      <div className="w-10 h-10 rounded-full border-4 border-primary-200 border-t-primary-500 animate-spin" />
+    </div>
+  )
 
   return (
     <div className="min-h-screen">
@@ -39,7 +82,7 @@ export default function PodcastsPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold border-2 border-white/20 text-white/80 hover:bg-white/10 transition-colors"
               >
-                <Youtube className="w-4 h-4 text-red-400" />
+                <YoutubeIcon className="w-4 h-4 text-red-400" />
                 {youtubeChannel.handle}
                 <ExternalLink className="w-3.5 h-3.5 opacity-60" />
               </a>
@@ -65,7 +108,16 @@ export default function PodcastsPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14" style={{ background: 'linear-gradient(180deg, #f0f9fa 0%, white 60%)' }}>
 
-        {/* ── Episodio destacado ── */}
+        {podcasts.length === 0 && (
+          <div className="flex flex-col items-center justify-center py-24 text-center text-gray-400 gap-4">
+            <Headphones className="w-14 h-14 opacity-30" />
+            <p className="text-xl font-medium">Próximamente nuevos episodios</p>
+            <p className="text-sm">Vuelve pronto para escuchar nuestros podcasts.</p>
+          </div>
+        )}
+
+        {/* ── Episodio destacado + lista ── */}
+        {podcasts.length > 0 && (<>
         <motion.div
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
           className="mb-10"
@@ -76,22 +128,24 @@ export default function PodcastsPage() {
             style={{ background: 'linear-gradient(135deg, #176A7F 0%, #1D8FA8 40%, #23745C 100%)' }}
           >
             {/* Thumbnail de fondo con overlay */}
-            <div className="absolute inset-0">
-              <img
-                src={featured.thumbnail}
-                alt=""
-                className="w-full h-full object-cover opacity-20 group-hover:opacity-30 transition-opacity duration-500"
-              />
-            </div>
+            {featured.thumbnail && (
+              <div className="absolute inset-0">
+                <img
+                  src={featured.thumbnail}
+                  alt=""
+                  className="w-full h-full object-cover opacity-20 group-hover:opacity-30 transition-opacity duration-500"
+                />
+              </div>
+            )}
 
             <div className="relative p-8 md:p-10 md:flex items-center gap-8">
               {/* Thumbnail + play */}
               <div className="flex-shrink-0 mb-6 md:mb-0">
                 <div className="relative inline-block">
-                  <img
-                    src={featured.thumbnail}
-                    alt={featured.title}
-                    className="w-40 h-40 rounded-3xl object-cover shadow-2xl group-hover:scale-105 transition-transform duration-500"
+                  <PodcastCover
+                    title={featured.title}
+                    thumbnail={featured.thumbnail}
+                    className="w-40 h-40 rounded-3xl shadow-2xl group-hover:scale-105 transition-transform duration-500 text-2xl"
                   />
                   <div className="absolute inset-0 rounded-3xl bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                     <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg">
@@ -155,10 +209,10 @@ export default function PodcastsPage() {
               >
                 {/* Thumbnail */}
                 <div className="relative flex-shrink-0">
-                  <img
-                    src={pod.thumbnail}
-                    alt={pod.title}
-                    className="w-24 h-24 rounded-2xl object-cover"
+                  <PodcastCover
+                    title={pod.title}
+                    thumbnail={pod.thumbnail}
+                    className="w-24 h-24 rounded-2xl text-lg"
                   />
                   <div className="absolute inset-0 rounded-2xl flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
                     style={{ background: 'rgba(23,106,127,0.7)' }}>
@@ -186,7 +240,7 @@ export default function PodcastsPage() {
                 {/* Meta */}
                 <div className="flex-shrink-0 text-right hidden sm:block">
                   <div className="flex items-center justify-end gap-1.5 mb-1.5">
-                    {pod.youtubeId && <Youtube className="w-3.5 h-3.5 text-red-400" title="YouTube" />}
+                    {pod.youtubeUrl && <YoutubeIcon className="w-3.5 h-3.5 text-red-400" title="YouTube" />}
                     {pod.spotifyUrl && <SpotifyIcon className="w-3.5 h-3.5 text-[#1DB954]" />}
                   </div>
                   <p className="text-gray-400 text-xs">{pod.date}</p>
@@ -204,6 +258,7 @@ export default function PodcastsPage() {
             </motion.div>
           ))}
         </div>
+        </>)}
 
       </div>
     </div>

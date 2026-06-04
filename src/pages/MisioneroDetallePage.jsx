@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { useParams, useSearchParams, Link, Navigate } from 'react-router-dom'
 import { motion, AnimatePresence, useInView } from 'framer-motion'
 import { ArrowLeft, MapPin, Globe, Heart, Calendar, ArrowRight, X, ChevronLeft, ChevronRight } from 'lucide-react'
-import { misioneros } from '../data/misionesData'
+import { fetchMisioneroById } from '../api/misiones'
 
 /* ── Reveal helper ─────────────────────────────────────────────────────── */
 function Reveal({ children, delay = 0, className = '' }) {
@@ -351,12 +351,33 @@ export default function MisioneroDetallePage() {
   const [searchParams] = useSearchParams()
   const misionId = searchParams.get('mision')
 
-  const m = misioneros.find((x) => x.id === id)
+  const [m, setM]           = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [notFound, setNotFound] = useState(false)
+
+  useEffect(() => {
+    if (!id) return
+    fetchMisioneroById(id)
+      .then(setM)
+      .catch(() => setNotFound(true))
+      .finally(() => setLoading(false))
+  }, [id])
+
   if (!id) return null
-  if (!m) return <Navigate to="/misiones" replace />
+  if (notFound) return <Navigate to="/misiones" replace />
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="w-10 h-10 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin" />
+      </div>
+    )
+  }
+
+  if (!m) return null
 
   if (misionId) {
-    const mision = m.misiones.find((ms) => String(ms.id) === misionId)
+    const mision = m.misiones.find((ms) => ms.id === misionId)
     if (!mision) return <Navigate to={`/misiones/${id}`} replace />
     return <MisionDetalleView misionero={m} mision={mision} />
   }

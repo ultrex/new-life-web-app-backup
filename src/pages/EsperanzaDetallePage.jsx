@@ -136,8 +136,16 @@ export default function EsperanzaDetallePage() {
               )}
               {nota.lugar && (
                 <div className="flex items-center gap-2 text-gray-500 text-sm">
-                  <MapPin className="w-4 h-4" style={{ color: accentColor }} />
-                  <span>{nota.lugar}</span>
+                  <MapPin className="w-4 h-4 flex-shrink-0" style={{ color: accentColor }} />
+                  {nota.mapsUrl ? (
+                    <a href={nota.mapsUrl} target="_blank" rel="noopener noreferrer"
+                      className="hover:underline transition-colors"
+                      style={{ color: accentColor }}>
+                      {nota.lugar}
+                    </a>
+                  ) : (
+                    <span>{nota.lugar}</span>
+                  )}
                 </div>
               )}
             </motion.div>

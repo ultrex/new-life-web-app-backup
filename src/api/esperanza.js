@@ -7,6 +7,7 @@ export function normalizeNota(n) {
     descripcion:    n.descripcion    || '',
     fechas:         n.fechas         ?? [],
     lugar:          n.lugar          || '',
+    mapsUrl:        n.maps_url       || null,
     fotos:          n.fotos          ?? [],
     coverPhoto:     n.cover_photo    || null,
     categoria:      n.categoria      || '',

@@ -121,17 +121,17 @@ export default function EsperanzaDetallePage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-8">
 
           {/* Meta */}
-          {(nota.fechas.length > 0 || nota.lugar) && (
+          {(nota.fecha || nota.hora || nota.lugar) && (
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
               className="flex flex-wrap gap-4 mb-8 pb-8 border-b border-gray-100"
             >
-              {nota.fechas.length > 0 && (
+              {nota.fecha && (
                 <div className="flex items-center gap-2 text-gray-500 text-sm">
                   <Calendar className="w-4 h-4" style={{ color: accentColor }} />
-                  <span>{nota.fechas.join(' · ')}</span>
+                  <span>{nota.fecha}{nota.hora ? ` · ${nota.hora}` : ''}</span>
                 </div>
               )}
               {nota.lugar && (

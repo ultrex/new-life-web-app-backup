@@ -114,10 +114,10 @@ export default function EsperanzaPage() {
                             {nota.categoria}
                           </span>
                         )}
-                        {nota.fechas[0] && (
+                        {nota.fecha && (
                           <div className="flex items-center gap-1 text-gray-400 text-xs">
                             <Calendar className="w-3.5 h-3.5" />
-                            {nota.fechas[0]}
+                            {nota.fecha}
                           </div>
                         )}
                         {nota.lugar && (

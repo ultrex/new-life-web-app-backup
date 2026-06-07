@@ -1,11 +1,28 @@
 import api from './axiosInstance'
 
+const MONTHS_ES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
+
+function formatDate(dateStr) {
+  if (!dateStr) return null
+  const [y, m, d] = dateStr.split('-')
+  return `${parseInt(d)} ${MONTHS_ES[parseInt(m) - 1]} ${y}`
+}
+
+function formatTime(timeStr) {
+  if (!timeStr) return null
+  const [h, min] = timeStr.split(':').map(Number)
+  const period = h >= 12 ? 'PM' : 'AM'
+  const hour = h % 12 || 12
+  return `${hour}:${String(min).padStart(2, '0')} ${period}`
+}
+
 export function normalizeNota(n) {
   return {
     id:             n.id,
     titulo:         n.titulo,
     descripcion:    n.descripcion    || '',
-    fechas:         n.fechas         ?? [],
+    fecha:          formatDate(n.fecha),
+    hora:           formatTime(n.hora),
     lugar:          n.lugar          || '',
     mapsUrl:        n.maps_url       || null,
     fotos:          n.fotos          ?? [],

@@ -40,7 +40,7 @@ export function normalizeEvent(e) {
     end_time:     formatTime(e.end_time),
     location:     e.location || '',
     requirements: e.requirements || '',
-    fotos:        photos.length > 0 ? photos : (e.cover_photo_url ? [e.cover_photo_url] : []),
+    fotos:        photos,
     maps_url:     e.maps_url || null,
     attendance:   e.attendance,
     organizer:    e.organizer || null,

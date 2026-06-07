@@ -68,7 +68,8 @@ export default function EventoPasadoDetallePage() {
   }
 
   const accentColor = colorHex[event.color] ?? '#176A7F'
-  const fotos = event.fotos?.length > 0 ? event.fotos : (event.image ? [event.image] : [])
+  const galeriaFotos = event.fotos ?? []
+  const fotos = galeriaFotos.length > 0 ? galeriaFotos : (event.image ? [event.image] : [])
   const openGaleria = (i) => { setFotoInicial(i); setGaleriaOpen(true) }
 
   return (
@@ -182,14 +183,14 @@ export default function EventoPasadoDetallePage() {
           )}
 
           {/* Galería */}
-          {fotos.length > 1 && (
+          {galeriaFotos.length > 0 && (
             <motion.div
               initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}
               className="mb-12"
             >
               <h2 className="font-serif text-2xl font-bold text-primary-800 mb-5">Galería</h2>
-              <div className={`grid gap-4 ${fotos.length === 2 ? 'grid-cols-2' : 'grid-cols-2 md:grid-cols-3'}`}>
-                {fotos.map((foto, i) => (
+              <div className={`grid gap-4 ${galeriaFotos.length === 1 ? 'grid-cols-1' : galeriaFotos.length === 2 ? 'grid-cols-2' : 'grid-cols-2 md:grid-cols-3'}`}>
+                {galeriaFotos.map((foto, i) => (
                   <div
                     key={i}
                     className="rounded-2xl overflow-hidden aspect-video cursor-pointer group"

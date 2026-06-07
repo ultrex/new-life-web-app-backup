@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { MapPin, Calendar, ArrowLeft, X, ChevronLeft, ChevronRight } from 'lucide-react'
+import { MapPin, Calendar, Clock, ArrowLeft, X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { fetchEsperanzaNotaById } from '../api/esperanza'
 
 function GaleriaModal({ fotos, inicial, onClose }) {
@@ -130,17 +130,27 @@ export default function EsperanzaDetallePage() {
             >
               {nota.fecha && (
                 <div className="flex items-center gap-2 text-gray-500 text-sm">
-                  <Calendar className="w-4 h-4" style={{ color: accentColor }} />
-                  <span>{nota.fecha}{nota.hora ? ` · ${nota.hora}` : ''}</span>
+                  <Calendar className="w-4 h-4 flex-shrink-0" style={{ color: accentColor }} />
+                  <span>{nota.fecha}</span>
+                </div>
+              )}
+              {nota.hora && (
+                <div className="flex items-center gap-2 text-gray-500 text-sm">
+                  <Clock className="w-4 h-4 flex-shrink-0" style={{ color: accentColor }} />
+                  <span>{nota.hora}</span>
                 </div>
               )}
               {nota.lugar && (
                 <div className="flex items-center gap-2 text-gray-500 text-sm">
                   <MapPin className="w-4 h-4 flex-shrink-0" style={{ color: accentColor }} />
                   {nota.mapsUrl ? (
-                    <a href={nota.mapsUrl} target="_blank" rel="noopener noreferrer"
+                    <a
+                      href={nota.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="hover:underline transition-colors"
-                      style={{ color: accentColor }}>
+                      style={{ color: accentColor }}
+                    >
                       {nota.lugar}
                     </a>
                   ) : (

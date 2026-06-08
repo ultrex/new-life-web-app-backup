@@ -87,11 +87,12 @@ export default function EsperanzaPage() {
             <>
               {/* ── Nota destacada ── */}
               {(() => {
-                const featured = notas.find(n => n.featured) ?? notas[0]
-                const rest     = notas.filter(n => n.id !== featured.id)
-                const coverSrc = featured.coverPhoto || featured.fotos[0] || null
+                const featured = notas.find(n => n.featured) ?? null
+                const rest     = featured ? notas.filter(n => n.id !== featured.id) : notas
+                const coverSrc = featured ? (featured.coverPhoto || featured.fotos[0] || null) : null
                 return (
                   <>
+                    {featured && (
                     <motion.div
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -154,6 +155,7 @@ export default function EsperanzaPage() {
                         </div>
                       </Link>
                     </motion.div>
+                    )}
 
                     {/* ── Resto de notas ── */}
                     {rest.length > 0 && (

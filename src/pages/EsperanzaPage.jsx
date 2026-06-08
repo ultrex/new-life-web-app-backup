@@ -99,40 +99,42 @@ export default function EsperanzaPage() {
                     >
                       <Link
                         to={`/esperanza/${featured.id}`}
-                        className="relative rounded-3xl text-white overflow-hidden cursor-pointer group block"
-                        style={{ background: 'linear-gradient(135deg, #0A3342 0%, #176A7F 45%, #1A5944 100%)' }}
+                        className="rounded-3xl overflow-hidden cursor-pointer group block shadow-lg"
                       >
-                        {/* Foto de fondo con overlay */}
-                        {coverSrc && (
-                          <div className="absolute inset-0">
-                            <img
-                              src={coverSrc}
-                              alt=""
-                              className="w-full h-full object-cover opacity-25 group-hover:opacity-35 transition-opacity duration-500"
-                            />
+                        <div className="md:flex min-h-[280px]">
+                          {/* Foto — izquierda en desktop, arriba en móvil */}
+                          <div className="relative md:w-2/5 h-64 md:h-auto overflow-hidden flex-shrink-0">
+                            {coverSrc ? (
+                              <img
+                                src={coverSrc}
+                                alt={featured.titulo}
+                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                              />
+                            ) : (
+                              <div className="w-full h-full" style={{ background: 'linear-gradient(135deg, #176A7F, #1A5944)' }} />
+                            )}
                           </div>
-                        )}
 
-                        <div className="relative p-8 md:p-10 md:flex items-center gap-8">
-                          {/* Info */}
-                          <div className="flex-1 min-w-0">
-                            <span className="badge bg-white/15 text-white/80 border border-white/20 mb-3 inline-flex items-center gap-1.5">
+                          {/* Texto — siempre sobre fondo sólido oscuro */}
+                          <div
+                            className="flex-1 flex flex-col justify-center p-8 md:p-10"
+                            style={{ background: 'linear-gradient(135deg, #0A3342 0%, #176A7F 60%, #1A5944 100%)' }}
+                          >
+                            <span className="badge bg-white/15 text-white/80 border border-white/20 mb-4 inline-flex items-center gap-1.5 w-fit">
                               ✦ Nota destacada
                             </span>
                             {featured.categoria && (
-                              <div className="mb-2">
-                                <span
-                                  className="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full"
-                                  style={{ background: `${featured.categoriaColor}30`, color: featured.categoriaColor, border: `1px solid ${featured.categoriaColor}40` }}
-                                >
-                                  {featured.categoria}
-                                </span>
-                              </div>
+                              <span
+                                className="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3 w-fit"
+                                style={{ background: `${featured.categoriaColor}30`, color: featured.categoriaColor, border: `1px solid ${featured.categoriaColor}40` }}
+                              >
+                                {featured.categoria}
+                              </span>
                             )}
-                            <h2 className="font-serif text-3xl font-bold mb-2 group-hover:text-white/90 transition-colors leading-tight">
+                            <h2 className="font-serif text-2xl md:text-3xl font-bold text-white mb-3 leading-tight group-hover:text-white/90 transition-colors">
                               {featured.titulo}
                             </h2>
-                            <div className="flex flex-wrap items-center gap-3 mt-1 mb-3">
+                            <div className="flex flex-wrap items-center gap-3 mb-3">
                               {featured.fecha && (
                                 <span className="text-white/50 text-xs flex items-center gap-1">
                                   <Calendar className="w-3.5 h-3.5" />{featured.fecha}
@@ -144,15 +146,10 @@ export default function EsperanzaPage() {
                                 </span>
                               )}
                             </div>
-                            <p className="text-white/60 text-sm mt-2 line-clamp-2 max-w-xl">{featured.descripcion}</p>
-                          </div>
-
-                          {/* Flecha */}
-                          <div className="flex-shrink-0 hidden md:flex flex-col items-center gap-2">
-                            <div className="w-14 h-14 bg-white/15 border border-white/20 rounded-2xl flex items-center justify-center group-hover:bg-white/25 transition-colors">
-                              <ChevronRight className="w-6 h-6 text-white group-hover:translate-x-0.5 transition-transform" />
+                            <p className="text-white/60 text-sm leading-relaxed line-clamp-3">{featured.descripcion}</p>
+                            <div className="flex items-center gap-1.5 mt-5 text-sm font-semibold text-white/70 group-hover:text-white transition-colors">
+                              Leer nota <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                             </div>
-                            <span className="text-white/50 text-xs">Leer nota</span>
                           </div>
                         </div>
                       </Link>

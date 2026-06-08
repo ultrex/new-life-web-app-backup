@@ -114,17 +114,6 @@ export default function EsperanzaPage() {
                         )}
 
                         <div className="relative p-8 md:p-10 md:flex items-center gap-8">
-                          {/* Foto cuadrada */}
-                          {coverSrc && (
-                            <div className="flex-shrink-0 mb-6 md:mb-0">
-                              <img
-                                src={coverSrc}
-                                alt={featured.titulo}
-                                className="w-40 h-40 rounded-3xl object-cover shadow-2xl group-hover:scale-105 transition-transform duration-500"
-                              />
-                            </div>
-                          )}
-
                           {/* Info */}
                           <div className="flex-1 min-w-0">
                             <span className="badge bg-white/15 text-white/80 border border-white/20 mb-3 inline-flex items-center gap-1.5">

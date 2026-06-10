@@ -30,11 +30,13 @@ export function normalizeEvent(e) {
   const photos = (e.photos || []).map(p => p.url)
   return {
     id:           e.id,
+    _type:        'event',
     title:        e.title,
     description:  e.description || '',
     category:     e.category,
     color:        CATEGORY_COLOR[e.category] || 'blue',
     image:        e.cover_photo_url || '',
+    rawDate:      e.date || '',
     date:         formatDate(e.date),
     time:         formatTime(e.time),
     end_time:     formatTime(e.end_time),

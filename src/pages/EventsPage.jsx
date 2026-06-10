@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { MapPin, ChevronRight, ChevronLeft, Clock } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { fetchUpcomingEvents, fetchPastEvents } from '../api/events'
+import { fetchUpcomingEsperanzaNotas } from '../api/esperanza'
 import EventModal from '../components/EventModal'
 
 const categoryColors = {
@@ -11,14 +12,18 @@ const categoryColors = {
   green:  { bg: 'bg-green-100',  text: 'text-green-700',  border: 'border-green-200',  dot: 'bg-green-500' },
   orange: { bg: 'bg-orange-100', text: 'text-orange-700', border: 'border-orange-200', dot: 'bg-orange-500' },
   gold:   { bg: 'bg-yellow-100', text: 'text-yellow-700', border: 'border-yellow-200', dot: 'bg-yellow-500' },
+  teal:   { bg: 'bg-teal-100',   text: 'text-teal-700',   border: 'border-teal-200',   dot: 'bg-teal-500' },
 }
 
 function EventCard({ event, onSelect, muted = false }) {
   const c = categoryColors[event.color] || categoryColors.blue
-  const Wrapper = muted ? Link : 'div'
-  const wrapperProps = muted
-    ? { to: `/eventos/${event.id}` }
-    : { onClick: () => onSelect(event) }
+  const isEsperanza = event._type === 'esperanza'
+  const Wrapper = (isEsperanza || muted) ? Link : 'div'
+  const wrapperProps = isEsperanza
+    ? { to: `/esperanza/${event.id}` }
+    : muted
+      ? { to: `/eventos/${event.id}` }
+      : { onClick: () => onSelect(event) }
   return (
     <Wrapper
       {...wrapperProps}
@@ -38,7 +43,12 @@ function EventCard({ event, onSelect, muted = false }) {
         <span className={`absolute top-3 left-3 badge border ${c.bg} ${c.text} ${c.border}`}>
           {event.category}
         </span>
-        {muted && (
+        {isEsperanza && (
+          <span className="absolute top-3 right-3 badge bg-teal-600/80 text-white backdrop-blur-sm border border-white/20 text-xs flex items-center gap-1">
+            <MapPin className="w-3 h-3" /> Esperanza
+          </span>
+        )}
+        {muted && !isEsperanza && (
           <span className="absolute top-3 right-3 badge bg-black/50 text-white/80 backdrop-blur-sm border border-white/20 text-xs flex items-center gap-1">
             <Clock className="w-3 h-3" /> Finalizado
           </span>
@@ -161,8 +171,17 @@ export default function EventsPage() {
   const [selected, setSelected] = useState(null)
 
   useEffect(() => {
-    Promise.all([fetchUpcomingEvents(), fetchPastEvents()])
-      .then(([up, pa]) => { setUpcoming(up); setPast(pa) })
+    Promise.all([fetchUpcomingEvents(), fetchPastEvents(), fetchUpcomingEsperanzaNotas()])
+      .then(([upEvents, pa, upNotas]) => {
+        const merged = [...upEvents, ...upNotas].sort((a, b) => {
+          if (!a.rawDate && !b.rawDate) return 0
+          if (!a.rawDate) return 1
+          if (!b.rawDate) return -1
+          return a.rawDate.localeCompare(b.rawDate)
+        })
+        setUpcoming(merged)
+        setPast(pa)
+      })
       .finally(() => setLoading(false))
   }, [])
 
@@ -204,7 +223,7 @@ export default function EventsPage() {
             <div className="w-10 h-10 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin" />
           </div>
         ) : upcoming.length === 0 ? (
-          <EmptyState message="No hay eventos próximos por el momento." />
+          <EmptyState message="No hay eventos ni notas próximas por el momento." />
         ) : (
           <UpcomingCarousel events={upcoming} onSelect={setSelected} />
         )}

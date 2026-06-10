@@ -42,3 +42,26 @@ export async function fetchEsperanzaNotaById(id) {
   const { data } = await api.get(`/esperanza/${id}`)
   return normalizeNota(data.data)
 }
+
+function normalizeNotaAsEvent(n) {
+  return {
+    id:          n.id,
+    _type:       'esperanza',
+    title:       n.titulo || '',
+    description: n.descripcion || '',
+    category:    n.categoria || 'Esperanza',
+    color:       'teal',
+    image:       n.cover_photo || '',
+    rawDate:     n.fecha || '',
+    date:        formatDate(n.fecha) || '',
+    time:        formatTime(n.hora) || '',
+    location:    n.lugar || '',
+  }
+}
+
+export async function fetchUpcomingEsperanzaNotas() {
+  const { data } = await api.get('/esperanza')
+  return data.data
+    .filter(n => n.status === 'upcoming')
+    .map(normalizeNotaAsEvent)
+}

@@ -18,12 +18,10 @@ const categoryColors = {
 function EventCard({ event, onSelect, muted = false }) {
   const c = categoryColors[event.color] || categoryColors.blue
   const isEsperanza = event._type === 'esperanza'
-  const Wrapper = (isEsperanza || muted) ? Link : 'div'
-  const wrapperProps = isEsperanza
-    ? { to: `/esperanza/${event.id}` }
-    : muted
-      ? { to: `/eventos/${event.id}` }
-      : { onClick: () => onSelect(event) }
+  const Wrapper = muted ? Link : 'div'
+  const wrapperProps = muted
+    ? { to: `/eventos/${event.id}` }
+    : { onClick: () => onSelect(event) }
   return (
     <Wrapper
       {...wrapperProps}

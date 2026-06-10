@@ -44,11 +44,15 @@ export async function fetchEsperanzaNotaById(id) {
 }
 
 function normalizeNotaAsEvent(n) {
+  const rawDesc = n.descripcion || ''
+  const descHtml = rawDesc
+    ? rawDesc.split('\n').filter(Boolean).map(l => `<p>${l}</p>`).join('')
+    : ''
   return {
     id:          n.id,
     _type:       'esperanza',
     title:       n.titulo || '',
-    description: n.descripcion || '',
+    description: descHtml,
     category:    n.categoria || 'Esperanza',
     color:       'teal',
     image:       n.cover_photo || '',
@@ -56,6 +60,7 @@ function normalizeNotaAsEvent(n) {
     date:        formatDate(n.fecha) || '',
     time:        formatTime(n.hora) || '',
     location:    n.lugar || '',
+    maps_url:    n.maps_url || null,
   }
 }
 

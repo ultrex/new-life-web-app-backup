@@ -24,7 +24,7 @@ export default function EventModal({ event, onClose }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* ── imagen ── */}
-        <div className="relative h-52 sm:h-auto sm:w-2/5 flex-shrink-0">
+        <div className="relative h-52 sm:h-auto sm:w-3/5 flex-shrink-0">
           {event.image ? (
             <img src={event.image} alt={event.title} className="w-full h-full object-cover" />
           ) : (

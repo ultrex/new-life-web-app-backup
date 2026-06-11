@@ -1,6 +1,5 @@
-import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Calendar, Clock, MapPin, X, ChevronRight } from 'lucide-react'
+import { Calendar, Clock, MapPin, X } from 'lucide-react'
 
 const categoryColors = {
   blue:   { bg: 'bg-blue-100',   text: 'text-blue-700',   border: 'border-blue-200' },
@@ -85,17 +84,6 @@ export default function EventModal({ event, onClose }) {
                 className="prose prose-sm max-w-none prose-p:text-gray-700 prose-li:text-gray-700 prose-headings:text-gray-800"
                 dangerouslySetInnerHTML={{ __html: event.requirements }}
               />
-            </div>
-          )}
-          {event._type === 'esperanza' && (
-            <div className="mt-4 pt-4 border-t border-gray-100">
-              <Link
-                to={`/esperanza/${event.id}`}
-                onClick={onClose}
-                className="text-teal-600 hover:text-teal-700 text-sm font-medium flex items-center gap-1 transition-colors"
-              >
-                Ver nota completa <ChevronRight className="w-4 h-4" />
-              </Link>
             </div>
           )}
         </div>

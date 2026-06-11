@@ -41,12 +41,7 @@ function EventCard({ event, onSelect, muted = false }) {
         <span className={`absolute top-3 left-3 badge border ${c.bg} ${c.text} ${c.border}`}>
           {event.category}
         </span>
-        {isEsperanza && (
-          <span className="absolute top-3 right-3 badge bg-teal-600/80 text-white backdrop-blur-sm border border-white/20 text-xs flex items-center gap-1">
-            <MapPin className="w-3 h-3" /> Esperanza
-          </span>
-        )}
-        {muted && !isEsperanza && (
+        {muted && (
           <span className="absolute top-3 right-3 badge bg-black/50 text-white/80 backdrop-blur-sm border border-white/20 text-xs flex items-center gap-1">
             <Clock className="w-3 h-3" /> Finalizado
           </span>

@@ -20,32 +20,31 @@ export default function EventModal({ event, onClose }) {
     >
       <motion.div
         initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }}
-        className="bg-white rounded-3xl overflow-hidden max-w-2xl w-full shadow-2xl flex flex-col sm:flex-row max-h-[90vh]"
+        className="bg-white rounded-3xl overflow-hidden max-w-lg w-full shadow-2xl flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* ── imagen ── */}
-        <div className="relative h-52 sm:h-auto sm:w-1/2 flex-shrink-0">
+        {/* ── foto ── */}
+        <div className="relative h-60 flex-shrink-0">
           {event.image ? (
             <img src={event.image} alt={event.title} className="w-full h-full object-cover" />
           ) : (
-            <div className={`w-full h-full min-h-[13rem] ${c.bg}`} />
+            <div className={`w-full h-full ${c.bg}`} />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent sm:bg-gradient-to-r sm:from-transparent sm:to-black/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+          <button
+            onClick={onClose}
+            className="absolute top-4 right-4 w-9 h-9 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-colors"
+          >
+            <X className="w-5 h-5" />
+          </button>
           <div className="absolute bottom-4 left-4">
             <span className={`badge border ${c.bg} ${c.text} ${c.border}`}>{event.category}</span>
           </div>
         </div>
 
-        {/* ── contenido ── */}
-        <div className="flex-1 p-6 overflow-y-auto relative">
-          <button
-            onClick={onClose}
-            className="absolute top-4 right-4 w-9 h-9 bg-gray-100 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-200 transition-colors"
-          >
-            <X className="w-5 h-5" />
-          </button>
-
-          <h2 className="font-serif text-2xl font-bold text-primary-800 mb-4 pr-10 leading-tight">
+        {/* ── contenido scrolleable ── */}
+        <div className="flex-1 overflow-y-auto p-6">
+          <h2 className="font-serif text-2xl font-bold text-primary-800 mb-4 leading-tight">
             {event.title}
           </h2>
 

@@ -34,7 +34,7 @@ export function normalizeNota(n) {
 }
 
 export async function fetchEsperanzaNotas() {
-  const { data } = await api.get('/esperanza')
+  const { data } = await api.get('/esperanza', { params: { status: 'published' } })
   return data.data.map(normalizeNota)
 }
 
@@ -65,8 +65,6 @@ function normalizeNotaAsEvent(n) {
 }
 
 export async function fetchUpcomingEsperanzaNotas() {
-  const { data } = await api.get('/esperanza')
-  return data.data
-    .filter(n => n.status === 'upcoming')
-    .map(normalizeNotaAsEvent)
+  const { data } = await api.get('/esperanza', { params: { status: 'upcoming' } })
+  return data.data.map(normalizeNotaAsEvent)
 }

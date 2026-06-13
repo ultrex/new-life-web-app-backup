@@ -116,7 +116,8 @@ export default function Footer() {
             </div>
             <div className="mt-4 p-3 bg-white/5 rounded-xl border border-white/10">
               <p className="text-white/40 text-xs font-medium uppercase tracking-wide">Cultos</p>
-              <p className="text-white/70 text-sm mt-1">Domingo 10:00 AM · Domingo 12:00 AM</p>
+              <p className="text-white/70 text-sm mt-1">Domingo 10:00 AM · Domingo 12:00 PM</p>
+              <p className="text-white/70 text-sm mt-0.5">Miércoles 7:00 PM</p>
             </div>
           </div>
         </div>

@@ -44,15 +44,11 @@ export async function fetchEsperanzaNotaById(id) {
 }
 
 function normalizeNotaAsEvent(n) {
-  const rawDesc = n.descripcion || ''
-  const descHtml = rawDesc
-    ? rawDesc.split('\n').filter(Boolean).map(l => `<p>${l}</p>`).join('')
-    : ''
   return {
     id:          n.id,
     _type:       'esperanza',
     title:       n.titulo || '',
-    description: descHtml,
+    description: n.descripcion || '',
     category:    n.categoria || 'Esperanza',
     color:       'teal',
     image:       n.cover_photo || '',

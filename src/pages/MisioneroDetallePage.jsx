@@ -137,7 +137,7 @@ function MisionDetalleView({ misionero, mision }) {
             ))}
           </motion.div>
 
-          {mision.fotos.length > 1 && (
+          {mision.fotos.length > 0 && (
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}

@@ -207,10 +207,16 @@ function MisioneroListaView({ m }) {
             </Link>
             <div className="flex items-center gap-5">
               <div
-                className="w-16 h-16 rounded-2xl flex items-center justify-center text-white text-xl font-bold font-serif flex-shrink-0 shadow-lg"
+                className="w-16 h-16 rounded-2xl flex-shrink-0 shadow-lg overflow-hidden"
                 style={{ background: `linear-gradient(135deg, ${m.color}, ${m.color}70)` }}
               >
-                {m.nombre.split(' ').map(n => n[0]).slice(0, 2).join('')}
+                {m.foto ? (
+                  <img src={m.foto} alt={m.nombre} className="w-full h-full object-cover" />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-white text-xl font-bold font-serif">
+                    {m.nombre.split(' ').map(n => n[0]).slice(0, 2).join('')}
+                  </div>
+                )}
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-1">

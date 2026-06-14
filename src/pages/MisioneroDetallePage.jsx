@@ -309,7 +309,7 @@ function MisioneroListaView({ m }) {
                       <h3 className="font-serif text-xl font-bold text-primary-800 mb-2 leading-snug group-hover:text-primary-600 transition-colors">
                         {mision.titulo}
                       </h3>
-                      <p className="text-gray-500 text-sm leading-relaxed line-clamp-2">{mision.descripcion}</p>
+                      <p className="text-gray-500 text-sm leading-relaxed line-clamp-2">{mision.preview}</p>
                       <div className="flex items-center gap-1.5 mt-4 text-sm font-semibold transition-colors" style={{ color: mision.categoriaColor }}>
                         Leer historia <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                       </div>

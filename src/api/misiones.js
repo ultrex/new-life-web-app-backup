@@ -8,12 +8,13 @@ function formatFecha(raw) {
 }
 
 export function normalizeMision(ms) {
+  const contenido = ms.contenido || ''
   return {
     id:             ms.id,
     misioneroId:    ms.misionero_id,
     titulo:         ms.titulo,
-    descripcion:    ms.descripcion    || '',
-    contenido:      ms.contenido      || '',
+    preview:        contenido.substring(0, 250),
+    contenido,
     fecha:          formatFecha(ms.fecha),
     lugar:          ms.lugar          || '',
     categoria:      ms.categoria      || '',

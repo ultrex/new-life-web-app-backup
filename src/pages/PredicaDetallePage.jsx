@@ -121,22 +121,9 @@ export default function PredicaDetallePage() {
                 )}
               </div>
 
-              <h1 className="font-serif text-3xl md:text-4xl font-bold leading-tight mb-3">
+              <h1 className="font-serif text-3xl md:text-4xl font-bold leading-tight">
                 {sermon.title}
               </h1>
-
-              <div className="flex items-center gap-2 text-white/70 text-sm">
-                {sermon.pastorPhoto && (
-                  <img
-                    src={sermon.pastorPhoto}
-                    alt={sermon.pastor}
-                    className="w-6 h-6 rounded-full object-cover flex-shrink-0"
-                  />
-                )}
-                <span className="font-medium">{sermon.pastor}</span>
-                <span className="text-white/40">·</span>
-                <span className="text-white/50">Centro Cristiano Nueva Vida</span>
-              </div>
             </div>
           </motion.div>
         </div>

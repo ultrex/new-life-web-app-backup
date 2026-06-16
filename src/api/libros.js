@@ -11,6 +11,7 @@ export function normalizeLibro(l) {
     category:    l.category    || '',
     description: l.description || '',
     pages:       l.pages       ?? null,
+    stock:       l.stock       ?? null,
     available:   l.available   ?? true,
     featured:    l.featured    ?? false,
     buy_link:    l.buy_link    || null,

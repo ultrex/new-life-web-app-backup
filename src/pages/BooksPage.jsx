@@ -66,12 +66,17 @@ function BookModal({ book, onClose }) {
               )}
               <span className="text-gray-400 text-xs mb-0.5">MXN</span>
             </div>
-            {!book.available && (
-              <span className="badge bg-gray-100 text-gray-500 border border-gray-200">Agotado</span>
-            )}
-            {book.available && (
-              <span className="badge bg-green-100 text-green-700 border border-green-200">Disponible</span>
-            )}
+            <div className="flex flex-col items-end gap-1">
+              {!book.available && (
+                <span className="badge bg-gray-100 text-gray-500 border border-gray-200">Agotado</span>
+              )}
+              {book.available && (
+                <span className="badge bg-green-100 text-green-700 border border-green-200">Disponible</span>
+              )}
+              {book.stock != null && (
+                <span className="text-xs text-gray-400">{book.stock} en stock</span>
+              )}
+            </div>
           </div>
 
           {book.buy_link && book.available && (
@@ -217,16 +222,21 @@ export default function BooksPage() {
                       <h3 className="font-serif font-bold text-primary-800 text-lg leading-tight">{book.title}</h3>
                       <p className="text-gray-400 text-sm mt-0.5">{book.author}</p>
 
-                      <div className="flex items-center gap-2 mt-3 pt-3 border-t border-gray-50">
-                        {discountedPrice ? (
-                          <>
-                            <span className="font-bold text-primary-700">${discountedPrice}</span>
-                            <span className="text-gray-300 line-through text-sm">${book.price}</span>
-                          </>
-                        ) : (
-                          <span className="font-bold text-primary-700">${book.price}</span>
+                      <div className="flex items-center justify-between mt-3 pt-3 border-t border-gray-50">
+                        <div className="flex items-center gap-2">
+                          {discountedPrice ? (
+                            <>
+                              <span className="font-bold text-primary-700">${discountedPrice}</span>
+                              <span className="text-gray-300 line-through text-sm">${book.price}</span>
+                            </>
+                          ) : (
+                            <span className="font-bold text-primary-700">${book.price}</span>
+                          )}
+                          <span className="text-gray-400 text-xs">MXN</span>
+                        </div>
+                        {book.stock != null && (
+                          <span className="text-xs text-gray-400">{book.stock} en stock</span>
                         )}
-                        <span className="text-gray-400 text-xs">MXN</span>
                       </div>
                     </div>
                   </motion.div>

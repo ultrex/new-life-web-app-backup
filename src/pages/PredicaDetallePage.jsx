@@ -206,7 +206,7 @@ export default function PredicaDetallePage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.15 }}
-              className="text-gray-600 text-lg leading-relaxed mb-10"
+              className="text-gray-600 text-lg leading-relaxed mb-10 whitespace-pre-wrap"
             >
               {sermon.description}
             </motion.p>

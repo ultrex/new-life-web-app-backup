@@ -4,7 +4,7 @@ import { services } from '../data/mockData'
 
 const photoMap = {
   1: '/services/cunero.jpg',
-  2: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&q=80',
+  2: '/services/biblioteca.jpg',
   3: 'https://images.unsplash.com/photo-1573497491765-dccce02b29df?w=600&q=80',
   4: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600&q=80',
   5: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=600&q=80',

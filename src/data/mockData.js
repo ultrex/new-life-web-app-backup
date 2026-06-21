@@ -491,7 +491,7 @@ export const services = [
     icon: 'Baby',
     title: 'Área de Cuneros',
     description: 'Cuida a tus pequeños de 0 a 3 años en un espacio seguro, limpio y amoroso mientras participas en el culto.',
-    details: ['Personal capacitado', 'Área sanitizada', 'Cámaras de seguridad', 'Domingo 9 AM – 12 PM'],
+    details: ['Personal capacitado', 'Área sanitizada', 'Cámaras de seguridad', 'Domingo 10 AM – 2 PM'],
     color: 'pink',
   },
   {
